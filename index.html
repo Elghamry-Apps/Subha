@@ -1550,7 +1550,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.28.6';
+var APP_VERSION='1.28.7';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2907,7 +2907,7 @@ $('darkGo').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide();S.mut=true;save();const l=S.last&&S.last.s?S.last:{s:2,a:1};mOpen(l.s,l.a>1?l.a:undefined)};
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-mut')||!localStorage.getItem('subha-tour'))return;
+  setTimeout(()=>{try{/* أُوقفت رسالة التعريف بوضع المتشابهات حتى لا تربك المستخدمين الجدد */return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
     localStorage.setItem('subha-seen-mut','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},2200)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
