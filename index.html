@@ -1550,7 +1550,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.28.5';
+var APP_VERSION='1.28.6';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2968,7 +2968,7 @@ $('mutBody').addEventListener('click',e=>{const b=e.target.closest('.mutoc');if(
 $('mBody').addEventListener('click',e=>{if(!S.mut)return;const w=e.target.closest('.mw');if(!w)return;const ay=w.closest('.ay');if(!ay)return;e.stopPropagation();e.preventDefault();mutOpen(mS,+ay.dataset.a,+w.dataset.p)},true);
 
 /* الانتقال من تايني إلى GitHub: نقل البيانات المحفوظة مع المستخدم */
-var NEW_HOME='https://elghamry-apps.github.io/subha/';
+var NEW_HOME='https://elghamry-apps.github.io/Subha/';
 (function(){
   const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
   // في الرابط الجديد: استقبال البيانات
