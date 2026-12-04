@@ -1062,6 +1062,8 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
   <ol class="npsteps">
     <li><b>📊 إحصائياتي:</b> اضغط على «تسبيحات اليوم» أسفل الصفحة لترى تسبيحاتك في آخر ٧ أيام، ومواظبتك على أذكار الصباح والمساء.</li>
     <li><b>🖼️ مشاركة الذكر كصورة:</b> زر أخضر تحت الذكر يصنع صورة جميلة له لتشاركها على واتساب.</li>
+    <li><b>🕌 متابعة الصلوات الخمس:</b> دائرة صغيرة تحت وقت كل صلاة، اضغطها بعد أن تصلّي لتُسجَّل.</li>
+    <li><b>⭐ أسماء الله الحسنى:</b> زر جديد في الأعلى فيه التسعة والتسعون اسماً مع معانيها.</li>
     <li><b>📢 قناة التطبيق على واتساب:</b> من الإعدادات ← مساعدة، لتصلك أخبار التطبيق.</li>
   </ol>
   <div class="npbtns"><button id="npGo">عرض إحصائياتي</button><button id="npOk">حسناً</button></div>
@@ -1589,7 +1591,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.31.0';
+var APP_VERSION='1.31.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2949,10 +2951,10 @@ $('darkGo').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide();try{stRender();$('stSheet').classList.add('on')}catch(e){}};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-130','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-130')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-131','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-131')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-130','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-131','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
