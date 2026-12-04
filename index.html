@@ -586,7 +586,7 @@ html.qp-on .tfbox{bottom:calc(96px + env(safe-area-inset-bottom))}
 .qdx{margin:4px 0 8px;font:400 23px/2 "KFGQPC Hafs","Amiri Quran",Amiri,serif;color:#2a1c10;text-align:center}
 .qdr{display:block;width:100%;border:1.5px solid #1f7a4d;background:#eaf5ee;color:#1f4f38;border-radius:12px;min-height:40px;font:700 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 header .hbtns .tot{grid-column:span 2}
-header .hbtns #setOpen{grid-column:span 2}
+header .hbtns #setOpen{grid-column:span 3}
 .qdh{background:linear-gradient(180deg,#fff1b8,#ffe08a);border-radius:8px;box-shadow:0 0 0 3px #ffe08a;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#3a2410}
 .wakebtn{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;min-height:44px;border:1px solid #c79a55;border-radius:14px;background:#fffaf1e6;color:#4a2a10;padding:0 14px;font:700 14.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .wakebtn .wk-ic{font-size:18px;color:#c98a1a}.wakebtn #wakeTx,.wakebtn .wk-tx{flex:1;text-align:start}
@@ -854,6 +854,18 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
 .zshare svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 #app:not(.mode-e) .zshare{}
+
+/* متابعة الصلوات */
+.prk{display:block;margin:4px auto 0;width:22px;height:22px;border-radius:50%;border:1.6px solid currentColor;background:transparent;color:inherit;opacity:.6;padding:0;font:800 13px/19px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.prk.on{background:#16794a;border-color:#16794a;color:#fff;opacity:1}.prk.off{opacity:.18;border-style:dashed;cursor:default}
+.pr.cur .prk:not(.on){border-color:currentColor}
+/* أسماء الله الحسنى */
+.ashd{font:400 17px/1.9 Amiri,serif;text-align:center;color:#3d2a10;background:#f4ead8;border-radius:14px;padding:8px 12px;margin:4px 0 10px}.ashd small{display:block;font:600 12px "IBM Plex Sans Arabic",sans-serif;color:#7a5212}
+#asQ{width:100%;box-sizing:border-box;min-height:44px;border-radius:14px;border:1px solid #d9c29a;padding:0 14px;font:500 15px "IBM Plex Sans Arabic",sans-serif;margin-bottom:10px;background:#fff}
+#asList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.asi{position:relative;background:#fffaf1;border:1px solid #e2cda8;border-radius:14px;padding:10px 8px 8px;text-align:center}.asi b{display:block;font:700 24px/1.5 Amiri,serif;color:#14513d}.asi small{display:block;font:500 12.5px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#5a4630}
+.asn{position:absolute;top:6px;inset-inline-start:8px;font:700 11px "IBM Plex Sans Arabic",sans-serif;color:#b08a52}
+.asnote{font-size:12.5px;line-height:1.8;color:#6b5236;background:#f4ead8;border-radius:12px;padding:8px 10px;margin-top:12px}.asnone{grid-column:1/-1;text-align:center;color:#6b5236}
 </style>
 </head>
 <body>
@@ -909,7 +921,7 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
 <div class="wrap" id="app">
   <header>
     <h1 class="kufi">سبحة المسلم الجامعة</h1>
-    <div class="hbtns"><button class="bgBtn" id="shareBtn" hidden><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="bgBtn" id="hOpenBtn"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>حصن المسلم</button><button class="bgBtn" id="qdOpenBtn"><svg viewBox="0 0 24 24"><path d="M7 21v-6c0-2 1-3 2-4l1-4c.3-1 1.7-1 2 0v6M17 21v-6c0-2-1-3-2-4l-1-4c-.3-1-1.7-1-2 0"/></svg>أدعية القرآن</button><button class="bgBtn" id="mOpenBtn"><svg viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 1v14c-3-2.5-6-2.5-9-1zM21 5c-3-1.5-6-1.5-9 1v14c3-2.5 6-2.5 9-1z"/></svg>المصحف</button><button class="bgBtn" id="qbOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 5 2.5 7L12 19l-2.5-7z" fill="currentColor"/></svg>القبلة</button><button class="bgBtn" id="setOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
+    <div class="hbtns"><button class="bgBtn" id="shareBtn" hidden><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="bgBtn" id="hOpenBtn"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>حصن المسلم</button><button class="bgBtn" id="qdOpenBtn"><svg viewBox="0 0 24 24"><path d="M7 21v-6c0-2 1-3 2-4l1-4c.3-1 1.7-1 2 0v6M17 21v-6c0-2-1-3-2-4l-1-4c-.3-1-1.7-1-2 0"/></svg>أدعية القرآن</button><button class="bgBtn" id="mOpenBtn"><svg viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 1v14c-3-2.5-6-2.5-9-1zM21 5c-3-1.5-6-1.5-9 1v14c3-2.5 6-2.5 9-1z"/></svg>المصحف</button><button class="bgBtn" id="qbOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 5 2.5 7L12 19l-2.5-7z" fill="currentColor"/></svg>القبلة</button><button class="bgBtn" id="asOpen"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z"/></svg>أسماء الله</button><button class="bgBtn" id="setOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
     <span id="today" hidden></span></div>
   </header>
 
@@ -1180,6 +1192,16 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
     <div class="mtabs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-rv="wird">ورد رمضان</button><button data-rv="kh">ختمة رمضان</button><button data-rv="dua">أدعية وأحاديث</button></div>
     <div id="rmBody"></div>
   </div></div>
+</div>
+<div class="sheet" id="asSheet">
+  <div class="panel" role="dialog" aria-label="أسماء الله الحسنى">
+    <h2>أسماء الله الحسنى</h2>
+    <p class="ashd">قال رسول الله ﷺ: «إنَّ للهِ تسعةً وتسعين اسمًا، مائةً إلا واحدًا، مَن أحصاها دخل الجنة» <small>متفق عليه (البخاري ومسلم)</small></p>
+    <input id="asQ" type="search" placeholder="ابحث عن اسم…" autocomplete="off">
+    <div id="asList"></div>
+    <p class="asnote">لم يثبت حديث صحيح في تعيين هذه الأسماء التسعة والتسعين بأعيانها. وهذه القائمة جمعها الشيخ محمد بن صالح العثيمين رحمه الله من القرآن الكريم (٨١ اسماً) والسنة الصحيحة (١٨ اسماً) في كتابه «القواعد المثلى». والمعاني مختصرة للتقريب.</p>
+    <button class="calclose" id="asClose">إغلاق</button>
+  </div>
 </div>
 <div class="sheet" id="stSheet">
   <div class="panel" role="dialog" aria-label="إحصائياتي">
@@ -1567,7 +1589,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.30.1';
+var APP_VERSION='1.31.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -1873,7 +1895,9 @@ function clockTick(){
   let ni=T.findIndex(x=>x[1]>now),nextT;
   if(ni<0){const tm=new Date(now);tm.setDate(tm.getDate()+1);nextT=prayerTimes(tm,S.loc.lat,S.loc.lng)[0];ni=0}else nextT=T[ni];
   const curI=ni===0?5:ni-1;
-  $('prs').innerHTML=T.map((x,i)=>`<div class="pr${i===curI&&i!==1?' cur':''}">${x[0]}<b>${short(x[1])}</b></div>`).join('');
+  {const fj0=T[0][1],pk=now<fj0?dkOff(1):dayKey(),bits=(((S.hist||{}).pr)||{})[pk]||0;
+  const h=T.map((x,i)=>`<div class="pr${i===curI&&i!==1?' cur':''}">${x[0]}<b>${short(x[1])}</b>${i===1?'':(now<fj0||now>=x[1])?`<button class="prk${bits&(1<<i)?' on':''}" data-pk="${i}" aria-label="صلّيت ${x[0]}">${bits&(1<<i)?'✓':''}</button>`:'<span class="prk off"></span>'}</div>`).join('');
+  if(h!==prsLast){prsLast=h;$('prs').innerHTML=h}}
   $('next').innerHTML=nextT[0]==='الشروق'?`الشروق بعد <b>${dur(nextT[1]-now)}</b>`:`صلاة ${nextT[0]} بعد <b>${dur(nextT[1]-now)}</b>`;
   try{reminders(now,T)}catch(e){}
   try{rmTick(now,T)}catch(e){}
@@ -3020,7 +3044,9 @@ function stRender(){const H=(S.hist||{}).t||{},f=n=>arN(Number(n).toLocaleString
   $('stBody').innerHTML=`<div class="stgrid"><div><b>${f(S.today||0)}</b><span>اليوم</span></div><div><b>${f(wk)}</b><span>آخر ٧ أيام</span></div><div><b>${f(S.all||0)}</b><span>منذ البداية</span></div></div>
   <h3 class="sth">تسبيحاتك في آخر ٧ أيام</h3>
   <div class="stbars">${days.map((d,i)=>`<div class="${i===6?'td':''}"><em>${d.n?f(d.n):''}</em><i style="height:${Math.round(d.n/mx*88)}%"></i><small>${d.l}</small></div>`).join('')}</div>
-  <h3 class="sth">المواظبة على الأذكار</h3>${sk('am','☀️','أذكار الصباح')}${sk('pm','🌙','أذكار المساء')}`}
+  <h3 class="sth">المواظبة على الأذكار</h3>${sk('am','☀️','أذكار الصباح')}${sk('pm','🌙','أذكار المساء')}
+  <h3 class="sth">الصلوات الخمس</h3>${(()=>{const H=((S.hist||{}).pr)||{},now=new Date(),T=prayerTimes(now,S.loc.lat,S.loc.lng),pk=now<T[0][1]?dkOff(1):dayKey(),td=prCount(H[pk]||0),n=prStreak();
+    return `<div class="ststrk"><span class="ic">🕌</span><span><b>صلوات اليوم: ${arN(td)} من ٥</b><small>${td||n?'أيام صلّيت فيها الخمس كاملة متتالية':'علّم على الدائرة الصغيرة تحت وقت كل صلاة بعد أن تصلّيها'}</small></span><span class="n">${arN(n)}<small>يوم متتالي</small></span></div>`})()}`}
 $('stOpen').onclick=()=>{stRender();$('stSheet').classList.add('on')};$('stClose').onclick=()=>$('stSheet').classList.remove('on');
 
 /* ===== مشاركة الذكر كصورة ===== */
@@ -3053,6 +3079,25 @@ $('zShare').onclick=async()=>{const b=$('zShare');if(b.disabled)return;b.disable
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'سبحة المسلم الجامعة\n'+SHARE_URL})}catch(e){}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}}
   catch(e){}finally{b.disabled=false}};
+/* ===== متابعة الصلوات الخمس ===== */
+var prsLast='';
+$('prs').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;e.stopPropagation();
+  const i=+b.dataset.pk,now=new Date(),T=prayerTimes(now,S.loc.lat,S.loc.lng),pk=now<T[0][1]?dkOff(1):dayKey();
+  S.hist=S.hist||{t:{},am:{},pm:{}};S.hist.pr=S.hist.pr||{};S.hist.pr[pk]=(S.hist.pr[pk]||0)^(1<<i);
+  const ks=Object.keys(S.hist.pr);if(ks.length>400)ks.sort().slice(0,ks.length-400).forEach(x=>delete S.hist.pr[x]);
+  save();try{if(S.vib&&navigator.vibrate)navigator.vibrate(15)}catch(x){}prsLast='';clockTick()});
+const PR5=[0,2,3,4,5],prCount=b=>PR5.reduce((a,i)=>a+((b>>i)&1),0);
+function prStreak(){const H=((S.hist||{}).pr)||{};let i=prCount(H[dkOff(0)]||0)===5?0:1,n=0;while(prCount(H[dkOff(i)]||0)===5){n++;i++}return n}
+
+/* ===== أسماء الله الحسنى ===== */
+var ASMA={"q": [["الله", "المعبود بحق، الجامع لصفات الكمال كلها"], ["الأحد", "المنفرد بالكمال، لا شريك له ولا نظير"], ["الأعلى", "العالي فوق جميع خلقه، وله علوّ القدر والقهر"], ["الأكرم", "الذي لا أكرم منه، كثير الخير والعطاء"], ["الإله", "المعبود وحده بحق، فلا يستحق العبادة سواه"], ["الأول", "الذي ليس قبله شيء"], ["الآخر", "الذي ليس بعده شيء"], ["الظاهر", "العالي الذي ليس فوقه شيء"], ["الباطن", "القريب المحيط الذي ليس دونه شيء"], ["البارئ", "الذي أوجد الخلق من العدم وميّز بعضه عن بعض"], ["البر", "واسع الإحسان واللطف بعباده"], ["البصير", "الذي يرى كل شيء مهما دقّ وخفي"], ["التواب", "الذي يوفّق عباده للتوبة ويقبلها منهم مرة بعد مرة"], ["الجبار", "العالي القاهر لكل شيء، الذي يجبر كسر الضعيف"], ["الحافظ", "الذي يحفظ عباده وأعمالهم ويحفظ السماوات والأرض"], ["الحسيب", "الكافي عباده، والمحاسب لهم على أعمالهم"], ["الحفيظ", "الذي يحفظ كل شيء فلا يضيع عنده شيء"], ["الحفي", "اللطيف البرّ بعباده، كثير الإكرام لهم"], ["الحق", "الثابت الذي لا شك فيه، وقوله وفعله ولقاؤه حق"], ["المبين", "الذي بيّن لعباده طريق الهدى بآياته"], ["الحكيم", "الذي يضع كل شيء في موضعه بعلم وحكمة"], ["الحليم", "الذي لا يعاجل العصاة بالعقوبة ليتوبوا"], ["الحميد", "المحمود في ذاته وصفاته وأفعاله"], ["الحي", "الذي له الحياة الكاملة الدائمة"], ["القيوم", "القائم بنفسه، المقيم لغيره من خلقه"], ["الخبير", "العليم ببواطن الأمور وخفاياها"], ["الخالق", "الذي أوجد الأشياء بعد أن لم تكن"], ["الخلاق", "كثير الخلق، الذي يخلق ما يشاء"], ["الرؤوف", "شديد الرحمة بعباده"], ["الرحمن", "ذو الرحمة الواسعة التي وسعت كل شيء"], ["الرحيم", "الذي يرحم عباده المؤمنين"], ["الرزاق", "الذي يرزق جميع خلقه"], ["الرقيب", "المطّلع على كل شيء، الحافظ له"], ["السلام", "السالم من كل عيب ونقص، والذي يسلّم عباده"], ["السميع", "الذي يسمع جميع الأصوات، ويجيب الدعاء"], ["الشاكر", "الذي يثيب على القليل من العمل الصالح"], ["الشكور", "الذي يضاعف الثواب على العمل القليل"], ["الشهيد", "المطّلع على كل شيء، لا يغيب عنه شيء"], ["الصمد", "السيد الذي تقصده الخلائق في حوائجها"], ["العالم", "الذي يعلم كل شيء"], ["العزيز", "الغالب الذي لا يُغلب، المنيع الذي لا يُرام"], ["العظيم", "ذو العظمة في ذاته وصفاته وأفعاله"], ["العفو", "الذي يمحو الذنوب ويتجاوز عنها"], ["العليم", "الذي أحاط علمه بكل شيء"], ["العلي", "العالي فوق خلقه، وله العلو المطلق"], ["الغفار", "كثير المغفرة لذنوب عباده"], ["الغفور", "الذي يستر الذنوب ويتجاوز عنها"], ["الغني", "المستغني عن كل أحد، وكل أحد محتاج إليه"], ["الفتاح", "الذي يفتح أبواب الرحمة والرزق، ويحكم بين عباده"], ["القادر", "الذي لا يعجزه شيء"], ["القاهر", "الذي قهر جميع الخلق وخضعوا له"], ["القدوس", "المنزّه عن كل نقص وعيب"], ["القدير", "التام القدرة على كل شيء"], ["القريب", "القريب من عباده بعلمه، ومن داعيه بالإجابة"], ["القوي", "الذي له القوة الكاملة"], ["القهار", "الغالب الذي يقهر كل شيء"], ["الكبير", "العظيم الذي كل شيء دونه"], ["الكريم", "كثير الخير والعطاء من غير سؤال"], ["اللطيف", "الرفيق بعباده، العليم بدقائق الأمور"], ["المؤمن", "الذي صدّق رسله، ويؤمّن عباده من الظلم"], ["المتعالي", "العالي فوق كل شيء، المتنزّه عن كل نقص"], ["المتكبر", "العظيم المتعالي عن صفات الخلق ونقائصهم"], ["المتين", "الشديد القوة الذي لا يلحقه تعب"], ["المجيب", "الذي يجيب دعاء من دعاه"], ["المجيد", "الواسع الكرم، الكامل في العظمة والمجد"], ["المحيط", "الذي أحاط بكل شيء علماً وقدرة"], ["المصور", "الذي صوّر خلقه على صور مختلفة"], ["المقتدر", "التام القدرة الذي لا يمتنع عليه شيء"], ["المقيت", "الذي يعطي كل مخلوق قوته، الحافظ لكل شيء"], ["الملك", "المالك لكل شيء، المتصرّف فيه بأمره"], ["المليك", "الملك العظيم صاحب الملك التام"], ["المولى", "الناصر لأوليائه، المتولّي أمورهم"], ["المهيمن", "الرقيب الحافظ لكل شيء، القائم عليه"], ["النصير", "الذي ينصر أولياءه"], ["الواحد", "المتفرد في ذاته وصفاته وأفعاله"], ["الوارث", "الباقي بعد فناء خلقه"], ["الواسع", "واسع الصفات والعطاء والرحمة"], ["الودود", "المحب لأوليائه، المحبوب في قلوبهم"], ["الوكيل", "الكفيل بأرزاق خلقه، الذي يُتوكَّل عليه"], ["الولي", "المتولّي لأمور عباده، الناصر لأوليائه"], ["الوهاب", "كثير الهبات والعطايا بلا مقابل"]], "s": [["الجميل", "الجميل في ذاته وأسمائه وصفاته وأفعاله"], ["الجواد", "كثير الجود والعطاء"], ["الحكم", "الذي يحكم بين عباده بالعدل"], ["الحيي", "الذي يستحيي من ردّ عبده إذا رفع إليه يديه"], ["الرب", "المالك الخالق المدبّر لجميع الخلق"], ["الرفيق", "الذي يحب الرفق ويعطي عليه"], ["السبوح", "المنزّه عن كل نقص وعيب"], ["السيد", "الذي له السؤدد الكامل، والخلق كلهم عبيده"], ["الشافي", "الذي يشفي من الأمراض، ولا شفاء إلا شفاؤه"], ["الطيب", "المنزّه عن النقائص، ولا يقبل إلا طيباً"], ["القابض", "الذي يقبض الأرزاق والأرواح بحكمته"], ["الباسط", "الذي يبسط الرزق لمن يشاء"], ["المقدِّم", "الذي يقدّم من يشاء بحكمته"], ["المؤخِّر", "الذي يؤخّر من يشاء بحكمته"], ["المحسن", "الذي إحسانه عمّ جميع خلقه"], ["المعطي", "الذي يعطي من يشاء ما يشاء"], ["المنان", "كثير العطاء والإنعام"], ["الوتر", "الواحد الذي لا شريك له ولا نظير"]]};
+function asRender(){const q=String($('asQ').value||'').replace(/[ً-ْٰ]/g,'').replace(/^ال/,'').trim();
+  const all=[...ASMA.q.map(x=>[...x,'ق']),...ASMA.s.map(x=>[...x,'س'])];let n=0;
+  $('asList').innerHTML=all.map((x,i)=>{n++;const nm=x[0].replace(/[ً-ْٰ]/g,'');if(q&&!nm.includes(q)&&!x[1].includes(q))return'';
+    return `<div class="asi"><span class="asn">${arN(i+1)}</span><b>${x[0]}</b><small>${x[1]}</small></div>`}).join('')||'<p class="asnone">لا توجد نتيجة</p>'}
+$('asOpen').onclick=()=>{$('asQ').value='';asRender();$('asSheet').classList.add('on');$('asSheet').scrollTop=0};
+$('asClose').onclick=()=>$('asSheet').classList.remove('on');$('asQ').addEventListener('input',asRender);
+
 }
 
 /* زر الرجوع في الهاتف: يغلق النافذة المفتوحة بدل الخروج من التطبيق */
