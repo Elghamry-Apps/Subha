@@ -861,7 +861,7 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
 .pr.cur .prk:not(.on){border-color:currentColor}
 /* أسماء الله الحسنى */
 .ashd{font:400 17px/1.9 Amiri,serif;text-align:center;color:#3d2a10;background:#f4ead8;border-radius:14px;padding:8px 12px;margin:4px 0 10px}.ashd small{display:block;font:600 12px "IBM Plex Sans Arabic",sans-serif;color:#7a5212}
-#asQ{width:100%;box-sizing:border-box;min-height:44px;border-radius:14px;border:1px solid #d9c29a;padding:0 14px;font:500 15px "IBM Plex Sans Arabic",sans-serif;margin-bottom:10px;background:#fff}
+#asQ{width:100%;box-sizing:border-box;min-height:44px;border-radius:14px;border:1px solid #d9c29a;padding:0 14px;font:500 16px "IBM Plex Sans Arabic",sans-serif;margin-bottom:10px;background:#fff}
 #asList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .asi{position:relative;background:#fffaf1;border:1px solid #e2cda8;border-radius:14px;padding:10px 8px 8px;text-align:center}.asi b{display:block;font:700 24px/1.5 Amiri,serif;color:#14513d}.asi small{display:block;font:500 12.5px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#5a4630}
 .asn{position:absolute;top:6px;inset-inline-start:8px;font:700 11px "IBM Plex Sans Arabic",sans-serif;color:#b08a52}
@@ -871,6 +871,10 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
 .rem.jcall{display:flex;align-items:center;gap:10px;background:#14513d!important;color:#fff;border:1px solid #1f8f55;text-align:center;cursor:default}
 .rem.jcall>div{flex:1}.rem.jcall .jcv{display:block;font:400 21px/2 "KFGQPC Hafs","Amiri Quran",Amiri,serif;color:#fff3cf}.rem.jcall small{color:#cfe3d8;font-size:12px}
 .rem.jcall .done{background:#ffe7a8;color:#14513d;border:0;font-weight:800}
+
+/* الآيفون: منع تكبير الصفحة بالنقر المزدوج السريع، ومنع قائمة النسخ عند الضغط المطوّل على أزرار العدّ */
+html{touch-action:manipulation}
+#ring,#devBtn,#darkOv{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -1438,7 +1442,12 @@ function tick(hi){
    else{clack();if(hi){tone(660,'sine',.07,1.2,.12);tone(990,'sine',.03,1.2,.12)}}
   }catch(e){}
 }
-const buzz=p=>{if(S.vib)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+/* الآيفون لا يدعم الاهتزاز من المتصفح؛ في iOS 18 وما بعده تُحدث نقرة مفتاح التبديل اهتزازاً خفيفاً (Haptic) فنستعملها بديلاً */
+var IOS_DEV=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function iosTick(){try{if(!IOS_DEV||('vibrate' in navigator))return false;const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';
+  const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove();return true}catch(e){return false}}
+function vibAny(p){try{if(navigator.vibrate)return navigator.vibrate(p);if(iosTick()){if(Array.isArray(p)&&p.length>2)setTimeout(iosTick,180);return true}}catch(e){}return false}
+const buzz=p=>{if(S.vib)vibAny(p)};
 
 /* stage info for current item */
 /* iPhone: the Complex's open-dammatan mark (U+065E / U+08F1) is drawn from a fallback font on iOS, which breaks the letter joining — show the regular dammatan there instead */
@@ -1545,7 +1554,7 @@ $('devBtn').addEventListener('click',tap);
 /* الاهتزاز لحظة لمس الزر، قبل تحديث الشاشة — أثبت على بعض أجهزة أندرويد مع الأذكار الطويلة */
 function willBig(){try{const it=item(),c=cnt(),max=target(it);if(max&&c>=max)return false;const I0=info();S.counts[S.cur]=c+1;let I;try{I=info()}finally{S.counts[S.cur]=c}
   if(max&&c+1>=max)return true;if(it.seq)return I.stage!==I0.stage;return (!max||max>N)&&(c+1)%N===0}catch(e){return false}}
-['devBtn','ring'].forEach(id=>$(id).addEventListener('pointerdown',e=>{if(!S.vib||e.isPrimary===false)return;try{if(navigator.vibrate&&navigator.vibrate(willBig()?[80,60,140]:15))preBuzz=Date.now()}catch(x){}}));
+['devBtn','ring'].forEach(id=>$(id).addEventListener('pointerdown',e=>{if(!S.vib||e.isPrimary===false)return;try{if(vibAny(willBig()?[80,60,140]:15))preBuzz=Date.now()}catch(x){}}));
 $('devReset').onclick=()=>{tick(false);$('reset').onclick()};
 $('mB').onclick=()=>{S.mode='b';save();render(false)};
 $('mE').onclick=()=>{S.mode='e';save();kbText='';kbArm=true;render(false)};
@@ -1596,7 +1605,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.31.3';
+var APP_VERSION='1.31.4';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2011,7 +2020,7 @@ function qRender(){
     if(qHead==null)$('qSub').textContent=`المسافة إلى الكعبة ${f(Math.round(km))} كم · ${S.loc.n}`;
     else{let diff=fx(qb-qHead+180,360)-180;const ok=Math.abs(diff)<4;$('qDial').classList.toggle('ok',ok);
       $('qSub').textContent=ok?'أنت متجه إلى القبلة ✓':(diff>0?`استدر يميناً ${f(Math.round(diff))}°`:`استدر يساراً ${f(Math.round(-diff))}°`);
-      if(ok&&!qOk){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}qOk=ok}
+      if(ok&&!qOk){try{vibAny(60)}catch(e){}}qOk=ok}
     $('qHelp').innerHTML='<h3>طريقة الاستخدام</h3>ضع الجوال مسطّحاً، وابتعد عن الحديد والمعدات الكهربائية والمولدات والسيارات، فهي تُخطئ البوصلة كثيراً. لو كنت في موقع عمل أو جنب معدات، استخدم <b>طريقة الشمس</b>.';
   }else{
     $('qDial').classList.remove('ok');r.style.transform='';
@@ -2932,7 +2941,7 @@ function dkAsk(w){const P=$('dkPick'),W=wirdItems(),dn=x=>((S.dayc||{})[x.id]||0
     <button class="dkpo" data-dk="=">متابعة «${nm(w)}» زيادةً على الورد</button>
     <button class="dkpo" data-dk="x">خروج من الشاشة المعتمة</button>`;
   P.hidden=false;dkAt=Date.now();dkPD=null;$('dkInfo').style.visibility='hidden';
-  const buzz2=()=>{try{navigator.vibrate&&navigator.vibrate([700,200,700,200,700])}catch(x){}};buzz2();
+  const buzz2=()=>{vibAny([700,200,700,200,700])};buzz2();
   clearInterval(dkRem);let k=0;dkRem=setInterval(()=>{if(P.hidden||++k>3){clearInterval(dkRem);return}buzz2()},6000)}
 function dkPickClose(){clearInterval(dkRem);$('dkPick').hidden=true;$('dkInfo').style.visibility='';dkShow()}
 /* لا يُقبل الاختيار إلا بلمسة بدأت على الزر نفسه بعد ظهور القائمة — حتى لا تختار اللمسةُ العمياء شيئاً بالخطأ */
@@ -2945,11 +2954,11 @@ $('darkX').onclick=darkOff;
 $('darkGo').onclick=darkOn;
 (function(){const o=$('darkOv');let down=0,moved=false,x0=0,y0=0;
   o.addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.target.closest('#darkX')||e.target.closest('#dkPick button'))return;down=Date.now();moved=false;x0=e.clientX;y0=e.clientY;clearTimeout(dkLP);
-    dkLP=setTimeout(()=>{down=0;try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(x){}darkOff()},800)});
+    dkLP=setTimeout(()=>{down=0;try{vibAny([40,60,40])}catch(x){}darkOff()},800)});
   o.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>24){moved=true;clearTimeout(dkLP)}});
   o.addEventListener('pointerup',e=>{clearTimeout(dkLP);if(e.target.closest('#darkX')){down=0;return}if(!down)return;const held=Date.now()-down;down=0;if(moved||held>700)return;
     const now=Date.now();if(now-dkT<120)return;dkT=now; // ignore accidental double-touch
-    if(!$('dkPick').hidden){try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(x){}$('dkPick').classList.remove('nudge');void $('dkPick').offsetWidth;$('dkPick').classList.add('nudge');return}
+    if(!$('dkPick').hidden){try{vibAny([250,120,250])}catch(x){}$('dkPick').classList.remove('nudge');void $('dkPick').offsetWidth;$('dkPick').classList.add('nudge');return}
     const id0=S.cur,d0=(S.dayc||{})[id0]||0;
     try{tap()}catch(x){}dkShow();
     const w=wirdItems().find(x=>x.id===id0),d1=(S.dayc||{})[id0]||0;if(w&&d0<w.t&&d1>=w.t)dkAsk(w)});
@@ -3099,7 +3108,7 @@ $('prs').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!
   const i=+b.dataset.pk,now=new Date(),T=prayerTimes(now,S.loc.lat,S.loc.lng),pk=now<T[0][1]?dkOff(1):dayKey();
   S.hist=S.hist||{t:{},am:{},pm:{}};S.hist.pr=S.hist.pr||{};S.hist.pr[pk]=(S.hist.pr[pk]||0)^(1<<i);
   const ks=Object.keys(S.hist.pr);if(ks.length>400)ks.sort().slice(0,ks.length-400).forEach(x=>delete S.hist.pr[x]);
-  save();try{if(S.vib&&navigator.vibrate)navigator.vibrate(15)}catch(x){}prsLast='';clockTick()});
+  save();try{if(S.vib)vibAny(15)}catch(x){}prsLast='';clockTick()});
 const PR5=[0,2,3,4,5],prCount=b=>PR5.reduce((a,i)=>a+((b>>i)&1),0);
 function prStreak(){const H=((S.hist||{}).pr)||{};let i=prCount(H[dkOff(0)]||0)===5?0:1,n=0;while(prCount(H[dkOff(i)]||0)===5){n++;i++}return n}
 
