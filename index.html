@@ -1140,6 +1140,7 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
     </div>
     <div class="setsec"><b class="sett">مساعدة</b>
       <button class="calclose" id="tourAgain">عرض الجولة التعريفية</button>
+      <button class="calclose" id="waCh" style="background:#1f8f55;color:#fff;border-color:#1f8f55">انضم لقناة التطبيق على واتساب</button>
       <button class="calclose" id="rtOpen">© حقوق الملكية وشروط الاستخدام</button>
     </div>
     <p class="setver" id="setVer"></p>
@@ -1550,7 +1551,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.28.7';
+var APP_VERSION='1.29.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2381,6 +2382,7 @@ $('bkFile').onchange=async()=>{const f=$('bkFile').files[0];$('bkFile').value=''
   let x0=null;$('tSlides').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   $('tSlides').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(i+(dx>0?1:-1))},{passive:true});
   $('tourAgain').onclick=()=>{$('setSheet').classList.remove('on');showTour()};
+  $('waCh').onclick=()=>{window.open('https://whatsapp.com/channel/0029VbEB86F4tRs0IaQ2HM3z','_blank')};
   $('rtOpen').onclick=()=>{$('setSheet').classList.remove('on');$('rtSheet').classList.add('on')};$('rtClose').onclick=()=>$('rtSheet').classList.remove('on');
   // new users only: not seen before and has barely used the app
   try{if(!localStorage.getItem('subha-tour')){if((S.all||0)<30)setTimeout(showTour,1500);else localStorage.setItem('subha-tour','1')}}catch(e){}
