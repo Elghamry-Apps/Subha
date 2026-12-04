@@ -192,8 +192,8 @@ label.bgo{display:flex}
 .shead span{position:relative;font:700 24px "Amiri Quran",Amiri,serif;color:#1b140d}
 /* Official Madani-mushaf font of the King Fahd Glorious Quran Printing Complex (KFGQPC Uthmanic Script HAFS) — matches the KFGQPC Uthmani text; several mirrors, then fallback */
 @font-face{font-family:"KFGQPC Hafs";font-display:swap;src:local("KFGQPC Uthmanic Script HAFS"),local("KFGQPC HAFS Uthmanic Script"),
- url("https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/font/hafs.18.woff2") format("woff2"),
- url("https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/font/hafs.18.ttf") format("truetype"),
+ url("https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@281dbbe8eed1370daa5a023b6cd81655cbfd6473/hafs/font/hafs.18.woff2") format("woff2"),
+ url("https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@281dbbe8eed1370daa5a023b6cd81655cbfd6473/hafs/font/hafs.18.ttf") format("truetype"),
  url("https://cdn.jsdelivr.net/gh/mustafa0x/qpc-fonts@f93bf5f3/various-woff2/UthmanicHafs1%20Ver09.woff2") format("woff2"),
  url("https://raw.githubusercontent.com/mustafa0x/qpc-fonts/f93bf5f3/various-woff2/UthmanicHafs1%20Ver09.woff2") format("woff2"),
  url("https://static-cdn.tarteel.ai/qul/fonts/UthmanicHafs_V22.ttf") format("truetype")}
@@ -1539,7 +1539,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.29.0';
+var APP_VERSION='1.29.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2400,7 +2400,7 @@ function rmTick(now,T){const el=$('rmCard'),r=rmInfo(now,T);if(!r){if(el.innerHT
   const fj=T[0][1],mg=T[4][1];let cd;
   if(now<fj)cd=`الإمساك (أذان الفجر ${short(fj)}) بعد <b>${dur(fj-now)}</b>`;
   else if(now<mg)cd=`الإفطار (أذان المغرب ${short(mg)}) بعد <b>${dur(mg-now)}</b>`;
-  else{const t=new Date(now);t.setDate(t.getDate()+1);const f2=prayerTimes(t,S.loc.lat,S.loc.lng)[0][1];cd=`السحور · الإمساك عند أذان الفجر ${short(f2)} بعد <b>${dur(f2-now)}</b>`}
+  else{const t=new Date(now);t.setDate(t.getDate()+1);const f2=prayerTimes(t,S.loc.lat,S.loc.lng)[0][1];cd=(hparts(t)||{}).m===10?`إن ثبت هلال شوال فغداً العيد، وإلا فالسحور قبل أذان الفجر ${short(f2)}`:`السحور · الإمساك عند أذان الفجر ${short(f2)} بعد <b>${dur(f2-now)}</b>`}
   const n=r.night,ten=n&&n>=21&&n<=30,odd=ten&&n%2===1;
   const tenTx=ten?`<div class="rmten${odd?' odd':''}">${odd?`🌟 الليلة ليلة ${arN(n)} — من ليالي الوتر، تحرَّوا ليلة القدر<small>«اللهمَّ إنك عفوٌّ تحبُّ العفوَ فاعفُ عنِّي»</small>`:`العشر الأواخر · ليلة ${arN(n)}`}</div>`:'';
   if(odd&&now>=mg)try{sysNotify('rm-odd-'+r.y+'-'+n,'الليلة ليلة '+n+' من رمضان','من ليالي الوتر في العشر الأواخر، تحرَّوا ليلة القدر')}catch(e){}
@@ -2514,7 +2514,7 @@ try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',
 openSurah=n=>mOpen(n,1);
 
 /* ===== حصن المسلم — للشيخ سعيد بن علي بن وهف القحطاني رحمه الله ===== */
-const HURL=['https://cdn.jsdelivr.net/gh/rn0x/hisn_almuslim_json@main/hisn_almuslim.json','https://raw.githubusercontent.com/rn0x/hisn_almuslim_json/main/hisn_almuslim.json'];
+const HURL=['https://cdn.jsdelivr.net/gh/rn0x/hisn_almuslim_json@0405ee1797c2ccadfe82cd41845338d54978ccb9/hisn_almuslim.json','https://raw.githubusercontent.com/rn0x/hisn_almuslim_json/main/hisn_almuslim.json'];
 var HISN=null,hLoading=null;
 const asArr=v=>Array.isArray(v)?v:(v==null?[]:[String(v)]);
 function hParse(j){
@@ -2673,7 +2673,7 @@ var OB={
 // list of occasions for a (Hijri) day; w = 'غداً' | 'اليوم'
 function ocFor(h,wd){if(!h)return[];const L=[],m=h.m,d=h.d,eidDay=(m===10&&d===1)||(m===12&&d>=10&&d<=13);
   const A=(id,pri,ic,t,sub,bl,o)=>L.push(Object.assign({id,pri,ic,t,sub,bl},o||{}));
-  if(m===10&&d===1)A('fitr',100,'🎉',w=>w==='غداً'?'غداً أول أيام عيد الفطر':'عيد فطر مبارك',w=>w==='غداً'?'كل عام وأنتم بخير · كبّروا من الليلة حتى صلاة العيد':'تقبّل الله منا ومنكم · لا يُصام يوم العيد',['qfitr','tk1','tk2','tkn','greet','nofast'],{eid:1});
+  if(m===10&&d===1)A('fitr',100,'🎉',w=>w==='غداً'?'غداً عيد الفطر إن شاء الله':'عيد فطر مبارك',w=>w==='غداً'?'إن ثبتت رؤية الهلال · كبّروا من الليلة حتى صلاة العيد':'تقبّل الله منا ومنكم · لا يُصام يوم العيد',['qfitr','tk1','tk2','tkn','greet','nofast'],{eid:1});
   if(m===12&&d===10)A('adha',100,'🎉',w=>w==='غداً'?'غداً عيد الأضحى المبارك':'عيد أضحى مبارك',w=>w==='غداً'?'كل عام وأنتم بخير · أكثروا من التكبير':'تقبّل الله منا ومنكم · لا يُصام يوم العيد',['tk1','tk2','tkn','qtash','greet','nofast'],{eid:1});
   if(m===12&&d===9)A('arafah',90,'🤲',w=>w+' يوم عرفة',()=>'صيامه لغير الحاج يكفّر سنتين · وأكثِر فيه من الدعاء',['arf','arfd','tk1']);
   if(m===12&&d>=11&&d<=13)A('tash',85,'🐑',w=>w+' '+['أول','ثاني','ثالث'][d-11]+' أيام التشريق',()=>'أيام أكل وشرب وذكر لله · لا تُصام',['tash','qtash','tk1','tk2','tkn'],{eid:1});
