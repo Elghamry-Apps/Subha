@@ -1591,7 +1591,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.31.1';
+var APP_VERSION='1.31.2';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -1873,7 +1873,7 @@ function prayerTimes(date,lat,lng){
   let asr=at(asrA(13/24),13/24,0);if(isNaN(asr))asr=noon(.5)+(maghrib-noon(.5))/2;
   const dhuhr=noon(.5)+1/60;
   const base=Date.UTC(y,m-1,d);const D=hh=>new Date(base+Math.round((hh+o)*60)*60000);
-  return[['الفجر',D(fajr)],['الشروق',D(sunrise)],['الظهر',D(dhuhr)],['العصر',D(asr)],['المغرب',D(maghrib)],['العشاء',D(isha)]];
+  return[['الفجر',D(fajr)],['الشروق',D(sunrise)],[D(dhuhr).getDay()===5?'الجمعة':'الظهر',D(dhuhr)],['العصر',D(asr)],['المغرب',D(maghrib)],['العشاء',D(isha)]];
 }
 function hijriMonth(dt){try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(dt)}catch(e){return 0}}
 const tfmt=new Intl.DateTimeFormat('ar-SA-u-nu-arab',{hour:'numeric',minute:'2-digit'});
