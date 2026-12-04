@@ -861,6 +861,11 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
 .asi{position:relative;background:#fffaf1;border:1px solid #e2cda8;border-radius:14px;padding:10px 8px 8px;text-align:center}.asi b{display:block;font:700 24px/1.5 Amiri,serif;color:#14513d}.asi small{display:block;font:500 12.5px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#5a4630}
 .asn{position:absolute;top:6px;inset-inline-start:8px;font:700 11px "IBM Plex Sans Arabic",sans-serif;color:#b08a52}
 .asnote{font-size:12.5px;line-height:1.8;color:#6b5236;background:#f4ead8;border-radius:12px;padding:8px 10px;margin-top:12px}.asnone{grid-column:1/-1;text-align:center;color:#6b5236}
+
+/* آية النداء يوم الجمعة */
+.rem.jcall{display:flex;align-items:center;gap:10px;background:#14513d!important;color:#fff;border:1px solid #1f8f55;text-align:center;cursor:default}
+.rem.jcall>div{flex:1}.rem.jcall .jcv{display:block;font:400 21px/2 "KFGQPC Hafs","Amiri Quran",Amiri,serif;color:#fff3cf}.rem.jcall small{color:#cfe3d8;font-size:12px}
+.rem.jcall .done{background:#ffe7a8;color:#14513d;border:0;font-weight:800}
 </style>
 </head>
 <body>
@@ -1579,7 +1584,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.31.2';
+var APP_VERSION='1.31.3';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -1764,11 +1769,18 @@ function reminders(now,T){
   if(amTime&&S.amOk!==ak)ad.push({k:'am',t:'أذكار الصباح',d:'اضغط لبدء الأذكار'});
   if(pmTime&&S.pmOk!==ek)ad.push({k:'pm',t:'أذكار المساء',d:'اضغط لبدء الأذكار'});
   let html=ad.map(r=>`<button class="rem adr" data-ad="${r.k}">${SUNI[r.k]}<div><b>${r.t}</b><small>${r.d}</small></div><span class="done" data-addis="${r.k}" role="button">قرأتها ✓</span></button>`).join('')+out.map(r=>`<button class="rem${r.sl?' two':''}" data-s="${r.s}">${BOOK}<div><b>${r.t}</b><small>${r.d}</small></div>${r.sl?'<span class="done" data-sleep="1" role="button">أذكار النوم</span>':''}<span class="done" data-done="${r.s}" role="button">قرأتها ✓</span></button>`).join('');
-  html=jum+html;
+  // قبل أذان الجمعة بنصف ساعة حتى نصف ساعة بعده: آية النداء، تبقى حتى يضغط «تم» أو ينتهي الوقت
+  let jc='';
+  if(wd===5){const dh=T[2][1],jk2=now.toLocaleDateString('en-CA');
+    if(now>=dh-18e5&&now<+dh+18e5&&S.jcDone!==jk2){
+      if(now<dh)sysNotify('jc-'+jk2,'اقترب وقت صلاة الجمعة','﴿إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ﴾');
+      jc=`<div class="rem jcall"><div><b class="jcv">﴿يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِذَا نُودِيَ لِلصَّلَوٰةِ مِن يَوۡمِ ٱلۡجُمُعَةِ فَٱسۡعَوۡاْ إِلَىٰ ذِكۡرِ ٱللَّهِ وَذَرُواْ ٱلۡبَيۡعَۚ ذَٰلِكُمۡ خَيۡرٞ لَّكُمۡ إِن كُنتُمۡ تَعۡلَمُونَ﴾</b><small>[الجمعة: ٩]</small></div><span class="done" data-jc="1" role="button">تم ✓</span></div>`}}
+  html=jc+jum+html;
   if($('rems').innerHTML!==html)$('rems').innerHTML=html;
 }
 $('rems').addEventListener('click',e=>{
   if(e.target.closest('[data-nf]')===null&&e.target.closest('.rem.jum')&&!e.target.closest('[data-jum]')){openDua();return}
+  if(e.target.closest('[data-jc]')){S.jcDone=new Date().toLocaleDateString('en-CA');save();clockTick();return}
   if(e.target.closest('[data-jum]')){S.jumDone=new Date().toLocaleDateString('en-CA');save();clockTick();return}
   if(e.target.closest('[data-nf]')){try{Notification.requestPermission().then(()=>clockTick())}catch(x){}return}
   const dis=e.target.closest('[data-addis]');
