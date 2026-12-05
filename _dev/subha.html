@@ -1320,6 +1320,8 @@ html{touch-action:manipulation}
     <select id="methSel"></select>
     <label class="lbl" for="asrSel">صلاة العصر</label>
     <select id="asrSel"><option value="auto">حسب الطريقة</option><option value="1">الجمهور (الشافعي والمالكي والحنبلي)</option><option value="2">الحنفي</option></select>
+    <label class="lbl" for="hAdjSel">التاريخ الهجري</label>
+    <select id="hAdjSel"><option value="0">حسب تقويم أم القرى</option><option value="-1">إنقاص يوم</option><option value="1">زيادة يوم</option></select>
     <div class="row"><button class="chip" id="gps" type="button">تحديث الموقع تلقائياً من GPS</button></div>
     <p class="msg" id="gpsMsg"></p>
     <input id="gmap" placeholder="الصق رابط قوقل ماب أو الإحداثيات (25.94, 49.55)" inputmode="url">
@@ -1627,7 +1629,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.3';
+var APP_VERSION='1.32.4';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -1876,9 +1878,16 @@ const METHODS={
  uq:{n:'أم القرى (السعودية)',f:18.5,im:90,ram:120},eg:{n:'الهيئة المصرية العامة للمساحة',f:19.5,i:17.5},
  mwl:{n:'رابطة العالم الإسلامي',f:18,i:17},isna:{n:'أمريكا الشمالية (ISNA)',f:15,i:15},
  kar:{n:'جامعة العلوم الإسلامية بكراتشي',f:18,i:18,asr:2},kw:{n:'وزارة الأوقاف الكويتية',f:18,i:17.5},
- ae:{n:'الهيئة العامة للشؤون الإسلامية (الإمارات)',f:18.2,i:18.2},qa:{n:'وزارة الأوقاف القطرية',f:18,im:90},
- tr:{n:'رئاسة الشؤون الدينية (تركيا)',f:18,i:17},sg:{n:'ماليزيا / سنغافورة / إندونيسيا',f:20,i:18},ma:{n:'وزارة الأوقاف المغربية',f:19,i:17}};
+ ae:{n:'الهيئة العامة للشؤون الإسلامية (الإمارات)',f:18.2,i:18.2,adj:[0,0,2,0,3,0]},qa:{n:'وزارة الأوقاف القطرية',f:18,im:90},
+ tr:{n:'رئاسة الشؤون الدينية (تركيا)',f:18,i:17,adj:[0,-7,4,4,7,0]},sg:{n:'ماليزيا / سنغافورة / إندونيسيا',f:20,i:18},ma:{n:'وزارة الأوقاف المغربية',f:19,i:17,adj:[0,0,4,0,5,0]}};
 const TZCITY={'Africa/Cairo':'القاهرة','Asia/Riyadh':'الرياض','Asia/Kuwait':'الكويت','Asia/Dubai':'دبي','Asia/Qatar':'الدوحة','Asia/Bahrain':'المنامة','Asia/Muscat':'مسقط','Asia/Amman':'عمّان','Asia/Beirut':'بيروت','Asia/Damascus':'دمشق','Asia/Baghdad':'بغداد','Asia/Jerusalem':'القدس','Asia/Hebron':'القدس','Asia/Gaza':'غزة','Asia/Aden':'صنعاء','Africa/Khartoum':'الخرطوم','Africa/Tripoli':'طرابلس','Africa/Tunis':'تونس','Africa/Algiers':'الجزائر','Africa/Casablanca':'الدار البيضاء','Africa/Nouakchott':'نواكشوط','Africa/Mogadishu':'مقديشو','Africa/Nairobi':'نيروبي','Africa/Lagos':'لاغوس','Africa/Dakar':'داكار','Africa/Johannesburg':'جوهانسبرغ','Europe/Istanbul':'إسطنبول','Asia/Istanbul':'إسطنبول','Asia/Tehran':'طهران','Asia/Karachi':'كراتشي','Asia/Kabul':'كابول','Asia/Kolkata':'نيودلهي','Asia/Calcutta':'نيودلهي','Asia/Dhaka':'دكا','Asia/Kuala_Lumpur':'كوالالمبور','Asia/Singapore':'سنغافورة','Asia/Jakarta':'جاكرتا','Europe/London':'لندن','Europe/Paris':'باريس','Europe/Berlin':'برلين','Europe/Amsterdam':'أمستردام','Europe/Brussels':'بروكسل','Europe/Vienna':'فيينا','Europe/Rome':'روما','Europe/Madrid':'مدريد','Europe/Stockholm':'ستوكهولم','Europe/Oslo':'أوسلو','Europe/Copenhagen':'كوبنهاغن','Europe/Moscow':'موسكو','America/New_York':'نيويورك','America/Detroit':'ديترويت','America/Toronto':'تورونتو','America/Montreal':'مونتريال','America/Chicago':'شيكاغو','America/Los_Angeles':'لوس أنجلوس','Australia/Sydney':'سيدني','Australia/Melbourne':'ملبورن'};
+const CTZ={"الرياض": "Asia/Riyadh", "مكة المكرمة": "Asia/Riyadh", "المدينة المنورة": "Asia/Riyadh", "جدة": "Asia/Riyadh", "الدمام": "Asia/Riyadh", "الخبر": "Asia/Riyadh", "الظهران": "Asia/Riyadh", "الجبيل": "Asia/Riyadh", "الأحساء": "Asia/Riyadh", "بقيق": "Asia/Riyadh", "رأس تنورة": "Asia/Riyadh", "الخفجي": "Asia/Riyadh", "حفر الباطن": "Asia/Riyadh", "الطائف": "Asia/Riyadh", "تبوك": "Asia/Riyadh", "أبها": "Asia/Riyadh", "بريدة": "Asia/Riyadh", "حائل": "Asia/Riyadh", "جازان": "Asia/Riyadh", "نجران": "Asia/Riyadh", "القاهرة": "Africa/Cairo", "الجيزة": "Africa/Cairo", "الإسكندرية": "Africa/Cairo", "المنصورة": "Africa/Cairo", "طنطا": "Africa/Cairo", "الزقازيق": "Africa/Cairo", "دمياط": "Africa/Cairo", "بورسعيد": "Africa/Cairo", "الإسماعيلية": "Africa/Cairo", "السويس": "Africa/Cairo", "الفيوم": "Africa/Cairo", "بني سويف": "Africa/Cairo", "المنيا": "Africa/Cairo", "أسيوط": "Africa/Cairo", "سوهاج": "Africa/Cairo", "قنا": "Africa/Cairo", "الأقصر": "Africa/Cairo", "أسوان": "Africa/Cairo", "الغردقة": "Africa/Cairo", "شرم الشيخ": "Africa/Cairo", "مرسى مطروح": "Africa/Cairo", "الكويت": "Asia/Kuwait", "المنامة": "Asia/Bahrain", "الدوحة": "Asia/Qatar", "أبوظبي": "Asia/Dubai", "دبي": "Asia/Dubai", "الشارقة": "Asia/Dubai", "مسقط": "Asia/Muscat", "صنعاء": "Asia/Aden", "عدن": "Asia/Aden", "عمّان": "Asia/Amman", "القدس": "Asia/Jerusalem", "غزة": "Asia/Gaza", "بيروت": "Asia/Beirut", "دمشق": "Asia/Damascus", "حلب": "Asia/Damascus", "بغداد": "Asia/Baghdad", "البصرة": "Asia/Baghdad", "أربيل": "Asia/Baghdad", "الخرطوم": "Africa/Khartoum", "طرابلس": "Africa/Tripoli", "بنغازي": "Africa/Tripoli", "تونس": "Africa/Tunis", "الجزائر": "Africa/Algiers", "وهران": "Africa/Algiers", "الرباط": "Africa/Casablanca", "الدار البيضاء": "Africa/Casablanca", "مراكش": "Africa/Casablanca", "نواكشوط": "Africa/Nouakchott", "مقديشو": "Africa/Mogadishu", "نيروبي": "Africa/Nairobi", "لاغوس": "Africa/Lagos", "داكار": "Africa/Dakar", "جوهانسبرغ": "Africa/Johannesburg", "إسطنبول": "Europe/Istanbul", "أنقرة": "Europe/Istanbul", "طهران": "Asia/Tehran", "كراتشي": "Asia/Karachi", "لاهور": "Asia/Karachi", "إسلام آباد": "Asia/Karachi", "كابول": "Asia/Kabul", "نيودلهي": "Asia/Kolkata", "مومباي": "Asia/Kolkata", "حيدر آباد": "Asia/Kolkata", "دكا": "Asia/Dhaka", "كوالالمبور": "Asia/Kuala_Lumpur", "سنغافورة": "Asia/Singapore", "جاكرتا": "Asia/Jakarta", "لندن": "Europe/London", "برمنغهام": "Europe/London", "مانشستر": "Europe/London", "باريس": "Europe/Paris", "برلين": "Europe/Berlin", "أمستردام": "Europe/Amsterdam", "بروكسل": "Europe/Brussels", "فيينا": "Europe/Vienna", "روما": "Europe/Rome", "مدريد": "Europe/Madrid", "ستوكهولم": "Europe/Stockholm", "أوسلو": "Europe/Oslo", "كوبنهاغن": "Europe/Copenhagen", "موسكو": "Europe/Moscow", "نيويورك": "America/New_York", "واشنطن": "America/New_York", "شيكاغو": "America/Chicago", "ديترويت": "America/Detroit", "هيوستن": "America/Chicago", "لوس أنجلوس": "America/Los_Angeles", "تورونتو": "America/Toronto", "مونتريال": "America/Toronto", "سيدني": "Australia/Sydney", "ملبورن": "Australia/Melbourne"};
+const DEV_TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return''}})();
+/* إذا اختار المستخدم مدينة يدوياً في منطقة زمنية غير منطقة جهازه، تُعرض المواقيت بتوقيت تلك المدينة (مع مراعاة التوقيت الصيفي فيها) */
+function locTZ(){try{if(!S.manual||!S.loc)return null;const z=CTZ[S.loc.n];if(!z||z===DEV_TZ)return null;
+  const t=new Date(),f=o=>new Intl.DateTimeFormat('en-GB',{timeZone:o,hour:'2-digit',minute:'2-digit',day:'2-digit',hour12:false}).format(t);return f(z)===f(DEV_TZ)?null:z}catch(e){return null}}
+const _tf={};function tfFor(z){const k=z||'';return _tf[k]||(_tf[k]=new Intl.DateTimeFormat('ar-SA-u-nu-arab',{hour:'numeric',minute:'2-digit',...(z?{timeZone:z}:{})}))}
+function ymdIn(date,z){if(!z)return[date.getFullYear(),date.getMonth()+1,date.getDate()];const p=new Intl.DateTimeFormat('en-CA',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date),g=t=>+p.find(x=>x.type===t).value;return[g('year'),g('month'),g('day')]}
 const cityByName=n=>CITIES.find(c=>c[0]===n);
 function kmBetween(a1,o1,a2,o2){const p1=a1*Math.PI/180,p2=a2*Math.PI/180,dp=p2-p1,dl=(o2-o1)*Math.PI/180;const x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 12742*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 let _mk='',_mv=null;
@@ -1899,7 +1908,7 @@ function sun(jd){const D=jd-2451545,g=fx(357.529+.98560028*D,360),q=fx(280.459+.
   const RA=deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15;return{decl:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:q/15-fx(RA,24)}}
 function prayerTimes(date,lat,lng){
   const M=METHODS[methodKey(lat,lng)]||METHODS.mwl,asrF=S.asr==='2'?2:S.asr==='1'?1:(M.asr||1);
-  const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();
+  const [y,m,d]=ymdIn(date,locTZ());
   let Y=y,MM=m;if(MM<=2){Y--;MM+=12}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
   const jd=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(MM+1))+d+B-1524.5-lng/(15*24);
   const noon=t=>fx(12-sun(jd+t).eqt,24);
@@ -1915,13 +1924,15 @@ function prayerTimes(date,lat,lng){
   else{isha=at(M.i,18/24,0);const ip=M.i/60*night;if(isNaN(isha)||isha-maghrib>ip)isha=maghrib+ip}
   let asr=at(asrA(13/24),13/24,0);if(isNaN(asr))asr=noon(.5)+(maghrib-noon(.5))/2;
   const dhuhr=noon(.5)+1/60;
-  const base=Date.UTC(y,m-1,d);const D=hh=>new Date(base+Math.round((hh+o)*60)*60000);
-  return[['الفجر',D(fajr)],['الشروق',D(sunrise)],[D(dhuhr).getDay()===5?'الجمعة':'الظهر',D(dhuhr)],['العصر',D(asr)],['المغرب',D(maghrib)],['العشاء',D(isha)]];
+  const base=Date.UTC(y,m-1,d),aj=M.adj||[0,0,0,0,0,0];const D=(hh,k)=>new Date(base+(Math.round((hh+o)*60)+aj[k])*60000);
+  const fri=new Date(Date.UTC(y,m-1,d)).getUTCDay()===5;
+  return[['الفجر',D(fajr,0)],['الشروق',D(sunrise,1)],[fri?'الجمعة':'الظهر',D(dhuhr,2)],['العصر',D(asr,3)],['المغرب',D(maghrib,4)],['العشاء',D(isha,5)]];
 }
-function hijriMonth(dt){try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(dt)}catch(e){return 0}}
-const tfmt=new Intl.DateTimeFormat('ar-SA-u-nu-arab',{hour:'numeric',minute:'2-digit'});
+/* تعديل التاريخ الهجري يوماً للبلاد التي تعتمد رؤية محلية (مثل مصر أحياناً) */
+const hShift=dt=>new Date(dt.getTime()+((S&&S.hAdj)||0)*864e5);
+function hijriMonth(dt){try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(hShift(dt))}catch(e){return 0}}
 const hfmt=(()=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return null}})();
-const short=d=>tfmt.format(d).replace(/\s?[صم]$/,'');
+const short=d=>tfFor(locTZ()).format(d).replace(/\s?[صم]$/,'');
 function dur(ms){const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60),r=m%60;return h?`${f(h)} س ${f(r)} د`:`${f(r)} د`}
 let lastPeriod=null;
 // morning adhkar until Duha (two-thirds of the way from sunrise to Dhuhr, ≈10 am in Riyadh); evening adhkar until midnight
@@ -1933,9 +1944,9 @@ function periodOf(now,T){const t=i=>T[i][1];
 function clockTick(){
   try{if(newDay(true))render(false)}catch(e){}
   const now=new Date();
-  $('now').textContent=new Intl.DateTimeFormat('ar-SA-u-nu-arab',{hour:'numeric',minute:'2-digit'}).format(now);
-  $('hij').textContent=hfmt?hfmt.format(now):'';
-  $('cityN').textContent=S.locAsk?'حدّد موقعك':S.loc.n;
+  $('now').textContent=tfFor(locTZ()).format(now);
+  $('hij').textContent=hfmt?(S.hAdj?new Intl.DateTimeFormat('ar-SA',{weekday:'long'}).format(now)+'، '+new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(hShift(now)):hfmt.format(now)):'';
+  $('cityN').textContent=S.locAsk?'حدّد موقعك':S.loc.n+(locTZ()?' · بتوقيتها':'');
   const T=prayerTimes(now,S.loc.lat,S.loc.lng);
   let ni=T.findIndex(x=>x[1]>now),nextT;
   if(ni<0){const tm=new Date(now);tm.setDate(tm.getDate()+1);nextT=prayerTimes(tm,S.loc.lat,S.loc.lng)[0];ni=0}else nextT=T[ni];
@@ -1967,7 +1978,7 @@ function openLoc(){
   $('citySel').innerHTML=(cityByName(S.loc.n)?'':`<option selected>${esc(S.loc.n)}</option>`)+groups.map(g=>`<optgroup label="${g}">`+CITIES.map((c,i)=>c[4]===g?`<option value="${i}"${c[0]===S.loc.n?' selected':''}>${c[0]}</option>`:'').join('')+'</optgroup>').join('');
   const auto=METHODS[methodKey(S.loc.lat,S.loc.lng)];
   $('methSel').innerHTML=`<option value="auto">تلقائي حسب البلد</option>`+Object.entries(METHODS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
-  $('methSel').value=S.method||'auto';$('asrSel').value=S.asr||'auto';
+  $('methSel').value=S.method||'auto';$('asrSel').value=S.asr||'auto';$('hAdjSel').value=String(S.hAdj||0);
   updMethInfo();
   $('lat').value=S.loc.lat;$('lng').value=S.loc.lng;$('autoSw').checked=!!S.auto;$('gpsMsg').textContent='';
   $('locSheet').classList.add('on');
@@ -1976,6 +1987,7 @@ function updMethInfo(){_mk='';const M=METHODS[methodKey(S.loc.lat,S.loc.lng)];
   $('methInfo').textContent=`الطريقة المستخدمة الآن: ${M.n} — الفجر ${f(M.f)}°، العشاء ${M.im?`بعد المغرب بـ${f(M.im)} دقيقة`+(M.ram?` (${f(M.ram)} في رمضان)`:''):f(M.i)+'°'}. قد تختلف المواقيت دقيقة أو دقيقتين عن التقويم الرسمي.`}
 $('methSel').onchange=()=>{S.method=$('methSel').value;save();updMethInfo();clockTick()};
 $('asrSel').onchange=()=>{S.asr=$('asrSel').value;save();clockTick()};
+$('hAdjSel').onchange=()=>{S.hAdj=+$('hAdjSel').value||0;save();prsLast='';clockTick()};
 $('cityBtn').onclick=openLoc;
 $('citySel').onchange=()=>{S.manual=1;const c=CITIES[+$('citySel').value];if(c){S.loc={n:c[0],lat:c[1],lng:c[2]};S.locAsk=0;setTimeout(updMethInfo,0);$('lat').value=c[1];$('lng').value=c[2];save();clockTick()}};
 $('coordSave').onclick=()=>{S.manual=1;const la=parseFloat($('lat').value),lo=parseFloat($('lng').value);
@@ -2476,7 +2488,7 @@ $('bkFile').onchange=async()=>{const f=$('bkFile').files[0];$('bkFile').value=''
 /* ===== Ramadan mode: appears by itself in Ramadan (Umm al-Qura), with a ±1 day correction for the local moon sighting ===== */
 const RMDEF=['صيام اليوم','صلاة التراويح / القيام','ورد القرآن','صدقة','أذكار الصباح والمساء','الدعاء قبل الإفطار'];
 function rmS(){if(!S.rm||typeof S.rm!=='object')S.rm={off:0,items:RMDEF.slice(),days:{}};return S.rm}
-function hparts(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);const g=t=>+(p.find(x=>x.type===t)||{}).value;return{d:g('day'),m:g('month'),y:parseInt((p.find(x=>x.type==='year')||{}).value)}}catch(e){return null}}
+function hparts(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(hShift(d));const g=t=>+(p.find(x=>x.type===t)||{}).value;return{d:g('day'),m:g('month'),y:parseInt((p.find(x=>x.type==='year')||{}).value)}}catch(e){return null}}
 // Ramadan day of the fast (daytime date) and of the coming night (after Maghrib the night belongs to the next day)
 function rmInfo(now,T){const o=rmS().off||0,day=new Date(now);day.setDate(day.getDate()+o);const h=hparts(day);if(!h)return null;
   const mg=T[4][1];let night=null;
