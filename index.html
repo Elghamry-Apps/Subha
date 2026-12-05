@@ -875,6 +875,15 @@ body.th-pm .rtbody,body.th-dark .rtbody{color:#efe2c8}
 /* الآيفون: منع تكبير الصفحة بالنقر المزدوج السريع، ومنع قائمة النسخ عند الضغط المطوّل على أزرار العدّ */
 html{touch-action:manipulation}
 #ring,#devBtn,#darkOv{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* زر الإرسال */
+.hact button.snd{background:#16794a;color:#fff;border-color:#16794a}
+.qdu .hact{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.qdu .hact button{border:1px solid #d9c29a;background:#fff8ea;border-radius:999px;min-height:36px;padding:0 16px;font:700 13px "IBM Plex Sans Arabic",sans-serif;color:#5a3d1e;cursor:pointer}
+.qdu .hact button.snd,.hdua .hact button.snd{background:#16794a;color:#fff;border-color:#16794a}
+.sndov{position:fixed;inset:0;z-index:200;background:#0007;display:flex;align-items:flex-end;justify-content:center}
+.sndbox{background:#fffaf1;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;text-align:center;font-family:"IBM Plex Sans Arabic",sans-serif}
+.sndbox b{font-size:16px;color:#3d2a10}.sndbox a,.sndbox button{display:block;min-height:46px;line-height:46px;border-radius:14px;border:1px solid #d9c29a;background:#fff;color:#14513d;font:700 15px "IBM Plex Sans Arabic",sans-serif;text-decoration:none}
 </style>
 </head>
 <body>
@@ -1605,7 +1614,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.31.4';
+var APP_VERSION='1.32.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2627,9 +2636,13 @@ async function qdShow(){
         html+=(i===st?'<span class="qdh">':'')+esc(x.w)+(i<W.length-1&&W[i+1].j===x.j?' ':'')});
       html+='</span> <span class="an">﴿'+arN(a+cur)+'﴾</span>';
       const ref='سورة '+SN[s-1]+' · '+(a===b?'الآية '+arN(a):'الآيات '+arN(a)+'–'+arN(b));
-      return `<div class="qdu"><span class="qdn">${arN(n)}</span>${t?`<small class="qdt">${t}</small>`:''}<p class="qdx">${html}</p><button class="qdr" data-qs="${s}" data-qa="${a}">${ref} ←</button></div>`}).join('');
+      qdTxt[n]='﴿'+ay.join(' ')+'﴾\n['+ref.replace(' · ','، ')+']';
+      return `<div class="qdu"><span class="qdn">${arN(n)}</span>${t?`<small class="qdt">${t}</small>`:''}<p class="qdx">${html}</p><button class="qdr" data-qs="${s}" data-qa="${a}">${ref} ←</button><div class="hact"><button data-qcopy="${n}">نسخ</button><button data-qsend="${n}" class="snd">إرسال</button></div></div>`}).join('');
   $('qdBody').innerHTML='<p class="calnote">أدعية وردت في القرآن الكريم، منقولة من نص المصحف نفسه. اضغط على اسم السورة لفتح الآية في المصحف.</p>'+items;$('qdSheet').scrollTop=0}
-$('qdBody').addEventListener('click',e=>{const r=e.target.closest('[data-qs]');if(!r)return;$('qdSheet').classList.remove('on');mOpen(+r.dataset.qs,+r.dataset.qa)});
+$('qdBody').addEventListener('click',async e=>{
+  const sd=e.target.closest('[data-qsend]');if(sd){shareText(qdTxt[+sd.dataset.qsend]);return}
+  const cp=e.target.closest('[data-qcopy]');if(cp){try{await navigator.clipboard.writeText(qdTxt[+cp.dataset.qcopy]);cp.textContent='تم النسخ ✓'}catch(x){cp.textContent='تعذّر النسخ'}setTimeout(()=>cp.textContent='نسخ',1200);return}
+  const r=e.target.closest('[data-qs]');if(!r)return;$('qdSheet').classList.remove('on');mOpen(+r.dataset.qs,+r.dataset.qa)});
 async function hShow(view,c,i){
   hView=view;if(c!=null)hC=c;hTabs();
   $('hBody').innerHTML='<p class="qmsg">جارٍ تحميل حصن المسلم…</p>';
@@ -2654,7 +2667,7 @@ async function hShow(view,c,i){
   /* chapter */
   const ch=H[hC];$('hTitle').textContent=ch.t;
   const bm=new Set(S.hbm.filter(b=>b.c===hC).map(b=>b.i));
-  $('hBody').innerHTML=`<p class="htitle">${esc(ch.t)}</p>`+ch.x.map((t,j)=>`<div class="hdua" id="hd${j}"><span class="hn">${arN(j+1)}</span><p style="font-size:calc(clamp(19px,5vw,23px)*${hSize})">${hFmt(t)}</p>${ch.f[j]?`<div class="hf">${esc(ch.f[j])}</div>`:''}<div class="hact"><button data-hcopy="${j}">نسخ</button><button data-hstar="${j}" class="${bm.has(j)?'on':''}">${bm.has(j)?'★ في المفضلة':'☆ المفضلة'}</button></div></div>`).join('')+
+  $('hBody').innerHTML=`<p class="htitle">${esc(ch.t)}</p>`+ch.x.map((t,j)=>`<div class="hdua" id="hd${j}"><span class="hn">${arN(j+1)}</span><p style="font-size:calc(clamp(19px,5vw,23px)*${hSize})">${hFmt(t)}</p>${ch.f[j]?`<div class="hf">${esc(ch.f[j])}</div>`:''}<div class="hact"><button data-hcopy="${j}">نسخ</button><button data-hsend="${j}" class="snd">إرسال</button><button data-hstar="${j}" class="${bm.has(j)?'on':''}">${bm.has(j)?'★ في المفضلة':'☆ المفضلة'}</button></div></div>`).join('')+
     (ch.f.length>ch.x.length?`<div class="hdua"><div class="hf">${ch.f.slice(ch.x.length).map(esc).join('\n')}</div></div>`:'')+
     `<div class="mnav"><button id="hPrev" ${hC===0?'disabled':''}>→ السابق</button><button id="hIdx">الأبواب</button><button id="hNext" ${hC===H.length-1?'disabled':''}>التالي ←</button></div>`;
   $('hPrev').onclick=()=>hShow('ch',hC-1);$('hNext').onclick=()=>hShow('ch',hC+1);$('hIdx').onclick=()=>hShow('idx');
@@ -2664,6 +2677,8 @@ $('hBody').addEventListener('click',async e=>{
   const st=e.target.closest('[data-hstar]');
   if(st){const j=+st.dataset.hstar,k=S.hbm.findIndex(b=>b.c===hC&&b.i===j);if(k>=0)S.hbm.splice(k,1);else S.hbm.unshift({c:hC,i:j});save();
     st.classList.toggle('on',k<0);st.textContent=k<0?'★ في المفضلة':'☆ المفضلة';return}
+  const sd=e.target.closest('[data-hsend]');
+  if(sd){shareText(HISN[hC].x[+sd.dataset.hsend]+'\n— حصن المسلم: '+HISN[hC].t);return}
   const cp=e.target.closest('[data-hcopy]');
   if(cp){const t=HISN[hC].x[+cp.dataset.hcopy]+'\n— حصن المسلم: '+HISN[hC].t;try{await navigator.clipboard.writeText(t);cp.textContent='تم النسخ ✓'}catch(x){cp.textContent='تعذّر النسخ'}setTimeout(()=>cp.textContent='نسخ',1200);return}
   const g=e.target.closest('[data-hc]');if(g)hShow('ch',+g.dataset.hc,+(g.dataset.hi||0));
@@ -3121,6 +3136,15 @@ function asRender(){const q=String($('asQ').value||'').replace(/[ً-ْٰ]/g,'').
 $('asOpen').onclick=()=>{$('asQ').value='';asRender();$('asSheet').classList.add('on');$('asSheet').scrollTop=0};
 $('asClose').onclick=()=>$('asSheet').classList.remove('on');$('asQ').addEventListener('input',asRender);
 
+/* ===== إرسال النص (واتساب، ماسنجر، تليجرام…) ===== */
+var qdTxt=[];
+async function shareText(t){const full=t+'\n\n📿 سبحة المسلم الجامعة\n'+SHARE_URL;
+  if(navigator.share){try{await navigator.share({text:full})}catch(e){}return}
+  const o=document.createElement('div');o.className='sndov';const u=encodeURIComponent(full);
+  o.innerHTML=`<div class="sndbox"><b>إرسال إلى</b><a target="_blank" rel="noopener" href="https://wa.me/?text=${u}">واتساب</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(SHARE_URL)}&text=${encodeURIComponent(t+'\n\n📿 سبحة المسلم الجامعة')}">تليجرام</a><button data-c>نسخ النص</button><button data-x>إلغاء</button></div>`;
+  o.onclick=async e=>{if(e.target===o||e.target.closest('[data-x]')||e.target.closest('a')){setTimeout(()=>o.remove(),100);return}
+    if(e.target.closest('[data-c]')){try{await navigator.clipboard.writeText(full);e.target.textContent='تم النسخ ✓'}catch(x){}setTimeout(()=>o.remove(),800)}};
+  document.body.appendChild(o)}
 }
 
 /* زر الرجوع في الهاتف: يغلق النافذة المفتوحة بدل الخروج من التطبيق */
