@@ -879,6 +879,21 @@ html{touch-action:manipulation}
 .sndov{position:fixed;inset:0;z-index:200;background:#0007;display:flex;align-items:flex-end;justify-content:center}
 .sndbox{background:#fffaf1;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;text-align:center;font-family:"IBM Plex Sans Arabic",sans-serif}
 .sndbox b{font-size:16px;color:#3d2a10}.sndbox a,.sndbox button{display:block;min-height:46px;line-height:46px;border-radius:14px;border:1px solid #d9c29a;background:#fff;color:#14513d;font:700 15px "IBM Plex Sans Arabic",sans-serif;text-decoration:none}
+
+/* تفاصيل الاسم */
+.asi{cursor:pointer}
+.asdet{position:fixed;inset:0;z-index:120;background:#0009;display:none;align-items:center;justify-content:center;padding:16px}
+.asdet.on{display:flex}
+.asdbox{position:relative;width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#fffaf1;border-radius:24px;padding:18px 16px 16px;text-align:center;box-shadow:0 12px 40px #0008;border:3px double #c9a067}
+.asdx{position:absolute;top:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;border:1px solid #d9c29a;background:#fff;font-size:16px;color:#5a3d1e;cursor:pointer}
+.asdh{font:400 17px/1.9 Amiri,serif;color:#3d2a10;background:#f4ead8;border-radius:14px;padding:10px 12px;margin:34px 0 14px}.asdh small{display:block;font:600 12px "IBM Plex Sans Arabic",sans-serif;color:#7a5212}
+.asdn{display:inline-block;font:700 12.5px "IBM Plex Sans Arabic",sans-serif;color:#fff;background:#16794a;border-radius:999px;padding:3px 12px}
+.asdname{display:block;font:700 clamp(64px,20vw,96px)/1.5 Amiri,serif;color:#14513d;margin:6px 0 2px}
+.asdm{font:500 19px/1.8 "IBM Plex Sans Arabic",sans-serif;color:#3d2a10;margin:0 6px 6px}
+.asds{display:block;font-size:12.5px;color:#8a6a3c;margin-bottom:12px}
+.asdact,.asdnav{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.asdact button,.asdnav button{flex:1;min-height:46px;border-radius:999px;border:1px solid #d9c29a;background:#fff8ea;font:700 15px "IBM Plex Sans Arabic",sans-serif;color:#5a3d1e;cursor:pointer}
+.asdact button.snd{background:#16794a;border-color:#16794a;color:#fff}
 </style>
 </head>
 <body>
@@ -1208,6 +1223,16 @@ html{touch-action:manipulation}
     <div id="rmBody"></div>
   </div></div>
 </div>
+<div class="asdet" id="asDet" role="dialog" aria-modal="true" aria-label="اسم من أسماء الله الحسنى"><div class="asdbox">
+  <button class="asdx" id="asdX" aria-label="إغلاق">✕</button>
+  <p class="asdh">قال رسول الله ﷺ: «إنَّ للهِ تسعةً وتسعين اسمًا، مائةً إلا واحدًا، مَن أحصاها دخل الجنة»<small>متفق عليه (البخاري ومسلم)</small></p>
+  <span class="asdn" id="asdN"></span>
+  <b class="asdname" id="asdName"></b>
+  <p class="asdm" id="asdM"></p>
+  <small class="asds" id="asdS"></small>
+  <div class="asdact"><button id="asdCopy">نسخ</button><button id="asdSend" class="snd">إرسال</button></div>
+  <div class="asdnav"><button id="asdPrev">→ السابق</button><button id="asdNext">التالي ←</button></div>
+</div></div>
 <div class="sheet" id="asSheet">
   <div class="panel" role="dialog" aria-label="أسماء الله الحسنى">
     <h2>أسماء الله الحسنى</h2>
@@ -1602,7 +1627,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.0';
+var APP_VERSION='1.32.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3120,9 +3145,19 @@ var ASMA={"q": [["الله", "المعبود بحق، الجامع لصفات ا
 function asRender(){const q=String($('asQ').value||'').replace(/[ً-ْٰ]/g,'').replace(/^ال/,'').trim();
   const all=[...ASMA.q.map(x=>[...x,'ق']),...ASMA.s.map(x=>[...x,'س'])];let n=0;
   $('asList').innerHTML=all.map((x,i)=>{n++;const nm=x[0].replace(/[ً-ْٰ]/g,'');if(q&&!nm.includes(q)&&!x[1].includes(q))return'';
-    return `<div class="asi"><span class="asn">${arN(i+1)}</span><b>${x[0]}</b><small>${x[1]}</small></div>`}).join('')||'<p class="asnone">لا توجد نتيجة</p>'}
+    return `<div class="asi" data-ai="${i}" role="button"><span class="asn">${arN(i+1)}</span><b>${x[0]}</b><small>${x[1]}</small></div>`}).join('')||'<p class="asnone">لا توجد نتيجة</p>'}
 $('asOpen').onclick=()=>{$('asQ').value='';asRender();$('asSheet').classList.add('on');$('asSheet').scrollTop=0};
-$('asClose').onclick=()=>$('asSheet').classList.remove('on');$('asQ').addEventListener('input',asRender);
+$('asClose').onclick=()=>$('asSheet').classList.remove('on');
+var asCur=0;const asAll=()=>[...ASMA.q.map(x=>[...x,'q']),...ASMA.s.map(x=>[...x,'s'])];
+function asTxt(i){const x=asAll()[i];return 'قال رسول الله ﷺ: «إنَّ للهِ تسعةً وتسعين اسمًا، مائةً إلا واحدًا، مَن أحصاها دخل الجنة» متفق عليه\n\nمن أسماء الله الحسنى: «'+x[0]+'»\nمعناه: '+x[1]+'.'}
+function asShow(i){const A=asAll();asCur=(i+A.length)%A.length;const x=A[asCur];
+  $('asdN').textContent='الاسم '+arN(asCur+1)+' من ٩٩';$('asdName').textContent=x[0];$('asdM').textContent=x[1];
+  $('asdS').textContent=x[2]==='q'?'ورد في القرآن الكريم':'ورد في السنة الصحيحة';$('asDet').classList.add('on')}
+$('asList').addEventListener('click',e=>{const c=e.target.closest('[data-ai]');if(c)asShow(+c.dataset.ai)});
+$('asdX').onclick=()=>$('asDet').classList.remove('on');$('asDet').addEventListener('click',e=>{if(e.target.id==='asDet')$('asDet').classList.remove('on')});
+$('asdPrev').onclick=()=>asShow(asCur-1);$('asdNext').onclick=()=>asShow(asCur+1);
+$('asdSend').onclick=()=>shareText(asTxt(asCur));
+$('asdCopy').onclick=async()=>{const b=$('asdCopy');try{await navigator.clipboard.writeText(asTxt(asCur));b.textContent='تم النسخ ✓'}catch(x){b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ',1200)};$('asQ').addEventListener('input',asRender);
 
 /* ===== إرسال النص (واتساب، ماسنجر، تليجرام…) ===== */
 var qdTxt=[];
@@ -3138,8 +3173,8 @@ async function shareText(t){const full=t+'\n\n📿 سبحة المسلم الج�
 /* زر الرجوع في الهاتف: يغلق النافذة المفتوحة بدل الخروج من التطبيق */
 (function(){
   const $=i=>document.getElementById(i);
-  const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv'].forEach(i=>{const e=$(i);if(e)els.push(e)});
-  const X={sheet:'close',mAct:'mActX',tfBox:'tfX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX'};
+  const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv','asDet'].forEach(i=>{const e=$(i);if(e)els.push(e)});
+  const X={sheet:'close',mAct:'mActX',tfBox:'tfX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX'};
   let stack=[],depth=0,skip=0;
   const isOn=e=>e.classList.contains('on');
   function closeEl(e){const id=X[e.id]||e.id.replace(/Sheet$/,'Close');const b=$(id);if(b&&b!==e)b.click();if(isOn(e))e.classList.remove('on')}
