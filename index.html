@@ -1639,7 +1639,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.1';
+var APP_VERSION='1.32.2';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2661,11 +2661,11 @@ async function qdShow(){
         html+=(i===st?'<span class="qdh">':'')+esc(x.w)+(i<W.length-1&&W[i+1].j===x.j?' ':'')});
       html+='</span> <span class="an">﴿'+arN(a+cur)+'﴾</span>';
       const ref='سورة '+SN[s-1]+' · '+(a===b?'الآية '+arN(a):'الآيات '+arN(a)+'–'+arN(b));
-      qdTxt[n]='﴿'+ay.join(' ')+'﴾\n['+ref.replace(' · ','، ')+']';
+      qdTxt[n]='﴿'+ay.join(' ')+'﴾\n['+ref.replace(' · ','، ')+']';qdImg[n]={head:'من أدعية القرآن',text:'﴿'+ay.join(' ')+'﴾',src:ref.replace(' · ','، '),quran:1};
       return `<div class="qdu"><span class="qdn">${arN(n)}</span>${t?`<small class="qdt">${t}</small>`:''}<p class="qdx">${html}</p><button class="qdr" data-qs="${s}" data-qa="${a}">${ref} ←</button><div class="hact"><button data-qcopy="${n}">نسخ</button><button data-qsend="${n}" class="snd">إرسال</button></div></div>`}).join('');
   $('qdBody').innerHTML='<p class="calnote">أدعية وردت في القرآن الكريم، منقولة من نص المصحف نفسه. اضغط على اسم السورة لفتح الآية في المصحف.</p>'+items;$('qdSheet').scrollTop=0}
 $('qdBody').addEventListener('click',async e=>{
-  const sd=e.target.closest('[data-qsend]');if(sd){shareText(qdTxt[+sd.dataset.qsend]);return}
+  const sd=e.target.closest('[data-qsend]');if(sd){shareImage(qdImg[+sd.dataset.qsend],sd);return}
   const cp=e.target.closest('[data-qcopy]');if(cp){try{await navigator.clipboard.writeText(qdTxt[+cp.dataset.qcopy]);cp.textContent='تم النسخ ✓'}catch(x){cp.textContent='تعذّر النسخ'}setTimeout(()=>cp.textContent='نسخ',1200);return}
   const r=e.target.closest('[data-qs]');if(!r)return;$('qdSheet').classList.remove('on');mOpen(+r.dataset.qs,+r.dataset.qa)});
 async function hShow(view,c,i){
@@ -2703,7 +2703,7 @@ $('hBody').addEventListener('click',async e=>{
   if(st){const j=+st.dataset.hstar,k=S.hbm.findIndex(b=>b.c===hC&&b.i===j);if(k>=0)S.hbm.splice(k,1);else S.hbm.unshift({c:hC,i:j});save();
     st.classList.toggle('on',k<0);st.textContent=k<0?'★ في المفضلة':'☆ المفضلة';return}
   const sd=e.target.closest('[data-hsend]');
-  if(sd){shareText(HISN[hC].x[+sd.dataset.hsend]+'\n— حصن المسلم: '+HISN[hC].t);return}
+  if(sd){const j=+sd.dataset.hsend;shareImage({head:HISN[hC].t,text:HISN[hC].x[j],src:'حصن المسلم'+(((HISN[hC].f||[])[j])?' · '+HISN[hC].f[j]:'')},sd);return}
   const cp=e.target.closest('[data-hcopy]');
   if(cp){const t=HISN[hC].x[+cp.dataset.hcopy]+'\n— حصن المسلم: '+HISN[hC].t;try{await navigator.clipboard.writeText(t);cp.textContent='تم النسخ ✓'}catch(x){cp.textContent='تعذّر النسخ'}setTimeout(()=>cp.textContent='نسخ',1200);return}
   const g=e.target.closest('[data-hc]');if(g)hShow('ch',+g.dataset.hc,+(g.dataset.hi||0));
@@ -3114,28 +3114,40 @@ $('stOpen').onclick=()=>{stRender();$('stSheet').classList.add('on')};$('stClose
 
 /* ===== مشاركة الذكر كصورة ===== */
 var SHARE_URL='https://elghamry-apps.github.io/Subha/';
-async function zikrImage(){const I=info(),it=item(),txt=String(I.text||'').trim(),src=it.seq?String(I.src||''):'';
-  try{await Promise.all([document.fonts.load('700 60px Amiri'),document.fonts.load('700 40px "Reem Kufi"'),document.fonts.load('600 30px "IBM Plex Sans Arabic"')])}catch(e){}
+/* صورة بطاقة عامة: تُستعمل للذكر وحصن المسلم وأدعية القرآن وأسماء الله */
+async function cardImage(o){const head=o.head||'',txt=String(o.text||'').trim(),src=o.src||'',top=o.top||'',big=o.big||'',qf=o.quran;
+  try{await Promise.all([document.fonts.load('700 60px Amiri'),document.fonts.load('400 60px "KFGQPC Hafs"'),document.fonts.load('700 40px "Reem Kufi"'),document.fonts.load('600 30px "IBM Plex Sans Arabic"')])}catch(e){}
   const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';x.textAlign='center';
   let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#d9a868');g.addColorStop(1,'#8f5f2c');x.fillStyle=g;x.fillRect(0,0,W,H);
-  // نقش خفيف
   x.globalAlpha=.10;x.strokeStyle='#ffe7a3';x.lineWidth=3;for(let yy=60;yy<H;yy+=120)for(let xx=60;xx<W;xx+=120){x.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?18:34;x.lineTo(xx+r*Math.cos(a),yy+r*Math.sin(a))}x.closePath();x.stroke()}x.globalAlpha=1;
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
   const cx0=70,cy0=150,cw=W-140,ch=930;x.shadowColor='#0006';x.shadowBlur=40;x.shadowOffsetY=12;rr(cx0,cy0,cw,ch,46);x.fillStyle='#fffaf1';x.fill();x.shadowColor='transparent';
   x.lineWidth=4;x.strokeStyle='#c9a067';rr(cx0+18,cy0+18,cw-36,ch-36,32);x.stroke();
-  x.fillStyle='#fff3cf';x.font='700 54px "Reem Kufi","IBM Plex Sans Arabic",sans-serif';x.fillText(it.seq?String(it.t||'').replace(/[ً-ْٰ]/g,''):'من أذكار المسلم',W/2,100);
-  // تقسيم النص على أسطر
-  const wrap=(t,fs,maxW)=>{x.font=`700 ${fs}px Amiri,serif`;const out=[];t.split(/\n+/).forEach(par=>{let line='';par.split(/\s+/).forEach(w=>{const tt=line?line+' '+w:w;if(x.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt});if(line)out.push(line)});return out};
-  let fs=140,lines;const maxW=cw-120,maxH=ch-(src?230:170);
-  for(;fs>=30;fs-=3){lines=wrap(txt,fs,maxW);if(lines.length*fs*1.75<=maxH)break}
-  const lh=fs*1.75,top=cy0+(ch-(src?70:0)-lines.length*lh)/2+fs*.95;x.fillStyle='#5a3410';x.font=`700 ${fs}px Amiri,serif`;
-  lines.forEach((l,i)=>x.fillText(l,W/2,top+i*lh));
-  if(src){x.fillStyle='#8a6a3c';x.font='600 30px "IBM Plex Sans Arabic",sans-serif';x.fillText(src.length>70?src.slice(0,68)+'…':src,W/2,cy0+ch-70)}
-  // أسفل الصورة: الأيقونة والاسم والرابط
+  x.fillStyle='#fff3cf';x.font='700 54px "Reem Kufi","IBM Plex Sans Arabic",sans-serif';x.fillText(String(head).replace(/[ً-ْٰ]/g,'').slice(0,34),W/2,100);
+  const wrap=(t,font,maxW)=>{x.font=font;const out=[];t.split(/\n+/).forEach(par=>{let line='';par.split(/\s+/).forEach(w=>{const tt=line?line+' '+w:w;if(x.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt});if(line)out.push(line)});return out};
+  const maxW=cw-200;let y0=cy0+60,y1=cy0+ch-(src?110:60);
+  if(top){const tl=wrap(top,'400 38px Amiri,serif',maxW+60);x.fillStyle='#f4ead8';const th=tl.length*62+44+(o.topSrc?40:0);rr(cx0+50,y0-10,cw-100,th,22);x.fill();
+    x.fillStyle='#3d2a10';x.font='400 38px Amiri,serif';tl.forEach((l,i)=>x.fillText(l,W/2,y0+46+i*62));
+    if(o.topSrc){x.fillStyle='#7a5212';x.font='600 27px "IBM Plex Sans Arabic",sans-serif';x.fillText(o.topSrc,W/2,y0+40+tl.length*62)}y0+=th+20}
+  if(o.badge){x.font='700 26px "IBM Plex Sans Arabic",sans-serif';const bw=x.measureText(o.badge).width+44;x.fillStyle='#16794a';rr(W/2-bw/2,y0,bw,46,23);x.fill();x.fillStyle='#fff';x.fillText(o.badge,W/2,y0+33);y0+=66}
+  if(big){x.fillStyle='#14513d';let fs=200;x.font=`700 ${fs}px Amiri,serif`;while(x.measureText(big).width>maxW&&fs>80){fs-=10;x.font=`700 ${fs}px Amiri,serif`}x.fillText(big,W/2,y0+fs*.95);y0+=fs*1.25}
+  const fam=qf?'"KFGQPC Hafs","Amiri Quran",Amiri,serif':'Amiri,serif',wt=qf?400:700;
+  let fs=big?64:(qf?110:96),lines;const avail=y1-y0;
+  for(;fs>=26;fs-=2){lines=wrap(txt,`${wt} ${fs}px ${fam}`,maxW);if(lines.length*fs*1.8<=avail)break}
+  const lh=fs*1.8,ty=y0+(avail-lines.length*lh)/2+fs*1.05;x.fillStyle=big?'#3d2a10':'#5a3410';x.font=`${wt} ${fs}px ${fam}`;
+  lines.forEach((l,i)=>x.fillText(l,W/2,ty+i*lh));
+  if(src){x.fillStyle='#8a6a3c';x.font='600 28px "IBM Plex Sans Arabic",sans-serif';const sl=wrap(src,'600 28px "IBM Plex Sans Arabic",sans-serif',maxW).slice(0,2);sl.forEach((l,i)=>x.fillText(l,W/2,cy0+ch-80+i*38-(sl.length>1?20:0)))}
   try{const ic=new Image();ic.src='icon-192.png';await ic.decode();x.save();rr(W/2-60,cy0+ch+40,120,120,28);x.clip();x.drawImage(ic,W/2-60,cy0+ch+40,120,120);x.restore()}catch(e){}
   x.fillStyle='#fff3cf';x.font='700 40px "Reem Kufi","IBM Plex Sans Arabic",sans-serif';x.fillText('سبحة المسلم الجامعة',W/2,cy0+ch+205);
   x.direction='ltr';x.fillStyle='#ffe7a8';x.font='600 26px "IBM Plex Sans Arabic",sans-serif';x.fillText(SHARE_URL.replace('https://',''),W/2,cy0+ch+248);
   return await new Promise(r=>c.toBlob(r,'image/png'))}
+async function zikrImage(){const I=info(),it=item();return cardImage({head:it.seq?String(it.t||''):'من أذكار المسلم',text:String(I.text||''),src:it.seq?String(I.src||''):''})}
+async function shareImage(o,btn){if(btn){if(btn.disabled)return;btn.disabled=true}
+  try{const blob=await cardImage(o),file=new File([blob],'سبحة-المسلم.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'📿 سبحة المسلم الجامعة\n'+SHARE_URL})}catch(e){}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}}
+  catch(e){}finally{if(btn)btn.disabled=false}}
+window.cardImage=cardImage;
 window.zikrImage=zikrImage;
 $('zShare').onclick=async()=>{const b=$('zShare');if(b.disabled)return;b.disabled=true;
   try{const blob=await zikrImage(),file=new File([blob],'ذكر-سبحة-المسلم.png',{type:'image/png'});
@@ -3168,11 +3180,11 @@ function asShow(i){const A=asAll();asCur=(i+A.length)%A.length;const x=A[asCur];
 $('asList').addEventListener('click',e=>{const c=e.target.closest('[data-ai]');if(c)asShow(+c.dataset.ai)});
 $('asdX').onclick=()=>$('asDet').classList.remove('on');$('asDet').addEventListener('click',e=>{if(e.target.id==='asDet')$('asDet').classList.remove('on')});
 $('asdPrev').onclick=()=>asShow(asCur-1);$('asdNext').onclick=()=>asShow(asCur+1);
-$('asdSend').onclick=()=>shareText(asTxt(asCur));
+$('asdSend').onclick=()=>{const x=asAll()[asCur];shareImage({head:'أسماء الله الحسنى',top:'قال رسول الله ﷺ: «إنَّ للهِ تسعةً وتسعين اسمًا، مائةً إلا واحدًا، مَن أحصاها دخل الجنة»',topSrc:'متفق عليه (البخاري ومسلم)',badge:'الاسم '+arN(asCur+1)+' من ٩٩',big:x[0],text:x[1],src:x[2]==='q'?'ورد في القرآن الكريم':'ورد في السنة الصحيحة'},$('asdSend'))};
 $('asdCopy').onclick=async()=>{const b=$('asdCopy');try{await navigator.clipboard.writeText(asTxt(asCur));b.textContent='تم النسخ ✓'}catch(x){b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ',1200)};$('asQ').addEventListener('input',asRender);
 
 /* ===== إرسال النص (واتساب، ماسنجر، تليجرام…) ===== */
-var qdTxt=[];
+var qdTxt=[],qdImg=[];
 async function shareText(t){const full=t+'\n\n📿 سبحة المسلم الجامعة\n'+SHARE_URL;
   if(navigator.share){try{await navigator.share({text:full})}catch(e){}return}
   const o=document.createElement('div');o.className='sndov';const u=encodeURIComponent(full);
