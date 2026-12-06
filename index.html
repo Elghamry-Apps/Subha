@@ -1366,6 +1366,7 @@ const BASE=[
  {id:'l',t:'لَا إِلَٰهَ إِلَّا اللَّه',n:100},
  {id:'a',t:'أَسْتَغْفِرُ اللَّه',n:100},
  {id:'sb',t:'سُبْحَانَ اللَّهِ وَبِحَمْدِه',n:100},
+ {id:'sbz',t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيم',n:100},
  {id:'hq',t:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّه',n:100},
  {id:'p',t:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّد',n:100}
 ];
@@ -1641,7 +1642,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.7';
+var APP_VERSION='1.32.8';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
