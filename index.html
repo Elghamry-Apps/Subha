@@ -743,8 +743,8 @@ body.th-pm .qwrow .qwlbl,body.th-dark .qwrow .qwlbl{background:#d9b45a;color:#1f
 .rbtag::after,.qwtag::after{content:'✕';display:inline-grid;place-items:center;width:20px;height:20px;margin-inline-start:6px;border-radius:50%;background:#0003;font-size:12px;line-height:1}
 .bar{z-index:40}
 
-.darkbtn{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;border:1.5px solid #3a2c1e;background:linear-gradient(135deg,#1b1410,#000);color:#f2dcb4;border-radius:14px;padding:10px 12px;font:inherit;text-align:start;cursor:pointer}
-.darkbtn b{display:block;font:700 15px "IBM Plex Sans Arabic",sans-serif}.darkbtn small{display:block;font:500 12px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#c9b38e}
+.darkbtn{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;border:2px solid #e9c46a;background:linear-gradient(180deg,#2c3a7a,#141c45);box-shadow:0 4px 14px #0006,inset 0 1px 0 #ffffff33;color:#ffe7a8;border-radius:14px;padding:10px 12px;font:inherit;text-align:start;cursor:pointer}
+.darkbtn b{display:block;font:800 16px "IBM Plex Sans Arabic",sans-serif;color:#ffe7a8}.darkbtn small{display:block;font:500 12.5px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#d6dcf5}
 #darkOv{display:none;position:fixed;inset:0;z-index:200;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
 #darkOv.on{display:block}
 .dkinfo{position:absolute;inset-inline:0;top:calc(64px + env(safe-area-inset-top));bottom:90px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;text-align:center;color:#d9c29a;opacity:.34;transition:opacity 2.5s ease;font-family:"IBM Plex Sans Arabic",sans-serif;pointer-events:none}
@@ -760,7 +760,7 @@ body.dkon{overflow:hidden!important}
 .wakebtn.flash,.darkbtn.flash{animation:dkfl .6s ease-in-out 4}@keyframes dkfl{50%{box-shadow:0 0 0 4px #e3b04b,0 0 18px #e3b04b}}
 .mgcard{margin-top:8px;border:2px solid #c0392b;background:#fff4ec;color:#4a1d10;border-radius:16px;padding:12px 14px;font-family:"IBM Plex Sans Arabic",sans-serif}
 .mgcard b{font-size:16px}.mgcard p{margin:6px 0 10px;font-size:13.5px;line-height:1.8}.mgcard .iosbtn{width:100%}
-.darkbtn small.dkwarn{color:#f0b37a;margin-top:4px}
+.darkbtn small.dkwarn{color:#ffd27a;margin-top:4px}
 
 /* iOS (Safari 26+): the page may draw under the status bar → keep content below it, and keep the hidden banner fully off-screen */
 body{padding-top:env(safe-area-inset-top);box-sizing:border-box}
@@ -1641,7 +1641,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.5';
+var APP_VERSION='1.32.6';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
