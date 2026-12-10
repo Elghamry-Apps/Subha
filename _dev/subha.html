@@ -518,7 +518,7 @@ body.th-pm .chev-r,body.th-dark .chev-r{background:#d9b45a;color:#1f1408!importa
 
 /* daily wird plan */
 .wird{margin-top:8px}
-.wadd{width:100%;min-height:40px;border:1.5px dashed #b08040;border-radius:14px;background:#fffaf1d9;color:#6b3f12;font:700 14.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.wadd{width:100%;min-height:46px;border:2px solid #e9c46a;border-radius:14px;background:#16794a!important;color:#fff!important;font:800 15.5px "IBM Plex Sans Arabic",sans-serif;box-shadow:0 4px 12px #0006;cursor:pointer}
 .whead{display:flex;gap:6px;align-items:stretch}
 .wtog{flex:1;display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #c79a55;border-radius:14px;background:linear-gradient(180deg,#efdcb8,#e2c797);color:#4a2a10;padding:4px 12px;cursor:pointer;font:700 14px "IBM Plex Sans Arabic",sans-serif}
 .wtog b{font-size:15px}.wpc{font-weight:800;color:#1f7a4d}
@@ -533,7 +533,7 @@ body.th-pm .chev-r,body.th-dark .chev-r{background:#d9b45a;color:#1f1408!importa
 .wrow.ok{background:#e9f6ee;border-color:#7fc39d}.wrow.ok .wn,.wrow.ok .wc{color:#1f6b45}.wrow.ok .wb i{background:#2f9a64}
 body.th-pm .wtog,body.th-dark .wtog{background:linear-gradient(180deg,#3a2614e6,#24170ce6);color:#f2dcb4;border-color:#c79a5588}
 body.th-pm .wpc,body.th-dark .wpc{color:#7fd6a5}
-body.th-pm .wedit,body.th-dark .wedit,body.th-pm .wadd,body.th-dark .wadd{background:#140e09c7;color:#f2dcb4;border-color:#c79a5588}
+body.th-pm .wedit,body.th-dark .wedit{background:#140e09c7;color:#f2dcb4;border-color:#c79a5588}
 body.th-pm .wrow,body.th-dark .wrow{background:#140e09c7;border-color:#ffffff26;color:#f2dcb4}
 body.th-pm .wc,body.th-dark .wc{color:#e9c27a}
 body.th-pm .wrow.ok,body.th-dark .wrow.ok{background:#12301fcc;border-color:#2f9a64}body.th-pm .wrow.ok .wn,body.th-dark .wrow.ok .wn,body.th-pm .wrow.ok .wc,body.th-dark .wrow.ok .wc{color:#8fe0b0}
@@ -780,7 +780,9 @@ body.th-pm .plhead,body.th-dark .plhead{background:linear-gradient(180deg,#3a261
 body.th-pm .pltx small,body.th-dark .pltx small{color:#7fd6a5}
 .qwall{display:flex;align-items:center;gap:10px;margin:4px 0 10px;padding:10px 14px;border:1.5px solid #1f7a4d;border-radius:14px;background:#e9f6ee;color:#1f6b45;cursor:pointer}
 .qwall input{width:22px;height:22px;accent-color:#1f7a4d}.qwall b{font-size:15.5px}.qwall small{opacity:.8}
-.wstep input::-webkit-outer-spin-button,.wstep input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.wstep input{-moz-appearance:textfield;appearance:textfield}
+.wstep input::-webkit-outer-spin-button,.wstep input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.wstep input{-moz-appearance:textfield;appearance:textfield;direction:ltr;unicode-bidi:plaintext}
+input[type=number]{direction:ltr}input[type=number]::placeholder{direction:rtl}
+#newN,#ownN,#khN{text-align:right}
 .wcar{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2a9a62,#17683f);border:2px solid #fff6e0;opacity:1!important}.wcar svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.wcar.up svg{transform:rotate(180deg)}
 
 /* وضع المتشابهات */
@@ -1630,7 +1632,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.8';
+var APP_VERSION='1.32.9';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2669,6 +2671,7 @@ $('qdBody').addEventListener('click',async e=>{
   const sd=e.target.closest('[data-qsend]');if(sd){shareImage(qdImg[+sd.dataset.qsend],sd);return}
   const cp=e.target.closest('[data-qcopy]');if(cp){try{await navigator.clipboard.writeText(qdTxt[+cp.dataset.qcopy]);cp.textContent='تم النسخ ✓'}catch(x){cp.textContent='تعذّر النسخ'}setTimeout(()=>cp.textContent='نسخ',1200);return}
   const r=e.target.closest('[data-qs]');if(!r)return;$('qdSheet').classList.remove('on');mOpen(+r.dataset.qs,+r.dataset.qa)});
+window.hBackIdx=()=>{try{if($('hSheet').classList.contains('on')&&hView!=='idx'){hShow('idx');return true}}catch(e){}return false};
 async function hShow(view,c,i){
   hView=view;if(c!=null)hC=c;hTabs();
   $('hBody').innerHTML='<p class="qmsg">جارٍ تحميل حصن المسلم…</p>';
@@ -3230,6 +3233,9 @@ async function shareText(t){const full=t+'\n\n📿 سبحة المسلم الج�
   addEventListener('popstate',()=>{
     if(skip>0){skip--;return}
     if(depth>0)depth--;
+    // حصن المسلم: الرجوع من داخل باب يعود إلى فهرس الأبواب، لا إلى الصفحة الرئيسية
+    const t0=stack[stack.length-1];
+    if(t0&&t0.id==='hSheet'&&window.hBackIdx&&window.hBackIdx()){try{history.pushState({subha:1},'')}catch(x){}depth++;return}
     const top=stack.pop();if(top)closeEl(top);
     setTimeout(sync,0);
   });
