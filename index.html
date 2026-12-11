@@ -1540,7 +1540,7 @@ function render(pop){const kbR=$('devBtn').getBoundingClientRect(),kbY0=kbText&&
   const inf=!I.n;
   $('of').textContent=inf?'بدون حدّ':`من ${f(I.n)}`;
   const TT=target(it),done=TT>0&&c>=TT;
-  $('round').textContent=done?'تمّ بحمد الله ✓':(!inf&&I.n>N&&I.local>0?`الدورة ${f(Math.floor((I.local-1)/N)+1)} من ${f(Math.ceil(I.n/N))}`:'');
+  $('round').textContent=done?(c>TT&&!it.seq?'تمّ بحمد الله ✓ · زيادة '+f(c-TT):'تمّ بحمد الله ✓'):(!inf&&I.n>N&&I.local>0?`الدورة ${f(Math.floor((I.local-1)/N)+1)} من ${f(Math.ceil(I.n/N))}`:'');
   let k;
   if(!inf&&I.n<=N){const n=Math.min(I.n,N);k=I.local; for(let i=0;i<N;i++){const b=$('b'+i);b.style.display=i<n?'':'none';setBead(b,i<k)}}
   else{k=I.local===0?0:((I.local-1)%N)+1;for(let i=0;i<N;i++){const b=$('b'+i);b.style.display='';setBead(b,i<k)}}
@@ -1573,14 +1573,16 @@ function tap(){
   S.lastTap=Date.now();
   const it=item(),I0=info(),c=cnt();
   const max=target(it);
-  if(max&&c>=max){S.counts[S.cur]=0;save();render(false);buzz(20);return} // start a new round
+  if(max&&c>=max&&it.seq){S.counts[S.cur]=0;save();render(false);buzz(20);return} // الأذكار المتتابعة: تبدأ من جديد
+  // الذكر المفرد: بعد بلوغ العدد يستمر العدّ (١٠١، ١٠٢…) زيادةً على العدد المحدّد
   S.counts[S.cur]=c+1;S.all++;S.today++;histAdd(1);
   if(!it.seq){S.dayc=S.dayc||{};S.dayc[S.cur]=(S.dayc[S.cur]||0)+1;wirdCheck(S.cur)}
   if(S.day!==dayKey()){S.day=dayKey();S.today=1}
   const I=info(),nc=c+1;
   let big=false;
   if(max&&nc>=max&&it.seq){const id=S.cur;setTimeout(()=>{try{if(S.cur===id&&cnt()>=max){S.counts[id]=0;save();render(false)}}catch(e){}},2500)} // finished adhkar go back to stage 1 for next time
-  if(max&&nc>=max){S.rounds[S.cur]=(S.rounds[S.cur]||0)+1;big=true;if(S.cur==='am'||S.cur==='pm')adDone(S.cur);if(S.cur==='pm'){S.pmDone=dayKey();setTimeout(()=>{try{clockTick()}catch(e){}},50)}}
+  if(max&&nc>max&&!it.seq){if(nc%max===0){S.rounds[S.cur]=(S.rounds[S.cur]||0)+1;big=true}}
+  else if(max&&nc>=max){S.rounds[S.cur]=(S.rounds[S.cur]||0)+1;big=true;if(S.cur==='am'||S.cur==='pm')adDone(S.cur);if(S.cur==='sl'){try{S.slDone=mulkKey(new Date());mulkCheck()}catch(e){}}if(S.cur==='pm'){S.pmDone=dayKey();setTimeout(()=>{try{clockTick()}catch(e){}},50)}}
   else if(it.seq&&I.stage!==I0.stage)big=true;
   else if(!it.seq&&!max&&nc%N===0)big=true;
   else if(!it.seq&&max>N&&nc%N===0)big=true;
@@ -1591,7 +1593,7 @@ function tap(){
 $('ring').addEventListener('click',tap);
 $('devBtn').addEventListener('click',tap);
 /* الاهتزاز لحظة لمس الزر، قبل تحديث الشاشة — أثبت على بعض أجهزة أندرويد مع الأذكار الطويلة */
-function willBig(){try{const it=item(),c=cnt(),max=target(it);if(max&&c>=max)return false;const I0=info();S.counts[S.cur]=c+1;let I;try{I=info()}finally{S.counts[S.cur]=c}
+function willBig(){try{const it=item(),c=cnt(),max=target(it);if(max&&c>=max)return it.seq?false:(c+1)%max===0;const I0=info();S.counts[S.cur]=c+1;let I;try{I=info()}finally{S.counts[S.cur]=c}
   if(max&&c+1>=max)return true;if(it.seq)return I.stage!==I0.stage;return (!max||max>N)&&(c+1)%N===0}catch(e){return false}}
 ['devBtn','ring'].forEach(id=>$(id).addEventListener('pointerdown',e=>{if(!S.vib||e.isPrimary===false)return;try{if(vibAny(willBig()?[80,60,140]:15))preBuzz=Date.now()}catch(x){}}));
 $('devReset').onclick=()=>{tick(false);$('reset').onclick()};
@@ -1644,7 +1646,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.10';
+var APP_VERSION='1.32.12';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -1840,7 +1842,7 @@ function reminders(now,T){
 }
 $('rems').addEventListener('click',e=>{
   if(e.target.closest('[data-nf]')===null&&e.target.closest('.rem.jum')&&!e.target.closest('[data-jum]')){openDua();return}
-  if(e.target.closest('[data-jc]')){S.jcDone=new Date().toLocaleDateString('en-CA');save();clockTick();return}
+  if(e.target.closest('[data-jc]')){S.jcDone=new Date().toLocaleDateString('en-CA');save();closeNotifs('jc-');clockTick();return}
   if(e.target.closest('[data-jum]')){S.jumDone=new Date().toLocaleDateString('en-CA');save();clockTick();return}
   if(e.target.closest('[data-nf]')){try{Notification.requestPermission().then(()=>clockTick())}catch(x){}return}
   const dis=e.target.closest('[data-addis]');
@@ -2200,7 +2202,7 @@ async function mShow(view,s,a){
   centerShead();setTimeout(centerShead,600);
   if(qpS===mS&&qpCurA)setTimeout(()=>qpMark(qpCurA),50);
   $('mListen').onclick=()=>qpPlay(mS);tjWire();recWire();if($('mRbJ'))$('mRbJ').onclick=()=>mShow('read',S.rbm.s,S.rbm.a);
-  $('mPrev').onclick=()=>mShow('read',mS-1);if($('mSleep'))$('mSleep').onclick=openSleep;$('mNext').onclick=()=>mShow('read',mS+1);
+  $('mPrev').onclick=()=>mShow('read',mS-1);if($('mSleep'))$('mSleep').onclick=()=>{try{const now=new Date();S.mulkRead=mulkKey(now);save();mulkCheck()}catch(e){}openSleep()};$('mNext').onclick=()=>mShow('read',mS+1);
   if(a&&a>1){const el=document.querySelector(`#mText .ay[data-a="${a}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('sel');setTimeout(()=>el.classList.remove('sel'),1600)}}else $('mSheet').scrollTop=0;
   S.last={s:mS,a:a||1};save();
   try{qwDecorate()}catch(e){}
@@ -2241,7 +2243,7 @@ $('tfPrev').onclick=()=>{if(tfA>1)showTf(tfS,tfA-1)};$('tfNext').onclick=()=>{if
 $('mActX').onclick=hideAct;
 $('mRbSet').onclick=()=>{if(!mSel)return;const a=+mSel.dataset.a;S.rbm={s:mS,a,d:Date.now()};save();hideAct();mShow('read',mS,a)};
 document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{$('mTitle').textContent='المصحف الشريف';mShow(b.dataset.mv)});
-$('mSheet').addEventListener('scroll',()=>{if(mView!=='read')return;clearTimeout(mScrollT);mScrollT=setTimeout(()=>{
+$('mSheet').addEventListener('scroll',()=>{if(mView!=='read')return;if(mS===67||mS===18)readEndCheck();clearTimeout(mScrollT);mScrollT=setTimeout(()=>{
   for(const el of document.querySelectorAll('#mText .ay')){const r=el.getBoundingClientRect();if(r.bottom>90){S.last={s:mS,a:+el.dataset.a};save();break}}},400)},{passive:true});
 $('mPlus').onclick=()=>{qSize=Math.min(1.7,qSize+.1);try{localStorage.setItem('subha-qsize',qSize)}catch(e){}const t=$('mText');if(t)t.style.fontSize=mSize();document.querySelectorAll('.mres p').forEach(p=>p.style.fontSize=`calc(21px*${qSize})`)};
 $('mMinus').onclick=()=>{qSize=Math.max(.8,qSize-.1);try{localStorage.setItem('subha-qsize',qSize)}catch(e){}const t=$('mText');if(t)t.style.fontSize=mSize();document.querySelectorAll('.mres p').forEach(p=>p.style.fontSize=`calc(21px*${qSize})`)};
@@ -2979,7 +2981,7 @@ async function dkWake(){try{if('wakeLock' in navigator&&!dkLock){dkLock=await na
 function dkShow(){try{const it=item(),c=cnt(),mx=target(it),I=info(),nd=x=>String(x).replace(/[ً-ْٰ]/g,'');
   if(it.seq){const tx=String(I.text||'').replace(/\s+/g,' ').trim(),ttl=String(I.src||'').split(' · ')[0];
     $('dkName').innerHTML=`<em>${esc(nd(it.t))}</em>`+esc(tx||ttl);$('dkName').className=tx.length>300?'dkl':tx.length>140?'dkm':''}
-  else{$('dkName').className='';$('dkName').textContent=nd(it.t).slice(0,60)}
+  else{const tt=nd(it.t);$('dkName').className=tt.length>300?'dkl':tt.length>140?'dkm':'';$('dkName').textContent=tt}
   $('dkCnt').textContent=it.seq?`${I.local} / ${I.n}`:(mx?`${c} / ${mx}`:String(c));$('dkStage').textContent=it.seq?`المرحلة ${arN(I.stage+1)} من ${arN(I.stages)}`:'';
   const d=$('dkInfo'),L=String($('dkName').textContent).length;d.classList.add('show');clearTimeout(dkHideT);dkHideT=setTimeout(()=>d.classList.remove('show'),Math.min(25000,4000+L*90))}catch(e){}}
 function darkOn(){const o=$('darkOv');o.classList.add('on');document.body.classList.add('dkon');$('setSheet').classList.remove('on');dkWake();dkShow();
@@ -3224,6 +3226,13 @@ async function shareText(t){const full=t+'\n\n📿 سبحة المسلم الج�
   o.onclick=async e=>{if(e.target===o||e.target.closest('[data-x]')||e.target.closest('a')){setTimeout(()=>o.remove(),100);return}
     if(e.target.closest('[data-c]')){try{await navigator.clipboard.writeText(full);e.target.textContent='تم النسخ ✓'}catch(x){}setTimeout(()=>o.remove(),800)}};
   document.body.appendChild(o)}
+/* إخفاء التذكير تلقائياً عند القراءة الفعلية:
+   سورة الملك + أذكار النوم → يختفي تذكيرهما. سورة الكهف → يختفي تذكيرها عند الوصول لآخرها */
+function closeNotifs(pre){try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications()).then(ns=>ns.forEach(n=>{if(!pre||String(n.tag||'').startsWith(pre))n.close()})).catch(()=>{})}catch(e){}}
+function mulkCheck(){const mk=mulkKey(new Date());if(S.mulkRead===mk&&S.slDone===mk&&S.mulkDone!==mk){S.mulkDone=mk;save();closeNotifs('mulk');try{clockTick()}catch(e){}}}
+function readEndCheck(){try{const els=document.querySelectorAll('#mText .ay');const L=els[els.length-1];if(!L)return;const r=L.getBoundingClientRect();if(r.top>innerHeight-40)return;
+  const now=new Date();if(mS===67&&S.mulkRead!==mulkKey(now)){S.mulkRead=mulkKey(now);save();mulkCheck()}
+  if(mS===18&&S.kahfDone!==thursKey(now)){S.kahfDone=thursKey(now);save();closeNotifs('kahf');try{clockTick()}catch(e){}}}catch(e){}}
 }
 
 /* زر الرجوع في الهاتف: يغلق النافذة المفتوحة بدل الخروج من التطبيق */
