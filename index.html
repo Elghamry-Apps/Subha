@@ -1644,7 +1644,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.9';
+var APP_VERSION='1.32.10';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -1966,8 +1966,8 @@ function clockTick(){
   let ni=T.findIndex(x=>x[1]>now),nextT;
   if(ni<0){const tm=new Date(now);tm.setDate(tm.getDate()+1);nextT=prayerTimes(tm,S.loc.lat,S.loc.lng)[0];ni=0}else nextT=T[ni];
   const curI=ni===0?5:ni-1;
-  {const fj0=T[0][1],pk=now<fj0?dkOff(1):dayKey(),bits=(((S.hist||{}).pr)||{})[pk]||0;
-  const h=T.map((x,i)=>`<div class="pr${i===curI&&i!==1?' cur':''}">${x[0]}<b>${short(x[1])}</b>${i===1?'':(now<fj0||now>=x[1])?`<button class="prk${bits&(1<<i)?' on':''}" data-pk="${i}" aria-label="صلّيت ${x[0]}">${bits&(1<<i)?'✓':''}</button>`:'<span class="prk off"></span>'}</div>`).join('');
+  {const pk=dayKey(),bits=(((S.hist||{}).pr)||{})[pk]||0;
+  const h=T.map((x,i)=>`<div class="pr${i===curI&&i!==1?' cur':''}">${x[0]}<b>${short(x[1])}</b>${i===1?'':(now>=x[1])?`<button class="prk${bits&(1<<i)?' on':''}" data-pk="${i}" aria-label="صلّيت ${x[0]}">${bits&(1<<i)?'✓':''}</button>`:'<span class="prk off"></span>'}</div>`).join('');
   if(h!==prsLast){prsLast=h;$('prs').innerHTML=h}}
   $('next').innerHTML=nextT[0]==='الشروق'?`الشروق بعد <b>${dur(nextT[1]-now)}</b>`:`صلاة ${nextT[0]} بعد <b>${dur(nextT[1]-now)}</b>`;
   try{reminders(now,T)}catch(e){}
@@ -3124,7 +3124,7 @@ function stRender(){const H=(S.hist||{}).t||{},f=n=>arN(Number(n).toLocaleString
   <h3 class="sth">تسبيحاتك في آخر ٧ أيام</h3>
   <div class="stbars">${days.map((d,i)=>`<div class="${i===6?'td':''}"><em>${d.n?f(d.n):''}</em><i style="height:${Math.round(d.n/mx*88)}%"></i><small>${d.l}</small></div>`).join('')}</div>
   <h3 class="sth">المواظبة على الأذكار</h3>${sk('am','☀️','أذكار الصباح')}${sk('pm','🌙','أذكار المساء')}
-  <h3 class="sth">الصلوات الخمس</h3>${(()=>{const H=((S.hist||{}).pr)||{},now=new Date(),T=prayerTimes(now,S.loc.lat,S.loc.lng),pk=now<T[0][1]?dkOff(1):dayKey(),td=prCount(H[pk]||0),n=prStreak();
+  <h3 class="sth">الصلوات الخمس</h3>${(()=>{const H=((S.hist||{}).pr)||{},pk=dayKey(),td=prCount(H[pk]||0),n=prStreak();
     return `<div class="ststrk"><span class="ic">🕌</span><span><b>صلوات اليوم: ${arN(td)} من ٥</b><small>${td||n?'أيام صلّيت فيها الخمس كاملة متتالية':'علّم على الدائرة الصغيرة تحت وقت كل صلاة بعد أن تصلّيها'}</small></span><span class="n">${arN(n)}<small>يوم متتالي</small></span></div>`})()}`}
 $('stOpen').onclick=()=>{stRender();$('stSheet').classList.add('on')};$('stClose').onclick=()=>$('stSheet').classList.remove('on');
 
@@ -3189,7 +3189,7 @@ $('zShare').onclick=async()=>{const b=$('zShare');if(b.disabled)return;b.disable
 /* ===== متابعة الصلوات الخمس ===== */
 var prsLast='';
 $('prs').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;e.stopPropagation();
-  const i=+b.dataset.pk,now=new Date(),T=prayerTimes(now,S.loc.lat,S.loc.lng),pk=now<T[0][1]?dkOff(1):dayKey();
+  const i=+b.dataset.pk,pk=dayKey();
   S.hist=S.hist||{t:{},am:{},pm:{}};S.hist.pr=S.hist.pr||{};S.hist.pr[pk]=(S.hist.pr[pk]||0)^(1<<i);
   const ks=Object.keys(S.hist.pr);if(ks.length>400)ks.sort().slice(0,ks.length-400).forEach(x=>delete S.hist.pr[x]);
   save();try{if(S.vib)vibAny(15)}catch(x){}prsLast='';clockTick()});
