@@ -901,6 +901,9 @@ html{touch-action:manipulation}
 .asdact,.asdnav{display:flex;gap:10px;justify-content:center;margin-top:8px}
 .asdact button,.asdnav button{flex:1;min-height:46px;border-radius:999px;border:1px solid #d9c29a;background:#fff8ea;font:700 15px "IBM Plex Sans Arabic",sans-serif;color:#5a3d1e;cursor:pointer}
 .asdact button.snd{background:#16794a;border-color:#16794a;color:#fff}
+.zacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}.zacts .zshare{margin:0}
+.zshare.zdark{background:linear-gradient(180deg,#2c3a7a,#141c45);border:1.5px solid #e9c46a;color:#ffe7a8}
+.zshare.zdark svg{fill:#ffe7a8;stroke:none}
 </style>
 </head>
 <body>
@@ -993,7 +996,7 @@ html{touch-action:manipulation}
   </div>
 
   <p class="zikr" id="zikr"></p>
-  <div class="stage" id="stage"></div><button class="zshare" id="zShare" aria-label="مشاركة الذكر كصورة"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg><span>مشاركة كصورة</span></button>
+  <div class="stage" id="stage"></div><div class="zacts"><button class="zshare" id="zShare" aria-label="مشاركة الذكر كصورة"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg><span>مشاركة كصورة</span></button><button class="zshare zdark" id="zDark" aria-label="الشاشة المعتمة"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>الشاشة المعتمة</span></button></div>
 
 <div class="scene" id="scene">
   <svg class="win" viewBox="0 0 360 400" preserveAspectRatio="none" aria-hidden="true">
@@ -1646,7 +1649,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.32.12';
+var APP_VERSION='1.32.13';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3009,7 +3012,7 @@ $('dkPick').addEventListener('click',e=>{const b=e.target.closest('[data-dk]');e
   if(v!=='='){const w=wirdItems().find(x=>x.id===v);if(w)wSel(w)}
   dkPickClose()});
 $('darkX').onclick=darkOff;
-$('darkGo').onclick=darkOn;
+$('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const o=$('darkOv');let down=0,moved=false,x0=0,y0=0;
   o.addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.target.closest('#darkX')||e.target.closest('#dkPick button'))return;down=Date.now();moved=false;x0=e.clientX;y0=e.clientY;clearTimeout(dkLP);
     dkLP=setTimeout(()=>{down=0;try{vibAny([40,60,40])}catch(x){}darkOff()},800)});
