@@ -1649,7 +1649,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.33.1';
+var APP_VERSION='1.33.2';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2681,7 +2681,9 @@ async function qdShow(){
         html+=(i===st?'<span class="qdh">':'')+esc(x.w)+(i<W.length-1&&W[i+1].j===x.j?' ':'')});
       html+='</span> <span class="an">﴿'+arN(a+cur)+'﴾</span>';
       const ref='سورة '+SN[s-1]+' · '+(a===b?'الآية '+arN(a):'الآيات '+arN(a)+'–'+arN(b));
-      qdTxt[n]='﴿'+ay.join(' ')+'﴾\n['+ref.replace(' · ','، ')+']';qdImg[n]={head:'من أدعية القرآن',text:'﴿'+ay.join(' ')+'﴾',src:ref.replace(' · ','، '),quran:1};
+      let dw='',dj=W[st].j;for(let i=st;i<W.length;i++){if(W[i].j!==dj){dw+=' ('+arN(a+dj)+')';dj=W[i].j}dw+=(dw?' ':'')+W[i].w}
+      const dref='سورة '+SN[s-1]+'، '+(W[st].j===cur?'الآية '+arN(a+cur):'الآيات '+arN(a+W[st].j)+'–'+arN(a+cur));
+      qdTxt[n]='﴿'+dw+'﴾\n['+dref+']';qdImg[n]={head:'من أدعية القرآن',text:'﴿'+dw+'﴾',src:dref,quran:1};
       return `<div class="qdu"><span class="qdn">${arN(n)}</span>${t?`<small class="qdt">${t}</small>`:''}<p class="qdx">${html}</p><button class="qdr" data-qs="${s}" data-qa="${a}">${ref} ←</button><div class="hact"><button data-qcopy="${n}">نسخ</button><button data-qsend="${n}" class="snd">إرسال</button></div></div>`}).join('');
   $('qdBody').innerHTML='<p class="calnote">أدعية وردت في القرآن الكريم، منقولة من نص المصحف نفسه. اضغط على اسم السورة لفتح الآية في المصحف.</p>'+items;$('qdSheet').scrollTop=0}
 $('qdBody').addEventListener('click',async e=>{
