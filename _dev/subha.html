@@ -904,6 +904,9 @@ html{touch-action:manipulation}
 .audbar{height:8px;border-radius:5px;background:#eadbb8;margin:8px 0 4px;overflow:hidden}.audbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16794a,#2fa36b);transition:width .3s}
 .audst{display:block;font-size:12.5px;color:#4a3a22;margin-bottom:8px;min-height:1em}.aud.full .audst{color:#16794a;font-weight:700}
 .aud .iosbtn.alt{background:#fff;color:#a33;border:1.5px solid #d8a0a0}.aud .iosbtn:disabled{opacity:.45}
+#setSheet .setseg{background:#efe2c4;border:1.5px solid #c99a4a;margin:4px 0 10px}
+#setSheet .setseg button{color:#6b5236;min-height:44px;font-size:15px}
+#setSheet .setseg button[aria-pressed=true]{background:#16794a;color:#fff;box-shadow:0 2px 6px #0003}
 </style>
 </head>
 <body>
@@ -980,10 +983,6 @@ html{touch-action:manipulation}
   <div class="dccard0" id="dcCard"></div>
   <div class="plans" id="plans"><button class="plhead" id="plTog" aria-expanded="false"><span class="plic">📋</span><span class="pltx"><b>خطط ورد اليوم من القرآن والتسبيح</b><small id="plSum"></small></span><span class="plcar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
   <div class="plbody" id="plBody"><div class="wird" id="wird"></div></div></div>
-  <div class="seg" role="group" aria-label="نوع السبحة">
-    <button id="mB" aria-pressed="true">سبحة يدوية</button>
-    <button id="mE" aria-pressed="false">سبحة إلكترونية</button>
-  </div>
 
   <div class="chipwrap" id="chipWrap">
     <div class="chips" id="chips" role="toolbar" aria-label="الأذكار"></div>
@@ -1165,7 +1164,7 @@ html{touch-action:manipulation}
   <div class="tcard">
     <div class="tslides" id="tSlides">
       <section><div class="tic">📿</div><h3>أهلاً بك في سبحة المسلم الجامعة</h3><p>سبحة، وأذكار، ومصحف، ومواقيت صلاة في تطبيق واحد، ويعمل أغلبه بدون إنترنت.</p></section>
-      <section><div class="tic">👆</div><h3>السبحة</h3><p>اختر <b>سبحة يدوية</b> أو <b>إلكترونية</b>، ثم اختر الذكر من الشريط. اسحب الشريط أو اضغط <b>«المزيد»</b> لترى باقي الأذكار، واضغط <b>«العدد ✎»</b> لتختار العدد الذي تريده.</p></section>
+      <section><div class="tic">👆</div><h3>السبحة</h3><p>اختر الذكر من الشريط. اسحب الشريط أو اضغط <b>«المزيد»</b> لترى باقي الأذكار، واضغط <b>«العدد ✎»</b> لتختار العدد الذي تريده. ونوع السبحة (يدوية أو إلكترونية) تغيّره من <b>الإعدادات</b>.</p></section>
       <section><div class="tic">🎯</div><h3>وردك اليومي</h3><p>اضغط <b>«خطة ورد التسبيح لليوم»</b> وضع ما تشاء من الذكر، وتابع تقدمك. وفي <b>«أوراد القرآن»</b> اجمع سورك ولكل ورد علامته.</p></section>
       <section><div class="tic">📖</div><h3>المصحف والأذكار</h3><p>في الأعلى: <b>المصحف</b> بالتلاوة والتفسير، و<b>حصن المسلم</b>، و<b>أدعية القرآن</b>. اضغط على أي آية لتضع علامة أو تقرأ تفسيرها أو تستمع منها.</p></section>
       <section><div class="tic">⚙️</div><h3>الإعدادات</h3><p>من <b>الإعدادات</b>: إبقاء الشاشة مضاءة، والتذكيرات في تقويم هاتفك، و<b>حفظ نسخة</b> من بياناتك حتى لا تضيع.</p></section>
@@ -1178,6 +1177,10 @@ html{touch-action:manipulation}
   <div class="panel" role="dialog" aria-label="الإعدادات">
     <h2>الإعدادات</h2>
     <div class="setsec"><b class="sett">العدّاد</b>
+  <div class="seg setseg" role="group" aria-label="نوع السبحة">
+    <button id="mB" aria-pressed="true">سبحة يدوية</button>
+    <button id="mE" aria-pressed="false">سبحة إلكترونية</button>
+  </div>
   <button class="wakebtn" id="snd" aria-pressed="false"><span class="wk-ic">🔊</span><span class="wk-tx" id="sndL">صوت التكة</span><span class="wk-sw"><i></i></span></button>
   <button class="wakebtn" id="vib" aria-pressed="true"><span class="wk-ic">📳</span><span class="wk-tx" id="vibL">الاهتزاز</span><span class="wk-sw"><i></i></span></button>
   <button class="darkbtn" id="darkGo"><span class="wk-ic">🌑</span><span><b>الشاشة المعتمة</b><small>لتوفير البطارية أثناء التسبيح الطويل: تصبح الشاشة سوداء، والضغط في أي مكان عليها يعدّ تسبيحة، وضغطة مطوّلة للرجوع.</small><small class="dkwarn">⚠️ تنبيه: الموبايل ليس مقفولاً، الشاشة تعمل وأي لمسة عليها تُحسب، فلا تضعه في جيبك وهو على هذا الوضع.</small></span></button>
@@ -1646,7 +1649,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.33.0';
+var APP_VERSION='1.33.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
