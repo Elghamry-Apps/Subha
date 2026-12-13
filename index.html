@@ -473,7 +473,9 @@ html.hasimg .lcd .val{position:static;transform:none;font-size:clamp(32px,10vw,4
 .mlisten{text-align:center;margin:2px 0 10px}
 .mlisten button{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid #2f6b4f;background:linear-gradient(180deg,#eaf5ee,#d4eadc);color:#1f4f38;border-radius:999px;padding:7px 22px;font:700 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 2px 8px #2f6b4f33}
 .recpick{display:flex;flex-direction:column;align-items:center;margin:-2px 0 10px}
-.recbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d4b27a;background:#fffaf1;color:#6b5236;border-radius:999px;min-height:40px;padding:0 16px;font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.lpill{display:inline-flex;flex-direction:column;align-items:stretch;border:1.5px solid #2f6b4f;background:linear-gradient(180deg,#eaf5ee,#d4eadc);border-radius:26px;box-shadow:0 2px 8px #2f6b4f33;overflow:hidden;min-width:250px}
+.lpill #mListen{border:0;background:none;color:#1f4f38;padding:9px 22px 5px;font:700 15.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.recbtn{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-top:1px dashed #2f6b4f66;background:none;color:#3d6b54;min-height:36px;padding:0 18px 2px;font:500 13px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .recbtn b{color:#2f6b4f}.recbtn .recar{transition:transform .2s;font-size:12px}.recbtn[aria-expanded=true] .recar{transform:rotate(180deg)}
 .recsel{display:flex;flex-direction:column;gap:6px;width:100%;max-width:360px;margin-top:8px}.recsel[hidden]{display:none}
 .recsel button{display:flex;flex-direction:column;align-items:flex-start;text-align:right;line-height:1.35;border:1.5px solid #d4b27a;background:#fffaf1;color:#6b5236;border-radius:12px;padding:8px 14px;font:700 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
@@ -1669,7 +1671,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.34.0';
+var APP_VERSION='1.34.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2217,8 +2219,7 @@ async function mShow(view,s,a){
   $('mBody').innerHTML=`<div class="shead"><svg viewBox="0 0 420 58" preserveAspectRatio="none" aria-hidden="true"><path d="M30 6H390Q406 6 412 29Q406 52 390 52H30Q14 52 8 29Q14 6 30 6Z" fill="#f3e3bd" stroke="#b48a3c" stroke-width="2"/><path d="M40 12H380Q394 12 399 29Q394 46 380 46H40Q26 46 21 29Q26 12 40 12Z" fill="none" stroke="#2f6b4f" stroke-width="1.2"/><g fill="#b48a3c"><circle cx="58" cy="29" r="5"/><circle cx="362" cy="29" r="5"/></g></svg><span>سورة ${SN[mS-1]}</span></div>
     <p class="qsub" style="text-align:center;margin:-4px 0 8px;color:#8a7058;font-size:13px">${MADANI.has(mS)?'مدنية':'مكية'} · ${arN(VC[mS-1])} آية</p>${bas}
     ${S.rbm&&S.rbm.s!==mS?`<button class="rbjump" id="mRbJ"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg><span>اذهب إلى علامتك: سورة ${SN[S.rbm.s-1]} · الآية ${arN(S.rbm.a)}</span></button>`:''}
-    <div class="mlisten"><button id="mListen">▶ استمع للسورة <small id="mRecN">بصوت ${REC[recCur()].n}</small></button></div>
-    <div class="recpick"><button class="recbtn" aria-expanded="false">🎙️ القارئ: <b class="recnm">${REC[recCur()].n}</b><span class="recar">▾</span></button>
+    <div class="recpick"><div class="lpill"><button id="mListen">▶ استمع للسورة</button><button class="recbtn" aria-expanded="false" aria-label="تغيير القارئ"><span id="mRecN">بصوت ${REC[recCur()].n}</span><span class="recar">▾</span></button></div>
     <div class="recsel" role="group" aria-label="اختيار القارئ" hidden><button data-rec="sufi" aria-pressed="${recCur()==="sufi"}">الشيخ عبد الرشيد صوفي<small>مرتّل · حفص عن عاصم</small></button><button data-rec="husm" aria-pressed="${recCur()==="husm"}">الشيخ محمود خليل الحصري<small>مرتّل · حفص عن عاصم</small></button><button data-rec="husary" aria-pressed="${recCur()==="husary"}">الشيخ محمود خليل الحصري<small>المصحف المعلّم · للحفظ والتعلّم</small></button></div></div>
     ${tjBarHtml(tjNote)}
     <p class="qtext" id="mText" style="font-size:${mSize()}">${Q[mS-1].map((t,i)=>{const r=S.rbm&&S.rbm.s===mS&&S.rbm.a===i+1;return `${r?'<span class="rbtag" id="rbHere"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</span>':''}<span class="ay${bms.has(i+1)?' bm':''}${r?' rb':''}" data-a="${i+1}">${S.mut&&MUTR?mutRender(mS,i+1,t):TJ&&TJ[i]?tjRender(TJ[i]):esc(qfix(t))} <span class="an">﴿${arN(i+1)}﴾</span></span>`}).join(' ')}</p>
@@ -2283,7 +2284,7 @@ let qpS=0;const qa=$('qAud');
 const mmss=t=>{if(!isFinite(t))return'--:--';t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 var REC={sufi:{n:'الشيخ عبد الرشيد صوفي',i:'الشيخ عبد الرشيد صوفي · حفص عن عاصم',a:'عبد الرشيد صوفي',u:QAUD,rd:258},husm:{n:'الشيخ الحصري · مرتّل',i:'الشيخ الحصري · مرتّل · حفص عن عاصم',a:'محمود خليل الحصري',u:'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/',rd:118},husary:{n:'الشيخ الحصري · المصحف المعلّم',i:'الحصري · المصحف المعلّم (للتعلّم)',a:'محمود خليل الحصري'}};
 function recCur(){return S.rec==='husary'||S.rec==='husm'?S.rec:'sufi'}
-function recWire(){document.querySelectorAll('.recbtn').forEach(t=>t.onclick=()=>{const l=t.nextElementSibling,o=l.hidden;l.hidden=!o;t.setAttribute('aria-expanded',o)});
+function recWire(){document.querySelectorAll('.recbtn').forEach(t=>t.onclick=()=>{const l=t.closest('.recpick').querySelector('.recsel'),o=l.hidden;l.hidden=!o;t.setAttribute('aria-expanded',o)});
   document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{S.rec=b.dataset.rec;save();document.querySelectorAll('.recnm').forEach(x=>x.textContent=REC[recCur()].n);document.querySelectorAll('.recsel').forEach(x=>x.hidden=true);document.querySelectorAll('.recbtn').forEach(x=>x.setAttribute('aria-expanded',false));
   document.querySelectorAll('[data-rec]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.rec===S.rec));if($('mRecN'))$('mRecN').textContent='بصوت '+REC[recCur()].n})}
 /* المصحف المعلّم بصوت الشيخ محمود خليل الحصري — ملف لكل آية من EveryAyah.com */
