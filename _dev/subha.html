@@ -1592,7 +1592,7 @@ function tap(){
   let big=false;
   if(max&&nc>=max&&it.seq){const id=S.cur;setTimeout(()=>{try{if(S.cur===id&&cnt()>=max){S.counts[id]=0;save();render(false)}}catch(e){}},2500)} // finished adhkar go back to stage 1 for next time
   if(max&&nc>max&&!it.seq){if(nc%max===0){S.rounds[S.cur]=(S.rounds[S.cur]||0)+1;big=true}}
-  else if(max&&nc>=max){S.rounds[S.cur]=(S.rounds[S.cur]||0)+1;big=true;if(S.cur==='am'||S.cur==='pm')adDone(S.cur);if(S.cur==='sl'){try{S.slDone=mulkKey(new Date());mulkCheck()}catch(e){}}if(S.cur==='pm'){S.pmDone=dayKey();setTimeout(()=>{try{clockTick()}catch(e){}},50)}}
+  else if(max&&nc>=max){S.rounds[S.cur]=(S.rounds[S.cur]||0)+1;big=true;if(S.cur==='am'||S.cur==='pm')adDone(S.cur);if(S.cur==='sl'){try{S.slDone=mulkCredit(new Date());mulkCheck()}catch(e){}}if(S.cur==='pm'){S.pmDone=dayKey();setTimeout(()=>{try{clockTick()}catch(e){}},50)}}
   else if(it.seq&&I.stage!==I0.stage)big=true;
   else if(!it.seq&&!max&&nc%N===0)big=true;
   else if(!it.seq&&max>N&&nc%N===0)big=true;
@@ -1649,7 +1649,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.33.2';
+var APP_VERSION='1.33.3';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -1797,6 +1797,8 @@ const BOOK='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7c4-2 8-2 12
 // Al-Mulk: from 2 hours after Isha at the user's location — stays until the user taps "قرأتها"
 const mulkStart=now=>new Date(prayerTimes(now,S.loc.lat,S.loc.lng)[5][1].getTime()+2*3600e3);
 function mulkKey(now){const d=new Date(now);if(now<mulkStart(now))d.setDate(d.getDate()-1);return d.toLocaleDateString('en-CA')}
+// reading / sleep adhkar done from Maghrib onward count for the coming night, even before the reminder time
+function mulkCredit(now){try{if(now>=prayerTimes(now,S.loc.lat,S.loc.lng)[4][1]&&now<mulkStart(now))return new Date(now).toLocaleDateString('en-CA')}catch(e){}return mulkKey(now)}
 function thursKey(now){const d=new Date(now);if(d.getDay()===5)d.setDate(d.getDate()-1);return d.toLocaleDateString('en-CA')}
 function openSleep(){S.cur='sl';S.picked=1;S.pickedDay=dayKey();save();try{$('mSheet').classList.remove('on')}catch(e){}render();clockTick();try{$('zikr').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}}
 function pKey(now,start){const d=new Date(now);if(now<start)d.setDate(d.getDate()-1);return d.toLocaleDateString('en-CA')}
@@ -1853,7 +1855,7 @@ $('rems').addEventListener('click',e=>{
   const ad=e.target.closest('[data-ad]');
   if(ad){const k=ad.dataset.ad;S.cur=k;S.picked=1;S.pickedDay=dayKey();save();kbText='';kbArm=true;render();clockTick();try{if(!zLong())$('zikr').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}
   const d=e.target.closest('[data-done]');
-  if(d){e.stopPropagation();if(d.dataset.done==='18')S.kahfDone=thursKey(new Date());else S.mulkDone=mulkKey(new Date());save();clockTick();return}
+  if(d){e.stopPropagation();if(d.dataset.done==='18')S.kahfDone=thursKey(new Date());else S.mulkDone=mulkCredit(new Date());save();clockTick();return}
   if(e.target.closest('[data-sleep]')){e.stopPropagation();openSleep();return}
   const b=e.target.closest('[data-s]');if(b)openSurah(+b.dataset.s);
 });
@@ -2205,7 +2207,7 @@ async function mShow(view,s,a){
   centerShead();setTimeout(centerShead,600);
   if(qpS===mS&&qpCurA)setTimeout(()=>qpMark(qpCurA),50);
   $('mListen').onclick=()=>qpPlay(mS);tjWire();recWire();if($('mRbJ'))$('mRbJ').onclick=()=>mShow('read',S.rbm.s,S.rbm.a);
-  $('mPrev').onclick=()=>mShow('read',mS-1);if($('mSleep'))$('mSleep').onclick=()=>{try{const now=new Date();S.mulkRead=mulkKey(now);save();mulkCheck()}catch(e){}openSleep()};$('mNext').onclick=()=>mShow('read',mS+1);
+  $('mPrev').onclick=()=>mShow('read',mS-1);if($('mSleep'))$('mSleep').onclick=()=>{try{const now=new Date();S.mulkRead=mulkCredit(now);save();mulkCheck()}catch(e){}openSleep()};$('mNext').onclick=()=>mShow('read',mS+1);
   if(a&&a>1){const el=document.querySelector(`#mText .ay[data-a="${a}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('sel');setTimeout(()=>el.classList.remove('sel'),1600)}}else $('mSheet').scrollTop=0;
   S.last={s:mS,a:a||1};save();
   try{qwDecorate()}catch(e){}
@@ -3234,9 +3236,9 @@ async function shareText(t){const full=t+'\n\n📿 سبحة المسلم الج�
 /* إخفاء التذكير تلقائياً عند القراءة الفعلية:
    سورة الملك + أذكار النوم → يختفي تذكيرهما. سورة الكهف → يختفي تذكيرها عند الوصول لآخرها */
 function closeNotifs(pre){try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.getNotifications()).then(ns=>ns.forEach(n=>{if(!pre||String(n.tag||'').startsWith(pre))n.close()})).catch(()=>{})}catch(e){}}
-function mulkCheck(){const mk=mulkKey(new Date());if(S.mulkRead===mk&&S.slDone===mk&&S.mulkDone!==mk){S.mulkDone=mk;save();closeNotifs('mulk');try{clockTick()}catch(e){}}}
+function mulkCheck(){const mk=mulkCredit(new Date());if(S.mulkRead===mk&&S.slDone===mk&&S.mulkDone!==mk){S.mulkDone=mk;save();closeNotifs('mulk');try{clockTick()}catch(e){}}}
 function readEndCheck(){try{const els=document.querySelectorAll('#mText .ay');const L=els[els.length-1];if(!L)return;const r=L.getBoundingClientRect();if(r.top>innerHeight-40)return;
-  const now=new Date();if(mS===67&&S.mulkRead!==mulkKey(now)){S.mulkRead=mulkKey(now);save();mulkCheck()}
+  const now=new Date();if(mS===67&&S.mulkRead!==mulkCredit(now)){S.mulkRead=mulkCredit(now);save();mulkCheck()}
   if(mS===18&&S.kahfDone!==thursKey(now)){S.kahfDone=thursKey(now);save();closeNotifs('kahf');try{clockTick()}catch(e){}}}catch(e){}}
 /* ===== تحميل التلاوة للاستماع بدون إنترنت: تُحفظ في ذاكرة التطبيق (Cache) ويقدّمها sw.js للمشغّل ===== */
 const AUDC='subha-audio';let audRun=null;
@@ -3261,7 +3263,7 @@ async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يو�
 document.querySelectorAll('.aud').forEach(el=>{const k=el.dataset.k;
   el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
   el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{try{const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}catch(e){}audUI()},'حذف','إلغاء')});
-window.audUI=audUI;window.audDl=audDl;window.qpPlay=qpPlay;
+window.audUI=audUI;window.audDl=audDl;window.qpPlay=qpPlay;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
 }
 
