@@ -917,6 +917,12 @@ html{touch-action:manipulation}
 #mSheet.mnight .mushaf{filter:invert(1) hue-rotate(180deg) sepia(.22) brightness(.92);box-shadow:none}
 #mSheet.mnight .mushaf{background:#fdf7e7}
 #mNight[aria-pressed=true]{background:#141c45;color:#ffe7a8;border-color:#e9c46a}
+.qtext .qw{display:inline-block;text-indent:0}
+.rubm{color:#b07a1e;cursor:pointer;font-size:1.15em;padding:0 6px;border-radius:50%}
+.rubm:active{background:#f1dfb2}
+#rubPop{position:fixed;left:50%;transform:translate(-50%,6px);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;background:#fffaf0;border:2px solid #c99a4a;border-radius:16px;padding:10px 18px;box-shadow:0 8px 24px #0006;text-align:center;font:500 15px "IBM Plex Sans Arabic",sans-serif;color:#3d2a10;min-width:230px}
+#rubPop.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#rubPop b{display:block;color:#16794a;font-size:16px;margin-bottom:2px}#rubPop small{color:#8a6d45;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1659,7 +1665,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.34.1';
+var APP_VERSION='1.35.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2122,6 +2128,8 @@ $('qbSheet').addEventListener('click',e=>{if(e.target.id==='qbSheet')qClose()});
 const SN='الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس'.split(' ').map(s=>s.replace('_',' '));
 const VC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 const MADANI=new Set([2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110]);
+const RUB=[[1,1],[2,26],[2,44],[2,60],[2,75],[2,92],[2,106],[2,124],[2,142],[2,158],[2,177],[2,189],[2,203],[2,219],[2,233],[2,243],[2,253],[2,263],[2,272],[2,283],[3,15],[3,33],[3,52],[3,75],[3,93],[3,113],[3,133],[3,153],[3,171],[3,186],[4,1],[4,12],[4,24],[4,36],[4,58],[4,74],[4,88],[4,100],[4,114],[4,135],[4,148],[4,163],[5,1],[5,12],[5,27],[5,41],[5,51],[5,67],[5,82],[5,97],[5,109],[6,13],[6,36],[6,59],[6,74],[6,95],[6,111],[6,127],[6,141],[6,151],[7,1],[7,31],[7,47],[7,65],[7,88],[7,117],[7,142],[7,156],[7,171],[7,189],[8,1],[8,22],[8,41],[8,61],[9,1],[9,19],[9,34],[9,46],[9,60],[9,75],[9,93],[9,111],[9,122],[10,11],[10,26],[10,53],[10,71],[10,90],[11,6],[11,24],[11,41],[11,61],[11,84],[11,108],[12,7],[12,30],[12,53],[12,77],[12,101],[13,5],[13,19],[13,35],[14,10],[14,28],[15,1],[15,49],[16,1],[16,30],[16,51],[16,75],[16,90],[16,111],[17,1],[17,23],[17,50],[17,70],[17,99],[18,17],[18,32],[18,51],[18,75],[18,99],[19,22],[19,59],[20,1],[20,55],[20,83],[20,111],[21,1],[21,29],[21,51],[21,83],[22,1],[22,19],[22,38],[22,60],[23,1],[23,36],[23,75],[24,1],[24,21],[24,35],[24,53],[25,1],[25,21],[25,53],[26,1],[26,52],[26,111],[26,181],[27,1],[27,27],[27,56],[27,82],[28,12],[28,29],[28,51],[28,76],[29,1],[29,26],[29,46],[30,1],[30,31],[30,54],[31,22],[32,11],[33,1],[33,18],[33,31],[33,51],[33,60],[34,10],[34,24],[34,46],[35,15],[35,41],[36,28],[36,60],[37,22],[37,83],[37,145],[38,21],[38,52],[39,8],[39,32],[39,53],[40,1],[40,21],[40,41],[40,66],[41,9],[41,25],[41,47],[42,13],[42,27],[42,51],[43,24],[43,57],[44,17],[45,12],[46,1],[46,21],[47,10],[47,33],[48,18],[49,1],[49,14],[50,27],[51,31],[52,24],[53,26],[54,9],[55,1],[56,1],[56,75],[57,16],[58,1],[58,14],[59,11],[60,7],[62,1],[63,4],[65,1],[66,1],[67,1],[68,1],[69,1],[70,19],[72,1],[73,20],[75,1],[76,19],[78,1],[80,1],[82,1],[84,1],[87,1],[90,1],[94,1],[100,9]];
+const RUBM={};RUB.forEach(([s,a],k)=>RUBM[s+':'+a]=k);
 const JUZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
 const QURL1='https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json',QURL2='https://api.alquran.cloud/v1/quran/quran-uthmani';
@@ -2210,7 +2218,7 @@ async function mShow(view,s,a){
     <div class="recpick"><div class="lpill"><button id="mListen">▶ استمع للسورة</button><button class="recbtn" aria-expanded="false" aria-label="تغيير القارئ"><span id="mRecN">بصوت ${REC[recCur()].n}</span><span class="recar">▾</span></button></div>
     <div class="recsel" role="group" aria-label="اختيار القارئ" hidden><button data-rec="sufi" aria-pressed="${recCur()==="sufi"}">الشيخ عبد الرشيد صوفي<small>مرتّل · حفص عن عاصم</small></button><button data-rec="husm" aria-pressed="${recCur()==="husm"}">الشيخ محمود خليل الحصري<small>مرتّل · حفص عن عاصم</small></button><button data-rec="husary" aria-pressed="${recCur()==="husary"}">الشيخ محمود خليل الحصري<small>المصحف المعلّم · للحفظ والتعلّم</small></button></div></div>
     ${tjBarHtml(tjNote)}
-    <p class="qtext" id="mText" style="font-size:${mSize()}">${Q[mS-1].map((t,i)=>{const r=S.rbm&&S.rbm.s===mS&&S.rbm.a===i+1;return `${r?'<span class="rbtag" id="rbHere"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</span>':''}<span class="ay${bms.has(i+1)?' bm':''}${r?' rb':''}" data-a="${i+1}">${S.mut&&MUTR?mutRender(mS,i+1,t):TJ&&TJ[i]?tjRender(TJ[i]):esc(qfix(t))} <span class="an">﴿${arN(i+1)}﴾</span></span>`}).join(' ')}</p>
+    <p class="qtext" id="mText" style="font-size:${mSize()}">${Q[mS-1].map((t,i)=>{const r=S.rbm&&S.rbm.s===mS&&S.rbm.a===i+1;const rk=RUBM[mS+':'+(i+1)];return `${rk!==undefined&&rk>0?`<span class="rubm" data-r="${rk}" role="button" aria-label="علامة الربع">۞</span> `:''}${r?'<span class="rbtag" id="rbHere"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</span>':''}<span class="ay${bms.has(i+1)?' bm':''}${r?' rb':''}" data-a="${i+1}">${(h=>rk!==undefined?h.replace('۞','').replace('<span class="qw"></span> ',''):h)(qWords(S.mut&&MUTR?mutRender(mS,i+1,t):TJ&&TJ[i]?tjRender(TJ[i]):esc(qfix(t))))} <span class="an">﴿${arN(i+1)}﴾</span></span>`}).join(' ')}</p>
     ${mS===67?'<div class="mnav"><button id="mSleep" style="background:#2f6b4f;color:#fff;border-color:#2f6b4f">التالي: أذكار النوم ←</button></div>':''}
     <div class="mnav"><button id="mPrev" ${mS===1?'disabled':''}>→ ${mS>1?SN[mS-2]:''}</button><button id="mNext" ${mS===114?'disabled':''}>${mS<114?SN[mS]:''} ←</button></div>`;
   $('mTitle').textContent='سورة '+SN[mS-1];
@@ -2791,6 +2799,10 @@ async function getTajweed(s){const k='tj-'+s;tjErr='';let t=null;try{t=await idb
 var tjCls=c=>({h:'s',s:'s',l:'s',d:'s',b:'s',c:'f',w:'a'}[c]||c);
 var TJMK=/^[\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F3]+/;
 function tjFix(g){const o=g.map(x=>[x[0],x[1]]);for(let i=1;i<o.length;i++){if(/^ـ/.test(o[i][1])&&/[اأإآٱدذرزوؤةى][ً-ٰٟۖ-ۭ]*$/.test(o[i-1][1]))o[i][1]=o[i][1].replace(/^ـ+/,'');const m=o[i][1].match(TJMK);if(!m)continue;o[i-1][1]+=m[0];o[i][1]=o[i][1].slice(m[0].length)}return o.filter(x=>x[1])}
+// كل كلمة في صندوق مستقل: يمنع بعض المتصفحات من توزيع المسافات بين حروف الكلمة عند ضبط السطر
+function qWords(h){let o='',b='',d=0,i=0;const fl=()=>{if(b){o+='<span class="qw">'+b+'</span>';b=''}};
+  while(i<h.length){const c=h[i];if(c==='<'){const j=h.indexOf('>',i);const tg=h.slice(i,j+1);d+=tg[1]==='/'?-1:tg.endsWith('/>')?0:1;b+=tg;i=j+1;continue}
+    if(c===' '&&d===0){fl();o+=' ';i++;continue}b+=c;i++}fl();return o}
 function tjRender(g){return tjFix(g).map(([c,t])=>c?`<span class="tj-${tjCls(c)}">${esc(qfix(t))}</span>`:esc(qfix(t))).join('')}
 function tjBarHtml(note){
   return `<div class="tjbar"><button id="mMut" class="mutbtn" aria-pressed="${!!S.mut}"><span class="mutdots"><i class="mu0"></i><i class="mu1"></i><i class="mu2"></i></span>وضع المتشابهات: <b>${S.mut?'يعمل':'متوقف'}</b></button></div>${S.mut?'<p class="mutnote">الجُمَل الملوّنة تتكرر في مواضع أخرى — اضغط عليها لترى المواضع</p>':''}`+`<div class="tjbar"><button id="mTj" class="tjbtn" aria-pressed="${!!S.tj}"><span class="tjdots"><i class="tj-o"></i><i class="tj-g"></i><i class="tj-q"></i></span>ألوان التجويد: <b>${S.tj?'تعمل':'متوقفة'}</b></button></div>`+
@@ -3110,6 +3122,12 @@ function mutOpen(s,a,focus){const rs=(MUTA&&MUTA[s+':'+a])||[];if(!rs.length)ret
 $('mMutA').onclick=()=>{const a=mSel&&+mSel.dataset.a;hideAct();if(a)mutOpen(mS,a)};
 $('mutX').onclick=()=>$('mutBox').classList.remove('on');
 $('mutBody').addEventListener('click',e=>{const b=e.target.closest('.mutoc');if(!b)return;$('mutBox').classList.remove('on');mShow('read',+b.dataset.s,+b.dataset.a)});
+$('mBody').addEventListener('click',e=>{const m=e.target.closest('.rubm');if(!m)return;e.stopPropagation();e.preventDefault();rubShow(m)},true);
+function rubShow(m){const k=+m.dataset.r,jz=Math.floor(k/8)+1,hz=Math.floor(k/4)+1,hj=Math.floor(k/4)%2+1,q=k%4,O=['الأول','الثاني','الثالث','الرابع'];
+  let p=$('rubPop');if(!p){p=document.createElement('div');p.id='rubPop';p.setAttribute('role','status');document.body.appendChild(p);p.onclick=()=>p.classList.remove('on')}
+  p.innerHTML=`<b>۞ بداية الربع ${O[q]}</b><span>الجزء ${arN(jz)} · الحزب ${arN(hj)} <small>(${arN(hz)} من ٦٠)</small></span>`;
+  const r=m.getBoundingClientRect();p.style.top=Math.max(10,Math.min(innerHeight-110,r.bottom+8))+'px';p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),4500)}
+document.addEventListener('scroll',()=>{const p=$('rubPop');if(p)p.classList.remove('on')},true);
 $('mBody').addEventListener('click',e=>{if(!S.mut)return;const w=e.target.closest('.mw');if(!w)return;const ay=w.closest('.ay');if(!ay)return;e.stopPropagation();e.preventDefault();mutOpen(mS,+ay.dataset.a,+w.dataset.p)},true);
 
 /* الانتقال من تايني إلى GitHub: نقل البيانات المحفوظة مع المستخدم */
@@ -3277,7 +3295,7 @@ async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يو�
 document.querySelectorAll('.aud').forEach(el=>{const k=el.dataset.k;
   el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
   el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{try{const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}catch(e){}audUI()},'حذف','إلغاء')});
-window.audUI=audUI;window.audDl=audDl;window.qpPlay=qpPlay;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
+window.audUI=audUI;window.audDl=audDl;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
 }
 
