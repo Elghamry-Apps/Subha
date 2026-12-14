@@ -927,7 +927,8 @@ html{touch-action:manipulation}
 .rubm:active{background:#f1dfb2}
 #rubPop{position:fixed;left:50%;transform:translate(-50%,6px);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;background:#fffaf0;border:2px solid #c99a4a;border-radius:16px;padding:10px 18px;box-shadow:0 8px 24px #0006;text-align:center;font:500 15px "IBM Plex Sans Arabic",sans-serif;color:#3d2a10;min-width:230px}
 #rubPop.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#rubPop b{display:block;color:#16794a;font-size:16px;margin-bottom:2px}#rubPop small{color:#8a6d45;font-size:12.5px}
+#mText .an{cursor:pointer}
+#rubPop{max-width:92vw}#rubPop span{display:block}#rubPop b{display:block;color:#16794a;font-size:16px;margin-bottom:2px}#rubPop small{color:#8a6d45;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1677,7 +1678,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.35.0';
+var APP_VERSION='1.35.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3134,11 +3135,15 @@ function mutOpen(s,a,focus){const rs=(MUTA&&MUTA[s+':'+a])||[];if(!rs.length)ret
 $('mMutA').onclick=()=>{const a=mSel&&+mSel.dataset.a;hideAct();if(a)mutOpen(mS,a)};
 $('mutX').onclick=()=>$('mutBox').classList.remove('on');
 $('mutBody').addEventListener('click',e=>{const b=e.target.closest('.mutoc');if(!b)return;$('mutBox').classList.remove('on');mShow('read',+b.dataset.s,+b.dataset.a)});
-$('mBody').addEventListener('click',e=>{const m=e.target.closest('.rubm');if(!m)return;e.stopPropagation();e.preventDefault();rubShow(m)},true);
+$('mBody').addEventListener('click',e=>{const m=e.target.closest('.rubm');if(m){e.stopPropagation();e.preventDefault();rubShow(m);return}
+  const n=e.target.closest('#mText .an');if(n){const ay=n.closest('.ay');if(!ay)return;e.stopPropagation();e.preventDefault();ayInfo(n,+ay.dataset.a)}},true);
+function rubOf(s,a){let k=0;for(let i=0;i<RUB.length;i++){const[x,y]=RUB[i];if(x<s||(x===s&&y<=a))k=i;else break}return k}
+function popAt(el,html){let p=$('rubPop');if(!p){p=document.createElement('div');p.id='rubPop';p.setAttribute('role','status');document.body.appendChild(p);p.onclick=()=>p.classList.remove('on')}
+  p.innerHTML=html;const r=el.getBoundingClientRect();p.style.top=Math.max(10,Math.min(innerHeight-120,r.bottom+8))+'px';p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),4500)}
+function ayInfo(el,a){const k=rubOf(mS,a),O=['الأول','الثاني','الثالث','الرابع'];
+  popAt(el,`<b>سورة ${SN[mS-1]} · الآية ${arN(a)}</b><span>الجزء ${arN(Math.floor(k/8)+1)} · الحزب ${arN(Math.floor(k/4)%2+1)} <small>(${arN(Math.floor(k/4)+1)} من ٦٠)</small></span><span>الربع ${O[k%4]}</span>`)}
 function rubShow(m){const k=+m.dataset.r,jz=Math.floor(k/8)+1,hz=Math.floor(k/4)+1,hj=Math.floor(k/4)%2+1,q=k%4,O=['الأول','الثاني','الثالث','الرابع'];
-  let p=$('rubPop');if(!p){p=document.createElement('div');p.id='rubPop';p.setAttribute('role','status');document.body.appendChild(p);p.onclick=()=>p.classList.remove('on')}
-  p.innerHTML=`<b>۞ بداية الربع ${O[q]}</b><span>الجزء ${arN(jz)} · الحزب ${arN(hj)} <small>(${arN(hz)} من ٦٠)</small></span>`;
-  const r=m.getBoundingClientRect();p.style.top=Math.max(10,Math.min(innerHeight-110,r.bottom+8))+'px';p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),4500)}
+  popAt(m,`<b>۞ بداية الربع ${O[q]}</b><span>الجزء ${arN(jz)} · الحزب ${arN(hj)} <small>(${arN(hz)} من ٦٠)</small></span>`)}
 document.addEventListener('scroll',()=>{const p=$('rubPop');if(p)p.classList.remove('on')},true);
 $('mBody').addEventListener('click',e=>{if(!S.mut)return;const w=e.target.closest('.mw');if(!w)return;const ay=w.closest('.ay');if(!ay)return;e.stopPropagation();e.preventDefault();mutOpen(mS,+ay.dataset.a,+w.dataset.p)},true);
 
