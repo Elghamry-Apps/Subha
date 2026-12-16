@@ -929,6 +929,10 @@ html{touch-action:manipulation}
 #rubPop.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #mText .an{cursor:pointer}
 #rubPop{max-width:92vw}#rubPop span{display:block}#rubPop b{display:block;color:#16794a;font-size:16px;margin-bottom:2px}#rubPop small{color:#8a6d45;font-size:12.5px}
+#shReady{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.25s;z-index:60;display:flex;gap:8px;align-items:center;background:#1b130a;border:2px solid #e9c46a;border-radius:999px;padding:6px;box-shadow:0 10px 30px #0008}
+#shReady.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#shReady .shgo{border:0;border-radius:999px;background:#16794a;color:#fff;font:700 16px "IBM Plex Sans Arabic",sans-serif;padding:12px 20px;min-height:48px;white-space:nowrap}
+#shReady .shx{border:0;background:none;color:#e9d3a6;font-size:18px;width:40px;height:40px}
 </style>
 </head>
 <body>
@@ -1564,7 +1568,7 @@ function keepBtn(y0){if(!zLong())return false;
   if(Math.abs(d)>2)sc.scrollBy({top:d,behavior:y0==null?'smooth':'auto'});return true}
 window.addEventListener('resize',()=>{try{fitZikr()}catch(e){}});
 try{document.fonts&&document.fonts.ready.then(()=>{try{fitZikr();if(kbArm&&document.body.scrollTop>0)keepBtn()}catch(e){}})}catch(e){}
-function render(pop){const kbR=$('devBtn').getBoundingClientRect(),kbY0=kbText&&kbR.height?kbR.top:null;
+function render(pop){try{zWarm()}catch(e){}const kbR=$('devBtn').getBoundingClientRect(),kbY0=kbText&&kbR.height?kbR.top:null;
   const it=item(),I=info(),c=cnt();
   {const zs=item().seq?(I.src||''):'';$('zikr').textContent=I.text;if(zs){const sm=document.createElement('small');sm.className='zsrc';sm.textContent=zs;$('zikr').appendChild(sm)}}
   $('stage').innerHTML=I.stage>=0?`الذكر ${f(I.stage+1)} من ${f(I.stages)} · <b class="stgn">${I.n===1?'يُقال مرة واحدة':I.n===2?'يُقال مرتين':I.n<=10?'يُكرَّر '+f(I.n)+' مرات':'يُكرَّر '+f(I.n)+' مرة'}</b>`:'';
@@ -1678,7 +1682,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.35.4';
+var APP_VERSION='1.35.5';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2939,7 +2943,7 @@ async function dcOpen(){$('dcSheet').classList.add('on');$('dcSheet').scrollTop=
   let dcBlob=null;dcImage(c).then(bl=>{if(dcCur!==c||!bl)return;dcBlob=bl;const u=URL.createObjectURL(bl),card=$('dcBody').querySelector('.dccard');if(card)card.outerHTML=`<img class="dcimg" src="${u}" alt="${esc(c.lab)}">`}).catch(()=>{});
   $('dcTxt').onclick=()=>shareTxt(dcShareText(c));
   $('dcImg').onclick=async()=>{const b=$('dcImg');b.textContent='جارٍ تجهيز الصورة…';try{const blob=dcBlob||await dcImage(c),f=new File([blob],'subha-card.png',{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:'📿 سبحة المسلم الجامعة\n'+appUrl()})}catch(e){}}
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:'📿 سبحة المسلم الجامعة\n'+appUrl()})}catch(e){if(e&&e.name!=='AbortError')readyShare(f,'📿 سبحة المسلم الجامعة\n'+appUrl())}}
       else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='subha-card.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},4000)}}
     catch(e){}b.textContent='مشاركة كصورة'}}
 function dcShareText(c){return `✨ ${c.lab}\n\n${c.text}\n[${c.ref}]`+(c.k==='ayah'&&c.tf?`\n\n📖 التفسير الميسّر: ${c.tf}`:'')+`\n\n📿 من تطبيق «سبحة المسلم الجامعة»\n${appUrl()}`}
@@ -3234,17 +3238,23 @@ async function cardImage(o){const head=o.head||'',txt=String(o.text||'').trim(),
   return await new Promise(r=>c.toBlob(r,'image/png'))}
 async function zikrImage(){const I=info(),it=item();return cardImage({head:it.seq?String(it.t||''):'من أذكار المسلم',text:String(I.text||''),src:it.seq?String(I.src||''):''})}
 async function shareImage(o,btn){if(btn){if(btn.disabled)return;btn.disabled=true}
-  try{const blob=await cardImage(o),file=new File([blob],'سبحة-المسلم.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'📿 سبحة المسلم الجامعة\n'+SHARE_URL})}catch(e){}}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}}
+  try{const blob=await memoImg('c|'+JSON.stringify(o),()=>cardImage(o));await shareFile(blob,'سبحة-المسلم.png','📿 سبحة المسلم الجامعة\n'+SHARE_URL)}
   catch(e){}finally{if(btn)btn.disabled=false}}
 window.cardImage=cardImage;
 window.zikrImage=zikrImage;
-$('zShare').onclick=async()=>{const b=$('zShare');if(b.disabled)return;b.disabled=true;
-  try{const blob=await zikrImage(),file=new File([blob],'ذكر-سبحة-المسلم.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'سبحة المسلم الجامعة\n'+SHARE_URL})}catch(e){}}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}}
-  catch(e){}finally{b.disabled=false}};
+/* مشاركة الصورة: الصورة تُجهَّز مسبقاً حتى تفتح قائمة المشاركة من أول ضغطة؛ وإن رفض المتصفح (انتهت مهلة الضغطة) يظهر زر «إرسال» جاهز */
+const imgMemo=new Map();
+function memoImg(key,fn){if(imgMemo.has(key))return imgMemo.get(key);const p=fn().catch(e=>{imgMemo.delete(key);throw e});imgMemo.set(key,p);if(imgMemo.size>12)imgMemo.delete(imgMemo.keys().next().value);return p}
+function zKey(){const I=info(),it=item();return 'z|'+(it.seq?it.t:'')+'|'+I.text+'|'+(I.src||'')}
+let zWarmT=0;function zWarm(){clearTimeout(zWarmT);zWarmT=setTimeout(()=>{try{const k=zKey();if(!imgMemo.has(k))(window.requestIdleCallback||setTimeout)(()=>memoImg(k,zikrImage).catch(()=>{}))}catch(e){}},900)}
+function readyShare(file,text){let r=$('shReady');if(!r){r=document.createElement('div');r.id='shReady';r.innerHTML='<button class="shgo">📤 الصورة جاهزة — اضغط للإرسال</button><button class="shx" aria-label="إغلاق">✕</button>';document.body.appendChild(r);r.querySelector('.shx').onclick=()=>r.classList.remove('on')}
+  r.querySelector('.shgo').onclick=async()=>{r.classList.remove('on');try{await navigator.share({files:[file],text})}catch(e){}};r.classList.add('on')}
+async function shareFile(blob,name,text){const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text})}catch(e){if(e&&e.name!=='AbortError')readyShare(file,text)}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}}
+$('zShare').onclick=async()=>{const b=$('zShare');if(b.disabled)return;b.disabled=true;const sp=b.querySelector('span'),t0=sp.textContent;
+  try{const k=zKey();if(!imgMemo.has(k))sp.textContent='جارٍ تجهيز الصورة…';const blob=await memoImg(k,zikrImage);sp.textContent=t0;await shareFile(blob,'ذكر-سبحة-المسلم.png','سبحة المسلم الجامعة\n'+SHARE_URL)}
+  catch(e){}finally{sp.textContent=t0;b.disabled=false}};
 /* ===== متابعة الصلوات الخمس ===== */
 var prsLast='';
 $('prs').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;e.stopPropagation();
