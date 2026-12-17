@@ -930,6 +930,8 @@ html{touch-action:manipulation}
 #shReady.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #shReady .shgo{border:0;border-radius:999px;background:#16794a;color:#fff;font:700 16px "IBM Plex Sans Arabic",sans-serif;padding:12px 20px;min-height:48px;white-space:nowrap}
 #shReady .shx{border:0;background:none;color:#e9d3a6;font-size:18px;width:40px;height:40px}
+.audinfo{font-size:12.5px;color:#5c4526;background:#f6ecd6;border-radius:10px;padding:7px 10px;margin:6px 0;line-height:1.7}.audinfo .ok{color:#16794a}.audinfo .warn{color:#a3501c}.audinfo:empty{display:none}
+.aud .audst{white-space:normal}
 </style>
 </head>
 <body>
@@ -1219,6 +1221,7 @@ html{touch-action:manipulation}
     </div>
     <div class="setsec" id="audSec"><b class="sett">🎧 الاستماع للقرآن بدون إنترنت</b>
       <p class="calnote">حمّل التلاوة مرة واحدة على هاتفك، وبعدها تسمعها من زر «استمع للسورة» في المصحف حتى بدون إنترنت. الحجم كبير، فالأفضل التحميل على الواي فاي، واترك التطبيق مفتوحاً حتى ينتهي، ويمكنك الإيقاف والإكمال لاحقاً.</p>
+      <p class="audinfo" id="audInfo"></p>
       <div class="aud" data-k="sufi"><b>الشيخ عبد الرشيد صوفي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
       <div class="aud" data-k="husm"><b>الشيخ محمود خليل الحصري</b><small>مرتّل · حفص عن عاصم · حوالي ٢٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
       <div class="aud" data-k="ayyub"><b>الشيخ محمد أيوب</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
@@ -1673,7 +1676,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.36.0';
+var APP_VERSION='1.36.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3296,14 +3299,21 @@ function readEndCheck(){try{const els=document.querySelectorAll('#mText .ay');co
 const AUDC='subha-audio';let audRun=null;
 const audU=(k,s)=>REC[k].u+String(s).padStart(3,'0')+'.mp3';
 async function audCount(k){try{const c=await caches.open(AUDC);return (await c.keys()).filter(r=>r.url.startsWith(REC[k].u)).length}catch(e){return 0}}
-async function audUI(msg,mk){for(const el of document.querySelectorAll('.aud')){const k=el.dataset.k,n=await audCount(k),run=audRun&&audRun.k===k;
+async function audInfo(){const el=$('audInfo');if(!el)return;let t='';
+  try{const pe=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false,e=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;
+    if(e&&e.usage!=null)t+='المساحة المستخدمة: '+(e.usage/1073741824).toLocaleString('ar-EG',{maximumFractionDigits:1})+' جيجا';
+    if(e&&e.quota)t+=' من '+(e.quota/1073741824).toLocaleString('ar-EG',{maximumFractionDigits:0})+' جيجا مسموحة';
+    t+='<br>'+(pe?'<b class="ok">التخزين دائم ✓</b> — لن يمسحه الهاتف تلقائياً':'<b class="warn">التخزين غير مضمون ⚠️</b> — قد يمسح الهاتف التلاوة إذا امتلأت ذاكرته')}catch(x){}
+  el.innerHTML=t}
+async function audUI(msg,mk){audInfo();for(const el of document.querySelectorAll('.aud')){const k=el.dataset.k,n=await audCount(k),run=audRun&&audRun.k===k;
   el.querySelector('.audbar i').style.width=(n/114*100).toFixed(1)+'%';el.classList.toggle('full',n>=114);
   const st=el.querySelector('.audst'),go=el.querySelector('.audgo'),del=el.querySelector('.auddel');
-  st.textContent=(mk===k&&msg)?msg:n>=114?'✓ محمّلة كاملة، جاهزة للاستماع بدون إنترنت':run?'جارٍ التحميل… '+arN(n)+' من ١١٤ سورة':n?'محمّل '+arN(n)+' من ١١٤ سورة':'غير محمّلة';
+  S.audOk=S.audOk||{};if(n>=114&&!S.audOk[k]){S.audOk[k]=1;save()}const lost=S.audOk[k]&&n<114&&!run;
+  st.textContent=(mk===k&&msg)?msg:lost?'⚠️ الهاتف مسح ملفات هذه التلاوة ('+arN(n)+' من ١١٤ متبقية). اضغط «إكمال التحميل»':n>=114?'✓ محمّلة كاملة، جاهزة للاستماع بدون إنترنت':run?'جارٍ التحميل… '+arN(n)+' من ١١٤ سورة':n?'محمّل '+arN(n)+' من ١١٤ سورة':'غير محمّلة';
   go.hidden=n>=114&&!run;go.textContent=run?'⏸ إيقاف':n?'📥 إكمال التحميل':'📥 تحميل';go.disabled=!!audRun&&!run;
   del.hidden=!n||run}}
 async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يوجد اتصال بالإنترنت الآن',k);return}
-  audRun={k,stop:false};const me=audRun;try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+  audRun={k,stop:false};const me=audRun;try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
   let fail=0,quota=false;try{const c=await caches.open(AUDC),todo=[];for(let s=1;s<=114;s++)if(!(await c.match(audU(k,s))))todo.push(s);
     audUI();let t=0;
     const work=async()=>{while(todo.length&&!me.stop){const s=todo.shift();
@@ -3314,7 +3324,7 @@ async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يو�
   audRun=null;audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.stop&&!quota&&navigator.onLine?'تم الإيقاف، يمكنك الإكمال في أي وقت':fail?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
 document.querySelectorAll('.aud').forEach(el=>{const k=el.dataset.k;
   el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
-  el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{try{const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}catch(e){}audUI()},'حذف','إلغاء')});
+  el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{try{S.audOk=S.audOk||{};delete S.audOk[k];save();const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}catch(e){}audUI()},'حذف','إلغاء')});
 window.audUI=audUI;window.audDl=audDl;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
 }
