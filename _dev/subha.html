@@ -1676,7 +1676,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.36.1';
+var APP_VERSION='1.36.2';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3312,16 +3312,24 @@ async function audUI(msg,mk){audInfo();for(const el of document.querySelectorAll
   st.textContent=(mk===k&&msg)?msg:lost?'⚠️ الهاتف مسح ملفات هذه التلاوة ('+arN(n)+' من ١١٤ متبقية). اضغط «إكمال التحميل»':n>=114?'✓ محمّلة كاملة، جاهزة للاستماع بدون إنترنت':run?'جارٍ التحميل… '+arN(n)+' من ١١٤ سورة':n?'محمّل '+arN(n)+' من ١١٤ سورة':'غير محمّلة';
   go.hidden=n>=114&&!run;go.textContent=run?'⏸ إيقاف':n?'📥 إكمال التحميل':'📥 تحميل';go.disabled=!!audRun&&!run;
   del.hidden=!n||run}}
+/* تحميل الملف على أجزاء صغيرة (٢ ميجا) مع إعادة المحاولة: الملفات الكبيرة كانت تنقطع على الهاتف */
+async function audFetch(u,me){const CH=2097152;const part=async(a,b)=>{for(let t=0;t<5;t++){if(me.stop)throw new Error('stop');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
+      try{const r=await fetch(u,{mode:'cors',headers:{Range:'bytes='+a+'-'+b},signal:ac.signal});if(r.status!==206&&r.status!==200)throw 0;const bl=await r.blob();clearTimeout(to);return {r,bl}}
+      catch(e){clearTimeout(to);if(e&&e.name==='QuotaExceededError')throw e;await new Promise(z=>setTimeout(z,1500*(t+1)))}}throw new Error('net')};
+  const f=await part(0,CH-1);let tot=f.bl.size;const cr=f.r.headers.get('Content-Range');if(f.r.status===206&&cr){tot=+cr.split('/')[1]}
+  const parts=[f.bl];let got=f.bl.size;if(f.r.status===206)while(got<tot){const p=await part(got,Math.min(got+CH,tot)-1);parts.push(p.bl);got+=p.bl.size;if(!p.bl.size)throw new Error('empty')}
+  const b=new Blob(parts,{type:'audio/mpeg'});if(f.r.status===206&&b.size!==tot)throw new Error('size');
+  return new Response(b,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(b.size)}})}
 async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يوجد اتصال بالإنترنت الآن',k);return}
-  audRun={k,stop:false};const me=audRun;try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
+  audRun={k,stop:false};const me=audRun;let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
   let fail=0,quota=false;try{const c=await caches.open(AUDC),todo=[];for(let s=1;s<=114;s++)if(!(await c.match(audU(k,s))))todo.push(s);
     audUI();let t=0;
     const work=async()=>{while(todo.length&&!me.stop){const s=todo.shift();
-      try{const r=await fetch(audU(k,s),{mode:'cors'});if(!r.ok)throw 0;await c.put(audU(k,s),r);try{await getTiming(s,k)}catch(e){}}
+      try{await c.put(audU(k,s),await audFetch(audU(k,s),me));try{await getTiming(s,k)}catch(e){}}
       catch(e){fail++;if(e&&e.name==='QuotaExceededError'){quota=true;me.stop=true}else if(!navigator.onLine)me.stop=true}
       if(Date.now()-t>700){t=Date.now();audUI()}}};
     await Promise.all([work(),work()])}catch(e){fail++}
-  audRun=null;audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.stop&&!quota&&navigator.onLine?'تم الإيقاف، يمكنك الإكمال في أي وقت':fail?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
+  try{wl&&wl.release()}catch(e){}audRun=null;audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.stop&&!quota&&navigator.onLine?'تم الإيقاف، يمكنك الإكمال في أي وقت':fail?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
 document.querySelectorAll('.aud').forEach(el=>{const k=el.dataset.k;
   el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
   el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{try{S.audOk=S.audOk||{};delete S.audOk[k];save();const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}catch(e){}audUI()},'حذف','إلغاء')});
