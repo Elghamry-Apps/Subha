@@ -1676,7 +1676,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.36.2';
+var APP_VERSION='1.36.3';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3298,7 +3298,13 @@ function readEndCheck(){try{const els=document.querySelectorAll('#mText .ay');co
 /* ===== تحميل التلاوة للاستماع بدون إنترنت: تُحفظ في ذاكرة التطبيق (Cache) ويقدّمها sw.js للمشغّل ===== */
 const AUDC='subha-audio';let audRun=null;
 const audU=(k,s)=>REC[k].u+String(s).padStart(3,'0')+'.mp3';
-async function audCount(k){try{const c=await caches.open(AUDC);return (await c.keys()).filter(r=>r.url.startsWith(REC[k].u)).length}catch(e){return 0}}
+/* كل سورة تُحفظ في مخزن مستقل وعلى أجزاء ٢ ميجا (لا ملف ضخم واحد): لو تلف شيء لا يضيع إلا جزء من سورة واحدة */
+const AUDM='https://a/meta',AUDT='https://a/tot',AUDK=i=>'https://a/c'+i,AUDCH=2097152;
+async function audDoneSet(k){const set=new Set(),pre='aud|'+REC[k].u;
+  try{if(await caches.has(AUDC)){const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))set.add(r.url)}}catch(e){}
+  try{for(const n of await caches.keys())if(n.startsWith(pre)&&!set.has(n.slice(4))){const c=await caches.open(n);if(await c.match(AUDM))set.add(n.slice(4))}}catch(e){}
+  return set}
+async function audCount(k){return (await audDoneSet(k)).size}
 async function audInfo(){const el=$('audInfo');if(!el)return;let t='';
   try{const pe=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false,e=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;
     if(e&&e.usage!=null)t+='المساحة المستخدمة: '+(e.usage/1073741824).toLocaleString('ar-EG',{maximumFractionDigits:1})+' جيجا';
@@ -3308,32 +3314,39 @@ async function audInfo(){const el=$('audInfo');if(!el)return;let t='';
 async function audUI(msg,mk){audInfo();for(const el of document.querySelectorAll('.aud')){const k=el.dataset.k,n=await audCount(k),run=audRun&&audRun.k===k;
   el.querySelector('.audbar i').style.width=(n/114*100).toFixed(1)+'%';el.classList.toggle('full',n>=114);
   const st=el.querySelector('.audst'),go=el.querySelector('.audgo'),del=el.querySelector('.auddel');
-  S.audOk=S.audOk||{};if(n>=114&&!S.audOk[k]){S.audOk[k]=1;save()}const lost=S.audOk[k]&&n<114&&!run;
-  st.textContent=(mk===k&&msg)?msg:lost?'⚠️ الهاتف مسح ملفات هذه التلاوة ('+arN(n)+' من ١١٤ متبقية). اضغط «إكمال التحميل»':n>=114?'✓ محمّلة كاملة، جاهزة للاستماع بدون إنترنت':run?'جارٍ التحميل… '+arN(n)+' من ١١٤ سورة':n?'محمّل '+arN(n)+' من ١١٤ سورة':'غير محمّلة';
+  S.audN=S.audN||{};S.audLost=S.audLost||{};if(!run&&!audDel&&(S.audN[k]||0)>n){S.audLost[k]=S.audN[k]}if(S.audN[k]!==n){S.audN[k]=n;save()}const lost=!run&&S.audLost[k]&&n<114;
+  st.textContent=(mk===k&&msg)?msg:lost?'⚠️ كان محمّل '+arN(S.audLost[k])+' سورة ثم اختفت الملفات، والمتبقي '+arN(n)+'. اضغط «إكمال التحميل»':n>=114?'✓ محمّلة كاملة، جاهزة للاستماع بدون إنترنت':run?'جارٍ التحميل… '+arN(n)+' من ١١٤ سورة':n?'محمّل '+arN(n)+' من ١١٤ سورة':'غير محمّلة';
   go.hidden=n>=114&&!run;go.textContent=run?'⏸ إيقاف':n?'📥 إكمال التحميل':'📥 تحميل';go.disabled=!!audRun&&!run;
   del.hidden=!n||run}}
 /* تحميل الملف على أجزاء صغيرة (٢ ميجا) مع إعادة المحاولة: الملفات الكبيرة كانت تنقطع على الهاتف */
-async function audFetch(u,me){const CH=2097152;const part=async(a,b)=>{for(let t=0;t<5;t++){if(me.stop)throw new Error('stop');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
-      try{const r=await fetch(u,{mode:'cors',headers:{Range:'bytes='+a+'-'+b},signal:ac.signal});if(r.status!==206&&r.status!==200)throw 0;const bl=await r.blob();clearTimeout(to);return {r,bl}}
-      catch(e){clearTimeout(to);if(e&&e.name==='QuotaExceededError')throw e;await new Promise(z=>setTimeout(z,1500*(t+1)))}}throw new Error('net')};
-  const f=await part(0,CH-1);let tot=f.bl.size;const cr=f.r.headers.get('Content-Range');if(f.r.status===206&&cr){tot=+cr.split('/')[1]}
-  const parts=[f.bl];let got=f.bl.size;if(f.r.status===206)while(got<tot){const p=await part(got,Math.min(got+CH,tot)-1);parts.push(p.bl);got+=p.bl.size;if(!p.bl.size)throw new Error('empty')}
-  const b=new Blob(parts,{type:'audio/mpeg'});if(f.r.status===206&&b.size!==tot)throw new Error('size');
-  return new Response(b,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(b.size)}})}
+async function audPart(u,a,b,me){for(let t=0;t<5;t++){if(me.stop)throw new Error('stop');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
+    try{const r=await fetch(u,{mode:'cors',headers:{Range:'bytes='+a+'-'+b},signal:ac.signal});if(r.status!==206&&r.status!==200)throw 0;const bl=await r.blob();clearTimeout(to);return {r,bl}}
+    catch(e){clearTimeout(to);await new Promise(z=>setTimeout(z,1500*(t+1)))}}throw new Error('net')}
+async function audFile(k,s,me){const u=audU(k,s),c=await caches.open('aud|'+u);if(await c.match(AUDM))return;
+  let tot=0;const tr=await c.match(AUDT);if(tr)tot=+(await tr.text());
+  if(!tot){const f=await audPart(u,0,AUDCH-1,me),cr=f.r.headers.get('Content-Range');
+    if(f.r.status===206&&cr){tot=+cr.split('/')[1];await c.put(AUDK(0),new Response(f.bl));await c.put(AUDT,new Response(String(tot)))}
+    else{await c.put(AUDK(0),new Response(f.bl));await c.put(AUDM,new Response(JSON.stringify({size:f.bl.size,n:1,ch:f.bl.size||1})));return}}
+  const n=Math.ceil(tot/AUDCH);let sum=0;
+  for(let i=0;i<n;i++){const a=i*AUDCH,e=Math.min(a+AUDCH,tot)-1,have=await c.match(AUDK(i));
+    if(have){const z=(await have.blob()).size;if(z===e-a+1){sum+=z;continue}}
+    const p=await audPart(u,a,e,me);if(p.bl.size!==e-a+1)throw new Error('size');await c.put(AUDK(i),new Response(p.bl));sum+=p.bl.size}
+  if(sum!==tot)throw new Error('size');await c.put(AUDM,new Response(JSON.stringify({size:tot,n,ch:AUDCH})))}
+let audDel=false;
 async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يوجد اتصال بالإنترنت الآن',k);return}
-  audRun={k,stop:false};const me=audRun;let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
-  let fail=0,quota=false;try{const c=await caches.open(AUDC),todo=[];for(let s=1;s<=114;s++)if(!(await c.match(audU(k,s))))todo.push(s);
+  S.audLost=S.audLost||{};delete S.audLost[k];audRun={k,stop:false};const me=audRun;let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
+  let fail=0,quota=false;try{const done=await audDoneSet(k),todo=[];for(let s=1;s<=114;s++)if(!done.has(audU(k,s)))todo.push(s);
     audUI();let t=0;
     const work=async()=>{while(todo.length&&!me.stop){const s=todo.shift();
-      try{await c.put(audU(k,s),await audFetch(audU(k,s),me));try{await getTiming(s,k)}catch(e){}}
+      try{await audFile(k,s,me);try{await getTiming(s,k)}catch(e){}}
       catch(e){fail++;if(e&&e.name==='QuotaExceededError'){quota=true;me.stop=true}else if(!navigator.onLine)me.stop=true}
       if(Date.now()-t>700){t=Date.now();audUI()}}};
     await Promise.all([work(),work()])}catch(e){fail++}
   try{wl&&wl.release()}catch(e){}audRun=null;audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.stop&&!quota&&navigator.onLine?'تم الإيقاف، يمكنك الإكمال في أي وقت':fail?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
 document.querySelectorAll('.aud').forEach(el=>{const k=el.dataset.k;
   el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
-  el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{try{S.audOk=S.audOk||{};delete S.audOk[k];save();const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}catch(e){}audUI()},'حذف','إلغاء')});
-window.audUI=audUI;window.audDl=audDl;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
+  el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{audDel=true;try{S.audLost=S.audLost||{};delete S.audLost[k];S.audN=S.audN||{};S.audN[k]=0;save();if(await caches.has(AUDC)){const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}for(const n of await caches.keys())if(n.startsWith('aud|'+REC[k].u))await caches.delete(n)}catch(e){}await audUI();audDel=false},'حذف','إلغاء')});
+window.audUI=audUI;window.audDl=audDl;window.audCount=audCount;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
 }
 
