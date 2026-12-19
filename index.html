@@ -1688,7 +1688,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.36.3';
+var APP_VERSION='1.36.4';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2310,18 +2310,19 @@ function recWire(){document.querySelectorAll('.recbtn').forEach(t=>t.onclick=()=
 /* المصحف المعلّم بصوت الشيخ محمود خليل الحصري — ملف لكل آية من EveryAyah.com */
 const EAURL='https://everyayah.com/data/Husary_Muallim_128kbps/';
 let qpMode='s',qpHA=0;const eaF=(s,a)=>EAURL+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';let eaPre=null;
-function husLoad(){const s=qpS,a=qpHA;qa.src=a===0?eaF(1,1):eaF(s,a);qa.play().catch(()=>{});qpMark(a);
+function husLoad(np){const s=qpS,a=qpHA;qa.src=a===0?eaF(1,1):eaF(s,a);if(np){qa.preload='auto';qa.load();$('qpBtn').textContent='▶'}else qa.play().catch(()=>{});qpMark(a);
   $('qpInfo').textContent=REC.husary.i+(a?' · الآية '+arN(a)+' من '+arN(VC[s-1]):' · البسملة');
   const n=a===0?eaF(s,1):(a<VC[s-1]?eaF(s,a+1):null);try{if(n){eaPre=new Audio();eaPre.preload='auto';eaPre.src=n}}catch(e){}}
-function qpPlay(s,fromA){qpS=s;qpTm=null;qpCurA=0;const r=recCur();$('qpName').textContent='سورة '+SN[s-1];$('qpInfo').textContent=REC[r].i;
+function qpPlay(s,fromA,opt){opt=opt||{};qpUserPause=false;qpS=s;qpTm=null;qpCurA=0;const r=recCur();$('qpName').textContent='سورة '+SN[s-1];$('qpInfo').textContent=REC[r].i;
   $('qPlay').classList.add('on');document.documentElement.classList.add('qp-on');$('qpBtn').textContent='…';
   try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SN[s-1],artist:REC[r].a,album:'القرآن الكريم'})}catch(e){}
-  if(r==='husary'){qpMode='h';qpHA=fromA&&fromA>1?fromA:(s!==1&&s!==9?0:1);husLoad();return}
+  if(r==='husary'){qpMode='h';qpHA=opt.ha!=null?opt.ha:fromA&&fromA>1?fromA:(s!==1&&s!==9?0:1);husLoad(opt.np);return}
   qpMode='s';getTiming(s,r).then(t=>{if(qpS!==s||qpMode!=='s')return;qpTm=t;if(t&&fromA){const x=t.find(y=>y.a===fromA);if(x){const go=()=>{qa.currentTime=x.st/1000};if(qa.readyState>=1)go();else qa.addEventListener('loadedmetadata',go,{once:true})}}});
-  qa.src=REC[r].u+String(s).padStart(3,'0')+'.mp3';qa.play().catch(()=>{})}
-$('qpBtn').onclick=()=>{if(!qa.src)return;if(qa.paused)qa.play().catch(()=>{});else qa.pause()};
+  qa.src=REC[r].u+String(s).padStart(3,'0')+'.mp3';if(opt.t){const go=()=>{qa.currentTime=opt.t};if(qa.readyState>=1)go();else qa.addEventListener('loadedmetadata',go,{once:true})}
+  if(opt.np){qa.preload='auto';qa.load();$('qpBtn').textContent='▶'}else qa.play().catch(()=>{})}
+$('qpBtn').onclick=()=>{if(!qa.src)return;if(qa.paused){qpUserPause=false;qa.play().catch(()=>{})}else{qpUserPause=true;qa.pause();qpSave()}};
 $('qpNext').onclick=()=>{if(qpS&&qpS<114){qpPlay(qpS+1);if($('mSheet').classList.contains('on')&&mView==='read')mShow('read',qpS)}};
-$('qpX').onclick=()=>{qpMode='s';qa.pause();qa.removeAttribute('src');qa.load();$('qPlay').classList.remove('on');document.documentElement.classList.remove('qp-on')};
+$('qpX').onclick=()=>{try{localStorage.removeItem('subha-qp')}catch(e){}qpMode='s';qa.pause();qa.removeAttribute('src');qa.load();$('qPlay').classList.remove('on');document.documentElement.classList.remove('qp-on')};
 qa.addEventListener('playing',()=>{$('qpBtn').textContent='❚❚'});
 qa.addEventListener('pause',()=>{$('qpBtn').textContent='▶'});
 qa.addEventListener('waiting',()=>{$('qpBtn').textContent='…'});
@@ -2418,6 +2419,29 @@ function qpMark(a){qpCurA=a;document.querySelectorAll('#mText .ay.reading').forE
 qa.addEventListener('timeupdate',()=>{if(!qpTm)return;const t=qa.currentTime*1000;let a=0;for(const x of qpTm)if(t>=x.st&&t<x.en){a=x.a;break}
   if(!a){const last=qpTm.filter(x=>t>=x.st).pop();a=last?last.a:0}if(a!==qpCurA)qpMark(a)});
 qa.addEventListener('emptied',()=>{if(qpMode!=='h')qpMark(0)});
+/* ===== الرجوع لنفس الآية بعد مكالمة أو الخروج من التطبيق ===== */
+let qpUserPause=false,qpSvT=0,qpWasPlaying=false;
+function qpSave(){try{if(!qpS||!qa.getAttribute('src')||!$('qPlay').classList.contains('on'))return;
+  const mo=$('mSheet').classList.contains('on')&&mView==='read'?mS:0;
+  localStorage.setItem('subha-qp',JSON.stringify({s:qpS,r:recCur(),mode:qpMode,t:qa.currentTime||0,ha:qpHA,a:qpMode==='h'?qpHA:qpCurA,m:mo,at:Date.now()}))}catch(e){}}
+qa.addEventListener('timeupdate',()=>{const n=Date.now();if(n-qpSvT>3000){qpSvT=n;qpSave()}});
+qa.addEventListener('pause',qpSave);
+try{navigator.mediaSession.setActionHandler('pause',()=>{qpUserPause=true;qa.pause()});navigator.mediaSession.setActionHandler('play',()=>{qpUserPause=false;qa.play().catch(()=>{})})}catch(e){}
+function qpFocus(){const a=qpMode==='h'?qpHA:qpCurA;if(!a||!qpS)return;
+  if($('mSheet').classList.contains('on')&&mView==='read'&&mS===qpS){const el=document.querySelector('#mText .ay[data-a="'+a+'"]');if(el){el.classList.add('reading');el.scrollIntoView({block:'center'})}}}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){qpWasPlaying=!qa.paused||qpWasPlaying&&!qpUserPause;qpSave();return}
+  if(!qa.getAttribute('src'))return;
+  setTimeout(()=>{qpFocus();if(qa.paused&&qpWasPlaying&&!qpUserPause)qa.play().catch(()=>{});qpWasPlaying=false},400)});
+window.addEventListener('pagehide',qpSave);
+qa.addEventListener('play',()=>{qpWasPlaying=true});
+qa.addEventListener('pause',()=>{if(!document.hidden&&qpUserPause)qpWasPlaying=false});
+(function qpRestore(){let st=null;try{st=JSON.parse(localStorage.getItem('subha-qp')||'null')}catch(e){}
+  if(!st||!st.s||Date.now()-st.at>86400000)return;
+  setTimeout(()=>{try{if(qa.getAttribute('src'))return;if(REC[st.r])S.rec=st.r;
+    if(st.m){mOpen(st.m,st.a>1?st.a:undefined)}
+    qpPlay(st.s,undefined,{t:st.mode==='s'?st.t:0,ha:st.mode==='h'?st.ha:null,np:true});
+    setTimeout(()=>{if(st.a){qpCurA=0;qpMark(st.a);qpFocus()}},900)}catch(e){}},1200)})();
 
 /* ===== keep the screen on while the app is open (Screen Wake Lock) ===== */
 (function(){let lock=null;const ok='wakeLock' in navigator;
