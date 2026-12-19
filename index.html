@@ -1817,7 +1817,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.38.0';
+var APP_VERSION='1.38.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2005,8 +2005,8 @@ function reminders(now,T){
   if(pmTime&&S.pmOk!==ek)ad.push({k:'pm',t:'أذكار المساء',d:'اضغط لبدء الأذكار'});
   // كارت واحد «اليوم»: قائمة بما يُقرأ اليوم، المستحق الآن مميَّز، والمقروء عليه ✓
   const rows=[];
-  {const done=S.amOk===ak;rows.push({k:'am',t:'أذكار الصباح',st:done?'ok':amTime?'due':'wait',d:done?'تمّت':amTime?'وقتها الآن':now<fj?'بعد الفجر':'وقتها من الفجر حتى الضحى',open:'data-ad="am"',chk:'data-addis="am"'})}
-  {const done=S.pmOk===ek;rows.push({k:'pm',t:'أذكار المساء',st:done?'ok':pmTime?'due':'wait',d:done?'تمّت':pmTime?'وقتها الآن':'بعد العصر',open:'data-ad="pm"',chk:'data-addis="pm"'})}
+  {const done=now>=fj&&S.amOk===ak;rows.push({k:'am',t:'أذكار الصباح',st:done?'ok':amTime?'due':'wait',d:done?'تمّت':amTime?'وقتها الآن':now<fj?'بعد الفجر':'وقتها من الفجر حتى الضحى',open:'data-ad="am"',chk:'data-addis="am"'})}
+  {const done=pmTime&&S.pmOk===ek;rows.push({k:'pm',t:'أذكار المساء',st:done?'ok':pmTime?'due':'wait',d:done?'تمّت':pmTime?'وقتها الآن':'بعد العصر',open:'data-ad="pm"',chk:'data-addis="pm"'})}
   {const due=now>=mulkStart(now)||now<fj0,done=due?S.mulkDone===mk:S.mulkDone===now.toLocaleDateString('en-CA');rows.push({k:'mk',t:'سورة الملك وأذكار النوم',st:done?'ok':due?'due':'wait',d:done?'تمّت':due?'وقتها الآن':'بعد العشاء',open:'data-s="67"',chk:'data-done="67"',x:due&&!done?'<span class="tdx" data-sleep="1" role="button">أذكار النوم</span>':''})}
   if(kahf){const done=S.kahfDone===thursKey(now);rows.push({k:'kh',t:'سورة الكهف',st:done?'ok':'due',d:done?'تمّت':wd===4?'دخلت ليلة الجمعة':'يوم الجمعة',open:'data-s="18"',chk:'data-done="18"'})}
   const nOk=rows.filter(r=>r.st==='ok').length;
