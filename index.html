@@ -1835,7 +1835,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.38.4';
+var APP_VERSION='1.38.5';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3138,7 +3138,7 @@ function zoomView(src){const v=zoomMk();
     sc.scrollLeft=fx*sc.scrollWidth-cx;sc.scrollTop=fy*sc.scrollHeight-cy;$('zvP').textContent=arN(Math.round(z*100))+'٪'};
   im.src=src;set(1);v.classList.add('on');
   $('zvX').onclick=()=>v.classList.remove('on');$('zvP2').onclick=()=>set(z+.5);$('zvM').onclick=()=>set(z-.5);
-  let last=0;im.onclick=e=>{const n=Date.now();if(n-last<350){set(z>1.4?1:2.5,e.clientX,e.clientY);last=0}else last=n};
+  let last=0;im.onclick=e=>{const n=Date.now();if(n-last<350){set(z>1.2?1:1.5,e.clientX,e.clientY);last=0}else last=n};
   let d0=0,z0=1;sc.ontouchstart=e=>{if(e.touches.length===2){const[a,b]=e.touches;d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z}};
   sc.ontouchmove=e=>{if(e.touches.length===2&&d0){e.preventDefault();const[a,b]=e.touches;set(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)}};
   sc.ontouchend=e=>{if(e.touches.length<2)d0=0}}
