@@ -1025,6 +1025,10 @@ html:has(.qsheet.on) .qplay,html:has(.sheet.on) .qplay{bottom:calc(8px + env(saf
 .zvsc{flex:1;overflow:auto;touch-action:pan-x pan-y;display:block;text-align:center}
 .zvsc img{width:100%;max-width:none;display:inline-block;vertical-align:top}
 .zvhint{margin:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));text-align:center;color:#cbb58a;font:500 13px "IBM Plex Sans Arabic",sans-serif}
+.wpick{scroll-margin-bottom:calc(90px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin:-2px 4px 6px;animation:wpk .18s ease-out}
+@keyframes wpk{from{opacity:0;transform:translateY(-4px)}}
+.wpick button{border:0;border-radius:12px;min-height:46px;font:800 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;color:#fff;background:#16794a;box-shadow:0 3px 10px #0004}
+.wpick button[data-wgod]{background:linear-gradient(180deg,#2c3a7a,#141c45);border:2px solid #e9c46a;color:#ffe7a8}
 </style>
 </head>
 <body>
@@ -1819,7 +1823,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.38.3';
+var APP_VERSION='1.38.4';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2515,7 +2519,7 @@ function qwPaint(){let h=$('qwHost');if(!h){h=document.createElement('div');h.id
 function renderWird0(){const W=wirdItems(),el=$('wird');
   if(!W.length){el.innerHTML='<button class="wadd" id="wOpen">＋ خطة ورد التسبيح لليوم</button>';return}
   let done=0,tot=0;const rows=W.map(w=>{const d=Math.min((S.dayc||{})[w.id]||0,w.t);done+=d;tot+=w.t;const ok=d>=w.t;
-    return `<button class="wrow${ok?' ok':''}${S.cur===w.id?' cur':''}" data-w="${w.id}"><span class="wn">${ok?'✓ ':''}${esc(plainT(w.it))}</span><span class="wc">${arN(d.toLocaleString('en'))} / ${arN(w.t.toLocaleString('en'))}</span><span class="wb"><i style="width:${(d/w.t*100).toFixed(1)}%"></i></span></button>`}).join('');
+    return `<button class="wrow${ok?' ok':''}${S.cur===w.id?' cur':''}" data-w="${w.id}"><span class="wn">${ok?'✓ ':''}${esc(plainT(w.it))}</span><span class="wc">${arN(d.toLocaleString('en'))} / ${arN(w.t.toLocaleString('en'))}</span><span class="wb"><i style="width:${(d/w.t*100).toFixed(1)}%"></i></span></button>${wPick===w.id?'<div class="wpick"><button data-wgo="1">▶ ابدأ</button><button data-wgod="1">🌙 ابدأ بالشاشة المعتمة</button></div>':''}`}).join('');
   const pc=Math.floor(done/tot*100),col=!!S.wcol;
   el.innerHTML=`<div class="whead"><button class="wtog" id="wTog" aria-expanded="${!col}"><b>ورد التسبيح</b><span class="wpc">${arN(pc)}٪</span><span class="wall"><i style="width:${pc}%"></i></span><span class="wcar${col?'':' up'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><button class="wedit" id="wOpen">تعديل ✎</button></div>${col?'':'<div class="wrows">'+rows+'</div>'}<button class="wdarkgo" id="wDark">🌙 ابدأ الورد بالشاشة المعتمة</button>`}
 $('wird').addEventListener('click',e=>{
@@ -2525,9 +2529,11 @@ $('wird').addEventListener('click',e=>{
   if(e.target.closest('[data-kh]')){khOpen();return}
   if(e.target.closest('#wTog')){S.wcol=!S.wcol;save();renderWird();return}
   if(e.target.closest('#wDark')){const W=wirdItems(),dn=w=>((S.dayc||{})[w.id]||0)>=w.t;const nx=W.find(w=>w.id===S.cur&&!dn(w))||W.find(w=>!dn(w));if(nx)wSel(nx);darkOn();return}
+  if(e.target.closest('[data-wgo]')){wPick=null;renderWird();try{$('zikr').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}return}
+  if(e.target.closest('[data-wgod]')){wPick=null;renderWird();darkOn();return}
   const r=e.target.closest('[data-w]');if(!r)return;const w=(S.wird||[]).find(x=>x.id===r.dataset.w);if(!w)return;
-  wSel(w);
-  try{$('zikr').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}});
+  wPick=wPick===w.id?null:w.id;wSel(w);renderWird();setTimeout(()=>{const p=document.querySelector('.wpick');if(p)p.scrollIntoView({block:'nearest',behavior:'smooth'})},50)});
+let wPick=null;
 function wSel(w){S.cur=w.id;S.targets[w.id]=w.t;S.picked=1;S.pickedDay=dayKey();save();render()}
 function openWird(){const L=list().filter(x=>!x.seq),cur={};(S.wird||[]).forEach(w=>cur[w.id]=w.t);
   $('wList').innerHTML=L.map(x=>`<div class="wedrow"><span>${esc(plainT(x))}</span><div class="wstep"><button type="button" class="wsb" data-ws="-1" aria-label="إنقاص">−</button><input type="number" inputmode="numeric" min="0" max="1000000" data-wi="${x.id}" placeholder="—" value="${cur[x.id]||''}"><button type="button" class="wsb" data-ws="1" aria-label="زيادة">+</button></div></div>`).join('');
