@@ -1020,6 +1020,16 @@ html:has(.qsheet.on) .qplay,html:has(.sheet.on) .qplay{bottom:calc(8px + env(saf
 #chips{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;padding:6px 2px 2px!important;padding-inline-end:2px!important}
 #chips .chip{width:100%;min-width:0;min-height:46px;margin:0;padding:6px 8px;white-space:normal;line-height:1.3;text-align:center;font-size:15px}
 #chips .chip.allb,#chips .chip.add{grid-column:1/-1;min-height:40px}
+.dcimg{cursor:zoom-in}
+.dczoom{display:block;margin:8px auto 0;border:1.5px solid #c99a4a;background:#fffaf0;color:#5c3f17;border-radius:999px;min-height:42px;padding:0 18px;font:700 15px "IBM Plex Sans Arabic",sans-serif}
+#zoomV{display:none;position:fixed;inset:0;z-index:80;background:#0b0805f2;flex-direction:column}
+#zoomV.on{display:flex}
+.zvbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 8px;color:#f4e4c2;font:700 15px "IBM Plex Sans Arabic",sans-serif}
+.zvbar button{border:1.5px solid #c99a4a;background:#2a1d10;color:#f4e4c2;border-radius:999px;min-height:44px;min-width:48px;padding:0 14px;font:700 18px "IBM Plex Sans Arabic",sans-serif;margin-inline-start:6px}
+.zvbar #zvX{font-size:15px}
+.zvsc{flex:1;overflow:auto;touch-action:pan-x pan-y;display:block;text-align:center}
+.zvsc img{width:100%;max-width:none;display:inline-block;vertical-align:top}
+.zvhint{margin:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));text-align:center;color:#cbb58a;font:500 13px "IBM Plex Sans Arabic",sans-serif}
 </style>
 </head>
 <body>
@@ -1821,7 +1831,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.38.2';
+var APP_VERSION='1.38.3';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3110,6 +3120,23 @@ function dcTick(now){if(!DCH||!DCA)return;const k=now.toLocaleDateString('en-CA'
     if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('بطاقة اليوم ✨',op)).catch(()=>{});else new Notification('بطاقة اليوم ✨',op)}}catch(e){}}}
 $('dcCard').addEventListener('click',e=>{if(e.target.closest('#dcOpen'))dcOpen()});
 var dcCur=null;
+/* عارض الصورة: تكبير بالأزرار أو بإصبعين، وضغطتان للتكبير السريع */
+function zoomMk(){let v=$('zoomV');if(!v){v=document.createElement('div');v.id='zoomV';v.setAttribute('role','dialog');v.setAttribute('aria-label','تكبير الصورة');
+    v.innerHTML='<div class="zvbar"><button id="zvX">إغلاق ✕</button><span id="zvP">١٠٠٪</span><div><button id="zvM" aria-label="تصغير">−</button><button id="zvP2" aria-label="تكبير">+</button></div></div><div class="zvsc" id="zvSc"><img id="zvI" alt=""></div><p class="zvhint">كبّر بإصبعين أو اضغط على الصورة مرتين</p>';
+    document.body.appendChild(v)}return v}
+zoomMk();
+function zoomView(src){const v=zoomMk();
+  const sc=$('zvSc'),im=$('zvI');let z=1;
+  const set=(nz,cx,cy)=>{nz=Math.max(1,Math.min(4,nz));const r=sc.getBoundingClientRect();cx=cx==null?r.width/2:cx-r.left;cy=cy==null?r.height/2:cy-r.top;
+    const fx=(sc.scrollLeft+cx)/(sc.scrollWidth||1),fy=(sc.scrollTop+cy)/(sc.scrollHeight||1);z=nz;im.style.width=(z*100)+'%';
+    sc.scrollLeft=fx*sc.scrollWidth-cx;sc.scrollTop=fy*sc.scrollHeight-cy;$('zvP').textContent=arN(Math.round(z*100))+'٪'};
+  im.src=src;set(1);v.classList.add('on');
+  $('zvX').onclick=()=>v.classList.remove('on');$('zvP2').onclick=()=>set(z+.5);$('zvM').onclick=()=>set(z-.5);
+  let last=0;im.onclick=e=>{const n=Date.now();if(n-last<350){set(z>1.4?1:2.5,e.clientX,e.clientY);last=0}else last=n};
+  let d0=0,z0=1;sc.ontouchstart=e=>{if(e.touches.length===2){const[a,b]=e.touches;d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z}};
+  sc.ontouchmove=e=>{if(e.touches.length===2&&d0){e.preventDefault();const[a,b]=e.touches;set(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)}};
+  sc.ontouchend=e=>{if(e.touches.length<2)d0=0}}
+
 async function dcOpen(){$('dcSheet').classList.add('on');$('dcSheet').scrollTop=0;$('dcBody').innerHTML='<p class="qmsg">جارٍ تجهيز البطاقة…</p>';
   const c=await dcFill(dcPick(new Date()));dcCur=c;
   if(!c){$('dcBody').innerHTML='<p class="qmsg">تحتاج البطاقة إلى تحميل المصحف مرة واحدة بالإنترنت، ثم تعمل بدونه.</p>';return}
@@ -3117,7 +3144,7 @@ async function dcOpen(){$('dcSheet').classList.add('on');$('dcSheet').scrollTop=
   $('dcBody').innerHTML=`<div class="dccard"><span class="dclab">${c.lab}</span><p class="${quran?'dcq':'dch'}">${esc(c.text)}</p><p class="dcsrc">${esc(c.ref)}</p>${c.k==='ayah'?`<div class="dctf"><b>التفسير الميسّر:</b> ${c.tf?esc(c.tf):'<span style="color:#9a7b55">يحتاج تحميل التفسير إلى الإنترنت أول مرة.</span>'}</div>`:''}<p class="dcapp">📿 سبحة المسلم الجامعة</p></div>
     <div class="dcbtns"><button class="iosbtn" id="dcTxt">مشاركة النص</button><button class="iosbtn alt" id="dcImg">مشاركة كصورة</button></div>
     <p class="calnote dcmot">«مَن دلَّ على خيرٍ فله مثلُ أجرِ فاعله» — رواه مسلم<br>تتغيّر البطاقة كل يوم: دعاء من القرآن، ثم حديث صحيح، ثم آية مع تفسيرها.</p>`;
-  let dcBlob=null;dcImage(c).then(bl=>{if(dcCur!==c||!bl)return;dcBlob=bl;const u=URL.createObjectURL(bl),card=$('dcBody').querySelector('.dccard');if(card)card.outerHTML=`<img class="dcimg" src="${u}" alt="${esc(c.lab)}">`}).catch(()=>{});
+  let dcBlob=null;dcImage(c).then(bl=>{if(dcCur!==c||!bl)return;dcBlob=bl;const u=URL.createObjectURL(bl),card=$('dcBody').querySelector('.dccard');if(card){card.outerHTML=`<img class="dcimg" src="${u}" alt="${esc(c.lab)}" role="button" title="اضغط للتكبير"><button class="dczoom" id="dcZoom">🔍 تكبير البطاقة</button>`;const im=$('dcBody').querySelector('.dcimg');im.onclick=()=>zoomView(u);$('dcZoom').onclick=()=>zoomView(u)}}).catch(()=>{});
   $('dcTxt').onclick=()=>shareTxt(dcShareText(c));
   $('dcImg').onclick=async()=>{const b=$('dcImg');b.textContent='جارٍ تجهيز الصورة…';try{const blob=dcBlob||await dcImage(c),f=new File([blob],'subha-card.png',{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:'📿 سبحة المسلم الجامعة\n'+appUrl()})}catch(e){if(e&&e.name!=='AbortError')readyShare(f,'📿 سبحة المسلم الجامعة\n'+appUrl())}}
@@ -3594,8 +3621,8 @@ window.audUI=audUI;window.audDl=audDl;window.audCount=audCount;window.qpPlay=qpP
 /* زر الرجوع في الهاتف: يغلق النافذة المفتوحة بدل الخروج من التطبيق */
 (function(){
   const $=i=>document.getElementById(i);
-  const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv','asDet'].forEach(i=>{const e=$(i);if(e)els.push(e)});
-  const X={sheet:'close',mAct:'mActX',tfBox:'tfX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX'};
+  const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv','asDet','zoomV'].forEach(i=>{const e=$(i);if(e)els.push(e)});
+  const X={sheet:'close',mAct:'mActX',tfBox:'tfX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX',zoomV:'zvX'};
   let stack=[],depth=0,skip=0;
   const isOn=e=>e.classList.contains('on');
   function closeEl(e){const id=X[e.id]||e.id.replace(/Sheet$/,'Close');const b=$(id);if(b&&b!==e)b.click();if(isOn(e))e.classList.remove('on')}
