@@ -1034,6 +1034,14 @@ html:has(.qsheet.on) .qplay,html:has(.sheet.on) .qplay{bottom:calc(8px + env(saf
 @keyframes wpk{from{opacity:0;transform:translateY(-4px)}}
 .wpick button{border:0;border-radius:12px;min-height:46px;font:800 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;color:#fff;background:#16794a;box-shadow:0 3px 10px #0004}
 .wpick button[data-wgod]{background:linear-gradient(180deg,#2c3a7a,#141c45);border:2px solid #e9c46a;color:#ffe7a8}
+.asgo{border:0;border-radius:12px;background:#16794a;color:#fff;min-height:42px;padding:0 16px;font:700 14px "IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
+.asbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:61;display:flex;align-items:center;gap:6px;background:#1b130af0;border:2px solid #c99a4a;border-radius:999px;padding:6px 8px;box-shadow:0 10px 28px #0007}
+.asbar[hidden]{display:none}
+html:has(#qPlay.on) .asbar{bottom:calc(98px + env(safe-area-inset-bottom))}
+.asbar button{width:46px;height:46px;border-radius:50%;border:0;background:#2e2114;color:#ffe7a8;font:800 20px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.asbar #asPP{background:#16794a;color:#fff;display:grid;place-items:center}
+.asbar #asX{background:none;color:#cbb58a;font-size:17px;width:38px}
+.asbar .asv{display:flex;flex-direction:column;align-items:center;min-width:46px;color:#ffe7a8;line-height:1.1}.asbar .asv small{font-size:10.5px;color:#cbb58a}.asbar .asv b{font-size:18px}
 </style>
 </head>
 <body>
@@ -1212,6 +1220,7 @@ html:has(.qsheet.on) .qplay,html:has(.sheet.on) .qplay{bottom:calc(8px + env(saf
     <div class="qtop"><button id="mClose">إغلاق</button><span id="mTitle">المصحف الشريف</span><button class="mfbtn" id="mFontBtn" aria-expanded="false">حجم الخط ▾</button></div>
     <div class="mfpop" id="mFontPop" hidden>
       <div class="mfrow"><span>حجم الخط</span><div class="mfctl"><button id="mMinus" aria-label="تصغير الخط">تصغير −</button><b id="mFontV">١٠٠٪</b><button id="mPlus" aria-label="تكبير الخط">تكبير +</button></div></div>
+      <div class="mfrow"><span>📜 تمرير تلقائي</span><button class="asgo" id="asGo">▶ ابدأ</button></div>
       <div class="mfrow"><span>🌙 القراءة على شاشة سوداء</span><button class="mfsw" id="mNight" aria-label="القراءة على شاشة سوداء" aria-pressed="false"><i></i></button></div>
     </div>
     <div class="mtabs"><button data-mv="idx">السور</button><button data-mv="juz">الأجزاء</button><button data-mv="bm">العلامات</button><button data-mv="search">بحث</button></div>
@@ -1323,6 +1332,11 @@ html:has(.qsheet.on) .qplay,html:has(.sheet.on) .qplay{bottom:calc(8px + env(saf
   <button data-nv="pray"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>الصلاة</span></button>
   <button data-nv="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></button>
 </nav>
+<div class="asbar" id="asBar" hidden role="group" aria-label="التمرير التلقائي">
+  <button id="asPP" aria-label="إيقاف مؤقت"></button>
+  <button id="asM" aria-label="أبطأ">−</button><span class="asv"><small>السرعة</small><b id="asV">٣</b></span><button id="asP" aria-label="أسرع">+</button>
+  <button id="asX" aria-label="إيقاف التمرير">✕</button>
+</div>
 <div class="sheet" id="moreSheet">
   <div class="panel" role="dialog" aria-label="المزيد">
     <h2>المزيد</h2>
@@ -1835,7 +1849,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.38.5';
+var APP_VERSION='1.39.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3619,6 +3633,34 @@ function showWelcome(){const W=$('welc');if(!W)return;W.classList.add('on');
   $('wLoc').onclick=()=>{$('wMsg').textContent='جارٍ تحديد الموقع…';try{navigator.geolocation.getCurrentPosition(pos=>{S.manual=0;S.loc={n:'موقعي',lat:+pos.coords.latitude.toFixed(4),lng:+pos.coords.longitude.toFixed(4)};save();try{clockTick()}catch(e){}go(2)},()=>{$('wMsg').textContent='تعذّر تحديد الموقع، يمكنك اختياره لاحقاً من بطاقة الصلاة.';setTimeout(()=>go(2),1800)},{timeout:12000,maximumAge:6e5})}catch(e){go(2)}};
   $('wNf').onclick=()=>{try{Notification.requestPermission().finally(()=>go(3))}catch(e){go(3)}};
   $('wDone').onclick=()=>{W.classList.remove('on');try{localStorage.setItem('subha-tour','1')}catch(e){}}}
+
+/* ===== تمرير تلقائي للمصحف: الصفحة تتحرك بهدوء والمستخدم يتحكم في السرعة ===== */
+(function(){const M=$('mSheet'),B=$('asBar');let on=false,run=false,lv=3,raf=0,last=0,acc=0,hold=0,wl=null;
+  try{lv=Math.min(10,Math.max(1,+localStorage.getItem('subha-asp')||3))}catch(e){}
+  const pxs=()=>(3+lv*4)*(typeof qSize==='number'?qSize:1);
+  const ui=()=>{$('asV').textContent=arN(lv);$('asPP').innerHTML=run?'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';$('asPP').setAttribute('aria-label',run?'إيقاف مؤقت':'متابعة');B.hidden=!on};
+  const wake=async()=>{try{if(run&&!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}};
+  const unwake=()=>{try{wl&&wl.release()}catch(e){}wl=null};
+  function step(t){raf=0;if(!on||!run)return;if(!M.classList.contains('on')||mView!=='read'){stop();return}
+    const dt=last?Math.min(100,t-last):16;last=t;
+    if(Date.now()>hold){acc+=pxs()*dt/1000;const d=Math.floor(acc);if(d>=1){acc-=d;M.scrollTop+=d}
+      if(M.scrollTop+M.clientHeight>=M.scrollHeight-2){run=false;ui();unwake();return}}
+    raf=requestAnimationFrame(step)}
+  function play(){if(!on)on=true;run=true;last=0;acc=0;ui();wake();if(!raf)raf=requestAnimationFrame(step)}
+  function pause(){run=false;ui();unwake()}
+  function stop(){on=false;run=false;if(raf)cancelAnimationFrame(raf);raf=0;ui();unwake()}
+  $('asGo').onclick=()=>{$('mFontPop').hidden=true;$('mFontBtn').setAttribute('aria-expanded',false);play()};
+  $('asPP').onclick=()=>run?pause():play();
+  $('asX').onclick=stop;
+  const sp=d=>{lv=Math.min(10,Math.max(1,lv+d));try{localStorage.setItem('subha-asp',lv)}catch(e){}ui()};
+  $('asM').onclick=()=>sp(-1);$('asP').onclick=()=>sp(1);
+  // لمس الصفحة يوقف الحركة مؤقتاً ثم تكمل بعد رفع الإصبع
+  M.addEventListener('touchstart',()=>{if(run)hold=Date.now()+1e9},{passive:true});
+  M.addEventListener('touchend',()=>{if(run)hold=Date.now()+1200},{passive:true});
+  M.addEventListener('wheel',()=>{if(run)hold=Date.now()+1200},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)pause()});
+  new MutationObserver(()=>{if(on&&!M.classList.contains('on'))stop()}).observe(M,{attributes:true,attributeFilter:['class']});
+  window.asStop=stop;ui()})();
 
 window.audUI=audUI;window.audDl=audDl;window.audCount=audCount;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
