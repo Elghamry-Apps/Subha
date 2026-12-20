@@ -1233,10 +1233,9 @@ html:has(#qPlay.on) .asbar{bottom:calc(98px + env(safe-area-inset-bottom))}
 <div class="npov" id="newPop" role="dialog" aria-modal="true" aria-labelledby="npT"><div class="npbox">
   <div class="nphd"><span class="nptag">جديد</span><b id="npT">الجديد في التطبيق</b><button id="npX" aria-label="إغلاق">✕</button></div>
   <ol class="npsteps">
-    <li><b>⬇️ شريط جديد أسفل الشاشة:</b> السبحة · المصحف · الأدعية · الصلاة · المزيد (أسماء الله، القبلة، الإعدادات…).</li>
-    <li><b>☑️ ورد اليوم:</b> بطاقة واحدة فيها أذكار الصباح والمساء وسورة الملك والكهف، وتتعلّم ✓ أول بأول.</li>
-    <li><b>🔍 بحث واحد</b> في الأذكار وحصن المسلم وأدعية القرآن والسور.</li>
-    <li><b>🔠 حجم الخط:</b> كبّر خط التطبيق كله من الإعدادات ← المظهر، وخط المصحف من زر «حجم الخط».</li>
+    <li><b>📜 الآن تستطيع أن تجعل المصحف يتحرك أمامك وحده:</b> افتح المصحف ← «حجم الخط ▾» ← «تمرير تلقائي ▶ ابدأ»، وتحكّم في السرعة من − و+.</li>
+    <li><b>🌙 ابدأ وردك بالشاشة المعتمة مباشرة:</b> اضغط أي تسبيح في «ورد التسبيح» واختر «ابدأ» أو «ابدأ بالشاشة المعتمة».</li>
+    <li><b>🔍 كبّر «بطاقة اليوم»:</b> اضغط على البطاقة، أو كبّر بإصبعين أو بضغطتين.</li>
   </ol>
   <div class="npbtns"><button id="npGo" hidden>حسناً</button><button id="npOk">حسناً</button></div>
 </div></div>
@@ -1837,7 +1836,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.39.0';
+var APP_VERSION='1.39.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3293,10 +3292,10 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide()};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-138','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-138')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-139','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-139')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-138','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-139','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
