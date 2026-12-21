@@ -1241,9 +1241,9 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 <div class="npov" id="newPop" role="dialog" aria-modal="true" aria-labelledby="npT"><div class="npbox">
   <div class="nphd"><span class="nptag">جديد</span><b id="npT">الجديد في التطبيق</b><button id="npX" aria-label="إغلاق">✕</button></div>
   <ol class="npsteps">
-    <li><b>📜 الآن تستطيع أن تجعل المصحف يتحرك أمامك وحده:</b> افتح المصحف ← «حجم الخط ▾» ← «تمرير تلقائي ▶ ابدأ»، وتحكّم في السرعة من − و+.</li>
-    <li><b>🌙 ابدأ وردك بالشاشة المعتمة مباشرة:</b> اضغط أي تسبيح في «ورد التسبيح» واختر «ابدأ» أو «ابدأ بالشاشة المعتمة».</li>
-    <li><b>🔍 كبّر «بطاقة اليوم»:</b> اضغط على البطاقة، أو كبّر بإصبعين أو بضغطتين.</li>
+    <li><b>🎙️ قارئ جديد: الشيخ أحمد النفيس</b> (مرتّل · حفص عن عاصم). في المصحف اضغط «بصوت الشيخ…» تحت «استمع للسورة» واختره.</li>
+    <li><b>🎧 بدون إنترنت:</b> حمّل تلاوته مرة واحدة من المزيد ← الإعدادات ← «الاستماع للقرآن بدون إنترنت».</li>
+    <li><b>📜 تذكير:</b> يمكنك تشغيل التمرير التلقائي من داخل السورة بزر «تمرير تلقائي».</li>
   </ol>
   <div class="npbtns"><button id="npGo" hidden>حسناً</button><button id="npOk">حسناً</button></div>
 </div></div>
@@ -1390,6 +1390,7 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
       <div class="aud" data-k="sufi"><b>الشيخ عبد الرشيد صوفي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
       <div class="aud" data-k="husm"><b>الشيخ محمود خليل الحصري</b><small>مرتّل · حفص عن عاصم · حوالي ٢٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
       <div class="aud" data-k="ayyub"><b>الشيخ محمد أيوب</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
+      <div class="aud" data-k="nufais"><b>الشيخ أحمد النفيس</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٩ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
       <p class="calnote" style="font-size:12px;opacity:.75;margin-top:6px">التلاوات من موقع mp3quran.net</p>
     </div>
     <div class="setsec"><b class="sett">نسخة احتياطية لبياناتك</b>
@@ -1852,7 +1853,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.39.3';
+var APP_VERSION='1.40.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2475,8 +2476,8 @@ $('mMinus').onclick=()=>{qSize=Math.max(.8,qSize-.1);try{localStorage.setItem('s
 const QAUD='https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/';
 let qpS=0;const qa=$('qAud');
 const mmss=t=>{if(!isFinite(t))return'--:--';t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
-var REC={sufi:{n:'الشيخ عبد الرشيد صوفي',i:'الشيخ عبد الرشيد صوفي · حفص عن عاصم',a:'عبد الرشيد صوفي',u:QAUD,rd:258},husm:{n:'الشيخ الحصري · مرتّل',i:'الشيخ الحصري · مرتّل · حفص عن عاصم',a:'محمود خليل الحصري',u:'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/',rd:118},ayyub:{n:'الشيخ محمد أيوب',i:'الشيخ محمد أيوب · حفص عن عاصم',a:'محمد أيوب',u:'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/',rd:109},husary:{n:'الشيخ الحصري · المصحف المعلّم',i:'الحصري · المصحف المعلّم (للتعلّم)',a:'محمود خليل الحصري'}};
-const RECL=[['sufi','الشيخ عبد الرشيد صوفي','مرتّل · حفص عن عاصم'],['husm','الشيخ محمود خليل الحصري','مرتّل · حفص عن عاصم'],['ayyub','الشيخ محمد أيوب','مرتّل · حفص عن عاصم'],['husary','الشيخ محمود خليل الحصري','المصحف المعلّم · للحفظ والتعلّم']];
+var REC={sufi:{n:'الشيخ عبد الرشيد صوفي',i:'الشيخ عبد الرشيد صوفي · حفص عن عاصم',a:'عبد الرشيد صوفي',u:QAUD,rd:258},husm:{n:'الشيخ الحصري · مرتّل',i:'الشيخ الحصري · مرتّل · حفص عن عاصم',a:'محمود خليل الحصري',u:'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/',rd:118},ayyub:{n:'الشيخ محمد أيوب',i:'الشيخ محمد أيوب · حفص عن عاصم',a:'محمد أيوب',u:'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/',rd:109},nufais:{n:'الشيخ أحمد النفيس',i:'الشيخ أحمد النفيس · حفص عن عاصم',a:'أحمد النفيس',u:'https://cdn.mp3quran.net/audio/ahmad-nufais/r1/',rd:259},husary:{n:'الشيخ الحصري · المصحف المعلّم',i:'الحصري · المصحف المعلّم (للتعلّم)',a:'محمود خليل الحصري'}};
+const RECL=[['sufi','الشيخ عبد الرشيد صوفي','مرتّل · حفص عن عاصم'],['husm','الشيخ محمود خليل الحصري','مرتّل · حفص عن عاصم'],['ayyub','الشيخ محمد أيوب','مرتّل · حفص عن عاصم'],['nufais','الشيخ أحمد النفيس','مرتّل · حفص عن عاصم'],['husary','الشيخ محمود خليل الحصري','المصحف المعلّم · للحفظ والتعلّم']];
 function recCur(){return REC[S.rec]?S.rec:'sufi'}
 function recWire(){document.querySelectorAll('.recbtn').forEach(t=>t.onclick=()=>{const l=t.closest('.recpick').querySelector('.recsel'),o=l.hidden;l.hidden=!o;t.setAttribute('aria-expanded',o);if(o)l.querySelectorAll('[data-off]').forEach(async x=>{try{x.hidden=!(REC[x.dataset.off].u&&await audCount(x.dataset.off)>=114)}catch(e){}})});
   document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{S.rec=b.dataset.rec;save();document.querySelectorAll('.recnm').forEach(x=>x.textContent=REC[recCur()].n);document.querySelectorAll('.recsel').forEach(x=>x.hidden=true);document.querySelectorAll('.recbtn').forEach(x=>x.setAttribute('aria-expanded',false));
@@ -3308,10 +3309,10 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide()};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-139','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-139')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-140','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-140')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-139','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-140','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
