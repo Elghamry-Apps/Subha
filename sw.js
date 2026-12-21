@@ -1,4 +1,4 @@
-const C='subha-1.41.0';
+const C='subha-1.42.0';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./bg/haram.jpg','./bg/nabawi.jpg','./bg/aqsa.jpg','./bg/nabawi2.jpg','./bg/aqsa2.jpg'];
 const EXTRA=['https://cdn.jsdelivr.net/gh/rn0x/hisn_almuslim_json@main/hisn_almuslim.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/18.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/67.json'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(CORE);
@@ -8,7 +8,7 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   // recitation audio: served from the user's own download (cache 'subha-audio') when present, with range support; otherwise straight from the network
-  if(/cdn\.mp3quran\.net\/audio\/.+\.mp3(\?|$)/.test(req.url)){e.respondWith(audResp(req));return}
+  if(/(cdn\.mp3quran\.net\/audio|archive\.org\/download)\/.+\.mp3(\?|$)/.test(req.url)){e.respondWith(audResp(req));return}
   if(req.destination==='audio'||req.headers.get('range')||/mp3quran\.net|\.mp3(\?|$)/.test(req.url))return;
   e.respondWith((async()=>{
     const c=await caches.open(C);
