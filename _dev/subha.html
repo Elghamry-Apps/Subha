@@ -1842,7 +1842,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.42.0';
+var APP_VERSION='1.42.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3522,7 +3522,16 @@ const AUDC='subha-audio';let audRun=null;
 const audU=(k,s)=>REC[k].u+String(s).padStart(3,'0')+'.mp3';
 /* كل سورة تُحفظ في مخزن مستقل وعلى أجزاء ٢ ميجا (لا ملف ضخم واحد): لو تلف شيء لا يضيع إلا جزء من سورة واحدة */
 const AUDM='https://a/meta',AUDT='https://a/tot',AUDK=i=>'https://a/c'+i,AUDCH=2097152;
+/* التخزين في IndexedDB (ملفات البيانات الدائمة للمتصفح) بدل Cache Storage الذي قد يمسحه الهاتف عند «تنظيف الذاكرة المؤقتة» */
+let ADBp=null;
+function ADB(){return ADBp||(ADBp=new Promise((ok,no)=>{const r=indexedDB.open('subha-aud',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('m'))d.createObjectStore('m');if(!d.objectStoreNames.contains('c'))d.createObjectStore('c')};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();ADBp=null};ok(d)};r.onerror=()=>{ADBp=null;no(r.error)}}))}
+const aReq=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+async function aGet(st,k){const d=await ADB();return aReq(d.transaction(st).objectStore(st).get(k))}
+async function aPut(st,k,v){const d=await ADB();return new Promise((ok,no)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new DOMException('abort','QuotaExceededError'))})}
+async function aKeys(st){const d=await ADB();return aReq(d.transaction(st).objectStore(st).getAllKeys())}
+async function aDelPre(pre){const d=await ADB();for(const st of ['m','c'])await new Promise(ok=>{const t=d.transaction(st,'readwrite');t.objectStore(st).delete(IDBKeyRange.bound(pre,pre+'\uffff'));t.oncomplete=ok;t.onerror=ok;t.onabort=ok})}
 async function audDoneSet(k){const set=new Set(),pre='aud|'+REC[k].u;
+  try{for(const u of await aKeys('m'))if(String(u).startsWith(REC[k].u))set.add(u)}catch(e){}
   try{if(await caches.has(AUDC)){const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))set.add(r.url)}}catch(e){}
   try{for(const n of await caches.keys())if(n.startsWith(pre)&&!set.has(n.slice(4))){const c=await caches.open(n);if(await c.match(AUDM))set.add(n.slice(4))}}catch(e){}
   return set}
@@ -3544,19 +3553,20 @@ async function audUI(msg,mk){audInfo();for(const el of document.querySelectorAll
 async function audPart(u,a,b,me){for(let t=0;t<5;t++){if(me.stop)throw new Error('stop');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
     try{const r=await fetch(u,{mode:'cors',headers:{Range:'bytes='+a+'-'+b},signal:ac.signal});if(r.status===416){clearTimeout(to);return {r,bl:new Blob([])}}if(r.status!==206&&r.status!==200)throw 0;const bl=await r.blob();clearTimeout(to);return {r,bl}}
     catch(e){clearTimeout(to);await new Promise(z=>setTimeout(z,1500*(t+1)))}}throw new Error('net')}
-async function audFile(k,s,me){const u=audU(k,s),c=await caches.open('aud|'+u);if(await c.match(AUDM))return;
-  let tot=0;const tr=await c.match(AUDT);if(tr)tot=+(await tr.text());
+async function audFile(k,s,me){const u=audU(k,s);if(await aGet('m',u))return;
+  const CK=i=>u+'#'+i,cget=async i=>{const v=await aGet('c',CK(i));return v instanceof Blob?v:null},cput=(i,b)=>aPut('c',CK(i),b),done=(size,n)=>aPut('m',u,{size,n,ch:AUDCH,at:Date.now()});
+  let tot=+(await aGet('c',u+'#tot'))||0;
   if(!tot){const f=await audPart(u,0,AUDCH-1,me),cr=f.r.headers.get('Content-Range');
-    if(f.r.status===206&&!cr){await c.put(AUDK(0),new Response(f.bl));let i=0,sum=f.bl.size,last=f.bl;
-      while(last.size===AUDCH){i++;const have=await c.match(AUDK(i));if(have){last=await have.blob();if(last.size){sum+=last.size;continue}}const p=await audPart(u,i*AUDCH,(i+1)*AUDCH-1,me);last=p.bl;if(!last.size)break;await c.put(AUDK(i),new Response(last));sum+=last.size}
-      const n=Math.ceil(sum/AUDCH);await c.put(AUDM,new Response(JSON.stringify({size:sum,n,ch:AUDCH})));return}
-    if(f.r.status===206&&cr){tot=+cr.split('/')[1];await c.put(AUDK(0),new Response(f.bl));await c.put(AUDT,new Response(String(tot)))}
-    else{await c.put(AUDK(0),new Response(f.bl));await c.put(AUDM,new Response(JSON.stringify({size:f.bl.size,n:1,ch:f.bl.size||1})));return}}
+    if(f.r.status===206&&!cr){await cput(0,f.bl);let i=0,sum=f.bl.size,last=f.bl;
+      while(last.size===AUDCH){i++;const have=await cget(i);if(have&&have.size){last=have;sum+=have.size;continue}const p=await audPart(u,i*AUDCH,(i+1)*AUDCH-1,me);last=p.bl;if(!last.size)break;await cput(i,last);sum+=last.size}
+      await done(sum,Math.ceil(sum/AUDCH));return}
+    if(f.r.status===206&&cr){tot=+cr.split('/')[1];await cput(0,f.bl);await aPut('c',u+'#tot',tot)}
+    else{await cput(0,f.bl);await aPut('m',u,{size:f.bl.size,n:1,ch:f.bl.size||1,at:Date.now()});return}}
   const n=Math.ceil(tot/AUDCH);let sum=0;
-  for(let i=0;i<n;i++){const a=i*AUDCH,e=Math.min(a+AUDCH,tot)-1,have=await c.match(AUDK(i));
-    if(have){const z=(await have.blob()).size;if(z===e-a+1){sum+=z;continue}}
-    const p=await audPart(u,a,e,me);if(p.bl.size!==e-a+1)throw new Error('size');await c.put(AUDK(i),new Response(p.bl));sum+=p.bl.size}
-  if(sum!==tot)throw new Error('size');await c.put(AUDM,new Response(JSON.stringify({size:tot,n,ch:AUDCH})))}
+  for(let i=0;i<n;i++){const a=i*AUDCH,e=Math.min(a+AUDCH,tot)-1,have=await cget(i);
+    if(have&&have.size===e-a+1){sum+=have.size;continue}
+    const p=await audPart(u,a,e,me);if(p.bl.size!==e-a+1)throw new Error('size');await cput(i,p.bl);sum+=p.bl.size}
+  if(sum!==tot)throw new Error('size');await done(tot,n)}
 let audDel=false;
 async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يوجد اتصال بالإنترنت الآن',k);return}
   S.audLost=S.audLost||{};delete S.audLost[k];audRun={k,stop:false};const me=audRun;let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
@@ -3570,7 +3580,7 @@ async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يو�
   try{wl&&wl.release()}catch(e){}audRun=null;audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.stop&&!quota&&navigator.onLine?'تم الإيقاف، يمكنك الإكمال في أي وقت':fail?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
 document.querySelectorAll('.aud').forEach(el=>{const k=el.dataset.k;
   el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
-  el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{audDel=true;try{S.audLost=S.audLost||{};delete S.audLost[k];S.audN=S.audN||{};S.audN[k]=0;save();if(await caches.has(AUDC)){const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}for(const n of await caches.keys())if(n.startsWith('aud|'+REC[k].u))await caches.delete(n)}catch(e){}await audUI();audDel=false},'حذف','إلغاء')});
+  el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{audDel=true;try{S.audLost=S.audLost||{};delete S.audLost[k];S.audN=S.audN||{};S.audN[k]=0;save();if(await caches.has(AUDC)){const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}for(const n of await caches.keys())if(n.startsWith('aud|'+REC[k].u))await caches.delete(n)}catch(e){}try{await aDelPre(REC[k].u)}catch(e){}await audUI();audDel=false},'حذف','إلغاء')});
 
 
 /* الإعدادات: كل قسم يُفتح ويُطوى بالضغط على عنوانه */
@@ -3661,7 +3671,8 @@ function showWelcome(){const W=$('welc');if(!W)return;W.classList.add('on');
   new MutationObserver(()=>{if(on&&!M.classList.contains('on'))stop();fab()}).observe(M,{attributes:true,attributeFilter:['class']});
   window.asStop=stop;ui()})();
 
-window.audUI=audUI;window.audDl=audDl;window.audCount=audCount;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(x=>{if(!x)navigator.storage.persist()})}catch(e){}
+window.audUI=audUI;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
 }
 

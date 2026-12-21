@@ -1,4 +1,4 @@
-const C='subha-1.42.0';
+const C='subha-1.42.1';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./bg/haram.jpg','./bg/nabawi.jpg','./bg/aqsa.jpg','./bg/nabawi2.jpg','./bg/aqsa2.jpg'];
 const EXTRA=['https://cdn.jsdelivr.net/gh/rn0x/hisn_almuslim_json@main/hisn_almuslim.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/18.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/67.json'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(CORE);
@@ -29,22 +29,25 @@ self.addEventListener('notificationclick',e=>{e.notification.close();const u=new
 
 self.addEventListener('message',e=>{if(e.data==='ver'&&e.ports&&e.ports[0])e.ports[0].postMessage(C)});
 
-async function audResp(req){const url=req.url.split('#')[0],rg=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||''),H={'Content-Type':'audio/mpeg','Accept-Ranges':'bytes'};
-  // new format: one cache per file, 2MB chunks
+let ADBp=null;
+function ADB(){return ADBp||(ADBp=new Promise((ok,no)=>{const r=indexedDB.open('subha-aud',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('m'))d.createObjectStore('m');if(!d.objectStoreNames.contains('c'))d.createObjectStore('c')};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();ADBp=null};ok(d)};r.onerror=()=>{ADBp=null;no(r.error)}}))}
+async function aGet(st,k){const d=await ADB();return new Promise((ok,no)=>{const q=d.transaction(st).objectStore(st).get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+function rng(req,n){const rg=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');if(!rg)return null;let st=rg[1]===''?Math.max(0,n-(+rg[2]||0)):+rg[1],en=rg[1]===''||rg[2]===''?n-1:Math.min(+rg[2],n-1);return [st,en]}
+async function audResp(req){const url=req.url.split('#')[0],H={'Content-Type':'audio/mpeg','Accept-Ranges':'bytes'};
+  // 1) IndexedDB (current storage)
+  try{const m=await aGet('m',url);if(m){const n=m.size,ch=m.ch;let r=rng(req,n),st=0,en=n-1;if(r){[st,en]=r;if(st>=n)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+n}});if(en-st+1>4*ch)en=st+4*ch-1}
+      const i0=Math.floor(st/ch),i1=Math.floor(en/ch),parts=[];for(let i=r?i0:0;i<=(r?i1:m.n-1);i++){const b=await aGet('c',url+'#'+i);if(!(b instanceof Blob))throw 0;parts.push(b)}
+      const all=new Blob(parts);if(!r)return new Response(all,{status:200,headers:{...H,'Content-Length':String(all.size)}});
+      const b=all.slice(st-i0*ch,en-i0*ch+1);return new Response(b,{status:206,headers:{...H,'Content-Length':String(b.size),'Content-Range':'bytes '+st+'-'+en+'/'+n}})}}catch(x){}
+  // 2) older Cache Storage formats
   try{const nm='aud|'+url;if(await caches.has(nm)){const c=await caches.open(nm),mr=await c.match('https://a/meta');
-    if(mr){const m=await mr.json(),n=m.size,ch=m.ch;let st=0,en=n-1;
-      if(rg){st=rg[1]===''?Math.max(0,n-(+rg[2]||0)):+rg[1];en=rg[1]===''||rg[2]===''?n-1:Math.min(+rg[2],n-1)}
-      if(st>=n)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+n}});
-      if(rg&&en-st+1>4*ch)en=st+4*ch-1; // serve at most ~8MB per answer; the player asks for the rest
-      const parts=[];for(let i=Math.floor(st/ch);i<=Math.floor(en/ch);i++){const r=await c.match('https://a/c'+i);if(!r)throw 0;parts.push(await r.blob())}
-      const b=new Blob(parts).slice(st-Math.floor(st/ch)*ch,en-Math.floor(st/ch)*ch+1);
-      if(!rg)return new Response(b,{status:200,headers:{...H,'Content-Length':String(n)}});
+    if(mr){const m=await mr.json(),n=m.size,ch=m.ch;let r=rng(req,n),st=0,en=n-1;if(r){[st,en]=r;if(st>=n)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+n}});if(en-st+1>4*ch)en=st+4*ch-1}
+      const i0=Math.floor(st/ch),parts=[];for(let i=i0;i<=Math.floor(en/ch);i++){const x=await c.match('https://a/c'+i);if(!x)throw 0;parts.push(await x.blob())}
+      const b=new Blob(parts).slice(st-i0*ch,en-i0*ch+1);if(!r)return new Response(b,{status:200,headers:{...H,'Content-Length':String(n)}});
       return new Response(b,{status:206,headers:{...H,'Content-Length':String(b.size),'Content-Range':'bytes '+st+'-'+en+'/'+n}})}}}catch(x){}
-  // old format: whole file in 'subha-audio'
   let hit=null;try{if(await caches.has('subha-audio')){const c=await caches.open('subha-audio');hit=await c.match(url)}}catch(x){}
   if(!hit)return fetch(req);
-  const b=await hit.blob(),n=b.size;
-  if(!rg)return new Response(b,{status:200,headers:{...H,'Content-Length':String(n)}});
-  let st=rg[1]===''?Math.max(0,n-(+rg[2]||0)):+rg[1],en=rg[1]===''||rg[2]===''?n-1:Math.min(+rg[2],n-1);
-  if(st>=n)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+n}});
+  const b=await hit.blob(),n=b.size,r=rng(req,n);
+  if(!r)return new Response(b,{status:200,headers:{...H,'Content-Length':String(n)}});
+  const[st,en]=r;if(st>=n)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+n}});
   return new Response(b.slice(st,en+1),{status:206,headers:{...H,'Content-Length':String(en-st+1),'Content-Range':'bytes '+st+'-'+en+'/'+n}})}
