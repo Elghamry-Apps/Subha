@@ -1061,6 +1061,9 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 #ipNo{margin-top:12px;background:none;border:0;color:#fffc;font:600 15px "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
 .iparr{font-size:34px;line-height:1;animation:iparr 1.2s ease-in-out infinite;color:#ffe7a8;margin-top:6px}
 @keyframes iparr{50%{transform:translateY(8px)}}
+.audlog{margin-top:8px;font-size:12.5px;line-height:1.7}.audlog summary{cursor:pointer;color:#1f6f50;font-weight:700}.audlog div{max-height:220px;overflow:auto;background:#0000000a;border-radius:10px;padding:6px 8px;margin-top:6px}
+.skipb{display:inline-block;margin:6px 6px 0;padding:4px 12px;border-radius:999px;border:1.5px solid #c99a4a;background:#fff8ea;color:#6b4a12;font:700 13px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;vertical-align:middle}
+.mkt{color:#b5651d;font-weight:800}
 </style>
 </head>
 <body>
@@ -1263,8 +1266,8 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 <div class="npov" id="newPop" role="dialog" aria-modal="true" aria-labelledby="npT"><div class="npbox">
   <div class="nphd"><span class="nptag">جديد</span><b id="npT">الجديد في التطبيق</b><button id="npX" aria-label="إغلاق">✕</button></div>
   <ol class="npsteps">
-    <li><b>🎙️ قارئ جديد: الشيخ شيرزاد عبد الرحمن طاهر</b> (مرتّل · حفص عن عاصم). في المصحف اضغط «بصوت الشيخ…» تحت «استمع للسورة» واختره.</li>
-    <li><b>🎧 بدون إنترنت:</b> حمّل تلاوته مرة واحدة من المزيد ← الإعدادات ← «الاستماع للقرآن بدون إنترنت».</li>
+    <li><b>⏭ تخطّي الذكر:</b> في أذكار الصباح والمساء، الذكر الطويل (مثل ١٠٠ مرة) تقدر تتخطاه بزر «تخطّي»، وتكمّل باقي الأذكار، ثم يرجع لك في الآخر لتكمله.</li>
+    <li><b>📥 تحميل التلاوات أقوى:</b> لو انقطع الإنترنت أثناء التحميل يكمّل وحده عند رجوعه، بدون ما تضغط شيئاً.</li>
   </ol>
   <div class="npbtns"><button id="npGo" hidden>حسناً</button><button id="npOk">حسناً</button></div>
 </div></div>
@@ -1604,7 +1607,7 @@ let S={cur:'after',counts:{},rounds:{},targets:{},custom:[],all:0,day:dayKey(),t
 try{const raw=localStorage.getItem('subha-v1');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 // new day: reset all counters — but if the user was counting in the last 15 minutes (e.g. a late-night wird), ask first
 let dayAsking=false;
-function resetFinishedSeq(){try{list().forEach(x=>{if(x.seq&&S.counts&&S.counts[x.id]>=target(x))S.counts[x.id]=0})}catch(e){}}
+function resetFinishedSeq(){try{list().forEach(x=>{if(x.seq&&S.counts&&S.counts[x.id]>=target(x)&&!(S.skip&&S.skip[x.id]&&S.skip[x.id].length))S.counts[x.id]=0})}catch(e){}}
 function newDay(canAsk){
   if(S.day===dayKey())return false;
   const busy=S.lastTap&&Date.now()-S.lastTap<15*60e3&&S.counts&&Object.values(S.counts).some(v=>v>0);
@@ -1728,9 +1731,11 @@ function qref(t){if(!t.startsWith('@Q:'))return t;
   return qrefFail?'افتح المصحف وهو متصل بالإنترنت مرة واحدة حتى تظهر الآيات هنا — سورة البقرة '+r.replace('-','–'):'جارٍ تحميل الآيات من المصحف…'}
 var qrefWait=0,qrefFail=0;
 
+const skL=id=>{S.skip=S.skip||{};if(!(S.counts[id]||0)&&S.skip[id]&&S.skip[id].length){S.skip[id]=[];S.mkc&&(S.mkc[id]=0)}return S.skip[id]||(S.skip[id]=[])};
 function info(){
   const it=item(),c=cnt();
-  if(it.seq){
+  if(it.seq){const sk=skL(it.id);
+    if(sk.length&&c>=target(it)){const [i,rem]=sk[0],[t,n,src]=it.seq[i];return{text:qref(t),qr:t.startsWith('@Q:'),src,local:(S.mkc&&S.mkc[it.id])||0,n:rem,stage:i,stages:it.seq.length,mk:sk.length}}
     let acc=0;
     for(let i=0;i<it.seq.length;i++){const [t,n,src]=it.seq[i];
       if(c<acc+n||i===it.seq.length-1)return{text:qref(t),qr:t.startsWith('@Q:'),src,local:Math.min(c-acc,n),n,stage:i,stages:it.seq.length};acc+=n}
@@ -1763,11 +1768,11 @@ let chipsAll=false;
 function render(pop){try{zWarm()}catch(e){}const kbR=$('devBtn').getBoundingClientRect(),kbY0=kbText&&kbR.height?kbR.top:null;
   const it=item(),I=info(),c=cnt();
   {const zs=item().seq?(I.src||''):'';$('zikr').textContent=I.text;if(zs){const sm=document.createElement('small');sm.className='zsrc';sm.textContent=zs;$('zikr').appendChild(sm)}}
-  $('stage').innerHTML=I.stage>=0?`الذكر ${f(I.stage+1)} من ${f(I.stages)} · <b class="stgn">${I.n===1?'يُقال مرة واحدة':I.n===2?'يُقال مرتين':I.n<=10?'يُكرَّر '+f(I.n)+' مرات':'يُكرَّر '+f(I.n)+' مرة'}</b>`:'';
+  $('stage').innerHTML=I.stage>=0?(I.mk?`<span class="mkt">⏮ تكملة ما تخطّيته${I.mk>1?' ('+f(I.mk)+')':''}</span> · الذكر ${f(I.stage+1)} · <b class="stgn">${I.n<=10?f(I.n)+' مرات':f(I.n)+' مرة'}</b>`:`الذكر ${f(I.stage+1)} من ${f(I.stages)} · <b class="stgn">${I.n===1?'يُقال مرة واحدة':I.n===2?'يُقال مرتين':I.n<=10?'يُكرَّر '+f(I.n)+' مرات':'يُكرَّر '+f(I.n)+' مرة'}</b>`)+((I.n>=3&&I.local<I.n&&!(I.mk&&I.mk<2&&I.local>0)&&!(I.mk===1))?`<button class="skipb" id="skipB">⏭ تخطّي</button>`:''):'';
   $('num').textContent=f(it.seq?I.local:c);
   const inf=!I.n;
   $('of').textContent=inf?'بدون حدّ':`من ${f(I.n)}`;
-  const TT=target(it),done=TT>0&&c>=TT;
+  const TT=target(it),done=TT>0&&c>=TT&&!I.mk;
   $('round').textContent=done?(c>TT&&!it.seq?'تمّ بحمد الله ✓ · زيادة '+f(c-TT):'تمّ بحمد الله ✓'):(!inf&&I.n>N&&I.local>0?`الدورة ${f(Math.floor((I.local-1)/N)+1)} من ${f(Math.ceil(I.n/N))}`:'');
   let k;
   if(!inf&&I.n<=N){const n=Math.min(I.n,N);k=I.local; for(let i=0;i<N;i++){const b=$('b'+i);b.style.display=i<n?'':'none';setBead(b,i<k)}}
@@ -1804,6 +1809,9 @@ function tap(){
   S.lastTap=Date.now();
   const it=item(),I0=info(),c=cnt();
   const max=target(it);
+  if(it.seq&&max&&c>=max&&skL(S.cur).length){const id=S.cur,sk=S.skip[id];S.mkc=S.mkc||{};let m=(S.mkc[id]||0)+1,big=false;S.all++;S.today++;histAdd(1);
+    if(m>=sk[0][1]){sk.shift();m=0;big=true;if(!sk.length)seqFinish(id,max)}
+    S.mkc[id]=m;if(S.day!==dayKey()){S.day=dayKey();S.today=1}if(Date.now()-preBuzz>700)buzz(big?[80,60,140]:15);preBuzz=0;tick(big);save();render(true);return}
   if(max&&c>=max&&it.seq){S.counts[S.cur]=0;save();render(false);buzz(20);return} // الأذكار المتتابعة: تبدأ من جديد
   // الذكر المفرد: بعد بلوغ العدد يستمر العدّ (١٠١، ١٠٢…) زيادةً على العدد المحدّد
   S.counts[S.cur]=c+1;S.all++;S.today++;histAdd(1);
@@ -1811,9 +1819,12 @@ function tap(){
   if(S.day!==dayKey()){S.day=dayKey();S.today=1}
   const I=info(),nc=c+1;
   let big=false;
-  if(max&&nc>=max&&it.seq){const id=S.cur;setTimeout(()=>{try{if(S.cur===id&&cnt()>=max){S.counts[id]=0;save();render(false)}}catch(e){}},2500)} // finished adhkar go back to stage 1 for next time
+  const pend=it.seq&&skL(S.cur).length;
+  if(max&&nc>=max&&it.seq&&pend){big=true}
+  else if(max&&nc>=max&&it.seq){const id=S.cur;setTimeout(()=>{try{if(S.cur===id&&cnt()>=max){S.counts[id]=0;save();render(false)}}catch(e){}},2500)} // finished adhkar go back to stage 1 for next time
   if(max&&nc>max&&!it.seq){if(nc%max===0){S.rounds[S.cur]=(S.rounds[S.cur]||0)+1;big=true}}
-  else if(max&&nc>=max){S.rounds[S.cur]=(S.rounds[S.cur]||0)+1;big=true;if(S.cur==='am'||S.cur==='pm')adDone(S.cur);if(S.cur==='sl'){try{S.slDone=mulkCredit(new Date());mulkCheck()}catch(e){}}if(S.cur==='pm'){S.pmDone=dayKey();setTimeout(()=>{try{clockTick()}catch(e){}},50)}}
+  else if(max&&nc>=max&&!pend){seqFinish(S.cur,max,1);big=true}
+  else if(pend&&nc>=max){}
   else if(it.seq&&I.stage!==I0.stage)big=true;
   else if(!it.seq&&!max&&nc%N===0)big=true;
   else if(!it.seq&&max>N&&nc%N===0)big=true;
@@ -1821,6 +1832,13 @@ function tap(){
   save();render(true);
 }
 
+function seqFinish(id,max,noTimer){S.rounds[id]=(S.rounds[id]||0)+1;if(id==='am'||id==='pm')adDone(id);if(id==='sl'){try{S.slDone=mulkCredit(new Date());mulkCheck()}catch(e){}}if(id==='pm'){S.pmDone=dayKey();setTimeout(()=>{try{clockTick()}catch(e){}},50)}
+  if(!noTimer&&item().seq)setTimeout(()=>{try{if(S.cur===id&&cnt()>=max&&!skL(id).length){S.counts[id]=0;S.mkc&&(S.mkc[id]=0);save();render(false)}}catch(e){}},2500)}
+/* تأجيل ذكر متكرر (مثل ١٠٠ مرة) إلى آخر الأذكار */
+$('stage').addEventListener('click',e=>{if(!e.target.closest('#skipB'))return;const it=item();if(!it.seq)return;const I=info(),id=S.cur,sk=skL(id);
+  if(I.mk){if(sk.length>1){sk.push(sk.shift());S.mkc[id]=0}}
+  else{let acc=0;for(let i=0;i<I.stage;i++)acc+=it.seq[i][1];sk.push([I.stage,I.n-I.local]);S.counts[id]=acc+I.n}
+  buzz(20);save();render(false)});
 $('ring').addEventListener('click',tap);
 $('devBtn').addEventListener('click',tap);
 /* الاهتزاز لحظة لمس الزر، قبل تحديث الشاشة — أثبت على بعض أجهزة أندرويد مع الأذكار الطويلة */
@@ -1838,7 +1856,7 @@ let barDone=null;
 const ask=(t,fn,yes,no,after)=>{$('barTxt').textContent=t;barAct=fn;barDone=after||null;$('barYes').textContent=yes||'نعم';$('barNo').textContent=no||'لا';$('bar').classList.add('on')};
 $('barNo').onclick=()=>{$('bar').classList.remove('on');barDone&&barDone()};
 $('barYes').onclick=()=>{$('bar').classList.remove('on');barAct&&barAct();barDone&&barDone()};
-$('reset').onclick=()=>{if(cnt())ask('تصفير عداد هذا الذكر؟',()=>{S.counts[S.cur]=0;save();render(false)})};
+$('reset').onclick=()=>{if(cnt())ask('تصفير عداد هذا الذكر؟',()=>{S.counts[S.cur]=0;S.skip&&(S.skip[S.cur]=[]);S.mkc&&(S.mkc[S.cur]=0);save();render(false)})};
 $('vib').onclick=()=>{S.vib=!S.vib;save();render(false);buzz(30)};
 $('snd').onclick=()=>{S.snd=!S.snd;save();render(false);tick(false)};
 $('chips').addEventListener('click',e=>{
@@ -1877,7 +1895,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.43.1';
+var APP_VERSION='1.44.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3333,10 +3351,10 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide()};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-143','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-143')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-144','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-144')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-143','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-144','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
@@ -3558,8 +3576,9 @@ const audU=(k,s)=>REC[k].u+String(s).padStart(3,'0')+'.mp3';
 /* كل سورة تُحفظ في مخزن مستقل وعلى أجزاء ٢ ميجا (لا ملف ضخم واحد): لو تلف شيء لا يضيع إلا جزء من سورة واحدة */
 const AUDM='https://a/meta',AUDT='https://a/tot',AUDK=i=>'https://a/c'+i,AUDCH=2097152;
 /* التخزين في IndexedDB (ملفات البيانات الدائمة للمتصفح) بدل Cache Storage الذي قد يمسحه الهاتف عند «تنظيف الذاكرة المؤقتة» */
+function audLog(t){try{const L=JSON.parse(localStorage.getItem('subha-audlog')||'[]');const d=new Date();L.push(d.toLocaleDateString('en-GB').slice(0,5)+' '+d.toTimeString().slice(0,5)+' '+t);localStorage.setItem('subha-audlog',JSON.stringify(L.slice(-40)))}catch(e){}}
 let ADBp=null;
-function ADB(){return ADBp||(ADBp=new Promise((ok,no)=>{const r=indexedDB.open('subha-aud',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('m'))d.createObjectStore('m');if(!d.objectStoreNames.contains('c'))d.createObjectStore('c')};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();ADBp=null};ok(d)};r.onerror=()=>{ADBp=null;no(r.error)}}))}
+function ADB(){return ADBp||(ADBp=new Promise((ok,no)=>{const r=indexedDB.open('subha-aud',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('m'))d.createObjectStore('m');if(!d.objectStoreNames.contains('c'))d.createObjectStore('c')};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();ADBp=null};d.onclose=()=>{ADBp=null;audLog('⚠️ الهاتف أغلق/مسح قاعدة التلاوات')};ok(d)};r.onerror=()=>{ADBp=null;no(r.error)}}))}
 const aReq=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 async function aGet(st,k){const d=await ADB();return aReq(d.transaction(st).objectStore(st).get(k))}
 async function aPut(st,k,v){const d=await ADB();return new Promise((ok,no)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new DOMException('abort','QuotaExceededError'))})}
@@ -3576,11 +3595,13 @@ async function audInfo(){const el=$('audInfo');if(!el)return;let t='';
     if(e&&e.usage!=null)t+='المساحة المستخدمة: '+(e.usage/1073741824).toLocaleString('ar-EG',{maximumFractionDigits:1})+' جيجا';
     if(e&&e.quota)t+=' من '+(e.quota/1073741824).toLocaleString('ar-EG',{maximumFractionDigits:0})+' جيجا مسموحة';
     t+='<br>'+(pe?'<b class="ok">التخزين دائم ✓</b> — لن يمسحه الهاتف تلقائياً':'<b class="warn">التخزين غير مضمون ⚠️</b> — قد يمسح الهاتف التلاوة إذا امتلأت ذاكرته')}catch(x){}
+  let L=[];try{L=JSON.parse(localStorage.getItem('subha-audlog')||'[]')}catch(x){}
+  if(L.length)t+='<details class="audlog"><summary>سجل التحميل (للدعم الفني)</summary><div dir="rtl">'+L.slice().reverse().map(x=>x.replace(/[<>&]/g,'')).join('<br>')+'</div></details>';
   el.innerHTML=t}
 async function audUI(msg,mk){audInfo();for(const el of document.querySelectorAll('.aud')){const k=el.dataset.k,n=await audCount(k),run=audRun&&audRun.k===k;
   el.querySelector('.audbar i').style.width=(n/114*100).toFixed(1)+'%';el.classList.toggle('full',n>=114);
   const st=el.querySelector('.audst'),go=el.querySelector('.audgo'),del=el.querySelector('.auddel');
-  S.audN=S.audN||{};S.audLost=S.audLost||{};if(!run&&!audDel&&(S.audN[k]||0)>n){S.audLost[k]=S.audN[k]}if(S.audN[k]!==n){S.audN[k]=n;save()}const lost=!run&&S.audLost[k]&&n<114;
+  S.audN=S.audN||{};S.audLost=S.audLost||{};if(!run&&!audDel&&(S.audN[k]||0)>n){S.audLost[k]=S.audN[k];audLog('⚠️ '+k+': كان '+S.audN[k]+' وأصبح '+n)}if(S.audN[k]!==n){S.audN[k]=n;save()}const lost=!run&&S.audLost[k]&&n<114;
   st.textContent=(mk===k&&msg)?msg:lost?'⚠️ كان محمّل '+arN(S.audLost[k])+' سورة ثم اختفت الملفات، والمتبقي '+arN(n)+'. اضغط «إكمال التحميل»':n>=114?'✓ محمّلة كاملة، جاهزة للاستماع بدون إنترنت':run?'جارٍ التحميل… '+arN(n)+' من ١١٤ سورة':n?'محمّل '+arN(n)+' من ١١٤ سورة':'غير محمّلة';
   go.hidden=n>=114&&!run;go.textContent=run?'⏸ إيقاف':n?'📥 إكمال التحميل':'📥 تحميل';go.disabled=!!audRun&&!run;
   del.hidden=!n||run}}
@@ -3603,18 +3624,32 @@ async function audFile(k,s,me){const u=audU(k,s);if(await aGet('m',u))return;
     const p=await audPart(u,a,e,me);if(p.bl.size!==e-a+1)throw new Error('size');await cput(i,p.bl);sum+=p.bl.size}
   if(sum!==tot)throw new Error('size');await done(tot,n)}
 let audDel=false;
-async function audDl(k){if(audRun)return;if(!navigator.onLine){audUI('لا يوجد اتصال بالإنترنت الآن',k);return}
-  S.audLost=S.audLost||{};delete S.audLost[k];audRun={k,stop:false};const me=audRun;let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
-  let fail=0,quota=false;try{const done=await audDoneSet(k),todo=[];for(let s=1;s<=114;s++)if(!done.has(audU(k,s)))todo.push(s);
+let audRetry=0;
+const audWaitNet=async me=>{for(let i=0;i<120&&!navigator.onLine&&!me.stop;i++)await new Promise(z=>setTimeout(z,1000))};
+async function audEst(){try{const e=await navigator.storage.estimate(),pe=await navigator.storage.persisted();return 'دائم='+(pe?'نعم':'لا')+' مستخدم='+(e.usage/1048576|0)+'م متاح='+((e.quota-e.usage)/1073741824).toFixed(1)+'ج'}catch(x){return ''}}
+async function audDl(k,auto){if(audRun)return;if(!navigator.onLine){audUI('لا يوجد اتصال بالإنترنت الآن',k);return}
+  if(!auto)audRetry=0;try{localStorage.setItem('subha-audpend',k)}catch(e){}
+  S.audLost=S.audLost||{};delete S.audLost[k];audRun={k,stop:false,user:false};const me=audRun;let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
+  let fail=0,quota=false,lastErr='';const n0=await audCount(k);audLog((auto?'استئناف ':'بدء ')+k+' من '+n0+' · '+await audEst());
+  try{const done=await audDoneSet(k),todo=[];for(let s=1;s<=114;s++)if(!done.has(audU(k,s)))todo.push(s);
     audUI();let t=0;
     const work=async()=>{while(todo.length&&!me.stop){const s=todo.shift();
       try{await audFile(k,s,me);try{await getTiming(s,k)}catch(e){}}
-      catch(e){fail++;if(e&&e.name==='QuotaExceededError'){quota=true;me.stop=true}else if(!navigator.onLine)me.stop=true}
+      catch(e){if(me.stop)break;fail++;lastErr=(e&&(e.name+':'+e.message))||String(e);
+        if(e&&e.name==='QuotaExceededError'){quota=true;me.stop=true}
+        else{todo.push(s);if(!navigator.onLine)await audWaitNet(me);if(fail>60)me.stop=true}}
       if(Date.now()-t>700){t=Date.now();audUI()}}};
-    await Promise.all([work(),work()])}catch(e){fail++}
-  try{wl&&wl.release()}catch(e){}audRun=null;audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.stop&&!quota&&navigator.onLine?'تم الإيقاف، يمكنك الإكمال في أي وقت':fail?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
+    await Promise.all([work(),work()])}catch(e){fail++;lastErr=String(e)}
+  try{wl&&wl.release()}catch(e){}audRun=null;const n1=await audCount(k);
+  audLog('انتهى '+k+': '+n0+' ← '+n1+(fail?' · أخطاء '+fail+' ('+lastErr.slice(0,60)+')':'')+(me.user?' · أوقفه المستخدم':''));
+  if(n1>=114||me.user){try{localStorage.removeItem('subha-audpend')}catch(e){}}
+  else if(!quota&&audRetry<30){audRetry++;audUI('توقف مؤقتاً، سيُستأنف التحميل تلقائياً…',k);setTimeout(()=>{if(!audRun&&navigator.onLine&&document.visibilityState==='visible')audDl(k,1)},6000);return}
+  audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.user?'تم الإيقاف، يمكنك الإكمال في أي وقت':n1<114?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
+/* استئناف التحميل تلقائياً عند رجوع الإنترنت أو الرجوع للتطبيق */
+(function(){const resume=()=>{let k=null;try{k=localStorage.getItem('subha-audpend')}catch(e){}if(k&&REC[k]&&!audRun&&navigator.onLine&&document.visibilityState==='visible')setTimeout(()=>{if(!audRun)audDl(k,1)},2500)};
+  addEventListener('online',resume);document.addEventListener('visibilitychange',resume);setTimeout(resume,4000)})();
 document.querySelectorAll('.aud').forEach(el=>{const k=el.dataset.k;
-  el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
+  el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;audRun.user=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
   el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{audDel=true;try{S.audLost=S.audLost||{};delete S.audLost[k];S.audN=S.audN||{};S.audN[k]=0;save();if(await caches.has(AUDC)){const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}for(const n of await caches.keys())if(n.startsWith('aud|'+REC[k].u))await caches.delete(n)}catch(e){}try{await aDelPre(REC[k].u)}catch(e){}await audUI();audDel=false},'حذف','إلغاء')});
 
 
