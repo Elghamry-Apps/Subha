@@ -1078,6 +1078,25 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 .qwall2{color:#1f7a4d;font-weight:800;margin:8px 0}
 .qwchip small.qwpc{background:#ffffffaa;border-radius:999px;padding:0 6px;color:#1f4f38}
 .qwchip small.qwpc.ok{background:#1f7a4d;color:#fff}
+
+.adhrow{text-align:center;margin:8px 0 2px}
+.adhgo{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;border:2px solid #ffe7a8;background:linear-gradient(135deg,#1f7a4d,#145c39);color:#fff;border-radius:999px;padding:9px 22px;font:800 17px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 4px 14px #0007}
+.adhgo svg{width:24px;height:24px;fill:none;stroke:#ffe7a8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.adhgo small{font-weight:600;font-size:12.5px;color:#ffe7a8;width:100%}
+.adhp{position:fixed;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:7;background:linear-gradient(160deg,#0f3b2e,#1d5a45);color:#fff;border:1.5px solid #ffe7a8;border-radius:20px;padding:10px 14px 8px;box-shadow:0 8px 30px #000a;max-width:520px;margin:0 auto;font-family:"IBM Plex Sans Arabic",sans-serif}
+.adhp[hidden]{display:none}
+.adhtop{display:flex;align-items:center;gap:8px}
+.adhtop b{font-size:16px;color:#ffe7a8;white-space:nowrap}
+.adhtop small{flex:1;min-width:0;font-size:13px;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adhX{background:#ffffff22;border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+.adhbar{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:12px}
+.adhbar input{flex:1;accent-color:#ffe7a8}
+.adhbtns{display:flex;justify-content:center;align-items:center;gap:22px}
+.adhbtns button{background:#ffffff1f;border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer}
+.adhbtns button.pp{width:66px;height:66px;background:#ffe7a8;color:#173d2e;font-size:28px;box-shadow:0 3px 12px #0006}
+.adhfoot{text-align:center;margin-top:4px}
+#adhOff{background:none;border:0;color:#ffe7a8;font:700 13px "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+body.adhon .scene~*{}
 </style>
 </head>
 <body>
@@ -1168,6 +1187,7 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 
   <p class="zikr" id="zikr"></p>
   <div class="strow"><div class="stage" id="stage"></div><div class="zacts"><button class="zshare" id="zShare" aria-label="مشاركة الذكر كصورة"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg><span>مشاركة كصورة</span></button><button class="zshare zdark" id="zDark" aria-label="الشاشة المعتمة"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>الشاشة المعتمة</span></button></div></div>
+  <div class="adhrow" id="adhRow" hidden><button class="adhgo" id="adhGo" aria-label="استمع للأذكار بصوت الشيخ مشاري العفاسي"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>استمع للأذكار</span><small>بصوت الشيخ مشاري العفاسي</small></button></div>
 
 <div class="scene" id="scene">
   <svg class="win" viewBox="0 0 360 400" preserveAspectRatio="none" aria-hidden="true">
@@ -1280,8 +1300,8 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 <div class="npov" id="newPop" role="dialog" aria-modal="true" aria-labelledby="npT"><div class="npbox">
   <div class="nphd"><span class="nptag">جديد</span><b id="npT">الجديد في التطبيق</b><button id="npX" aria-label="إغلاق">✕</button></div>
   <ol class="npsteps">
-    <li><b>🎙️ ثلاثة قرّاء جدد:</b> الشيخ علي الحذيفي، والشيخ مصطفى إسماعيل، والشيخ محمود علي البنا — المصحف كاملاً مرتّلاً، حفص عن عاصم، مع تظليل الآية أثناء التلاوة.</li>
-    <li><b>🎧 بدون إنترنت:</b> من الإعدادات ← «الاستماع للقرآن بدون إنترنت» حمّل تلاوة أي شيخ مرة واحدة.</li>
+    <li><b>🎧 استمع للأذكار:</b> أذكار الصباح والمساء والنوم بصوت الشيخ مشاري العفاسي، والشاشة تعرض الذكر الذي يُقال الآن. يعمل والشاشة مقفولة وعلى سماعة السيارة، ويمكن حفظه للاستماع بدون إنترنت.</li>
+    <li>مناسب للمريض وكبير السن ولمن يقود السيارة.</li>
   </ol>
   <div class="npbtns"><button id="npGo" hidden>حسناً</button><button id="npOk">حسناً</button></div>
 </div></div>
@@ -1365,6 +1385,13 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
     <div class="tbtns"><button id="tSkip">تخطّي</button><button id="tNext" class="tnext">التالي</button></div>
   </div>
 </div>
+<div class="adhp" id="adhP" role="region" aria-label="مشغّل الأذكار" hidden>
+  <div class="adhtop"><b id="adhT">أذكار الصباح</b><small id="adhNow"></small><button id="adhX" aria-label="إغلاق المشغّل">✕</button></div>
+  <div class="adhbar"><span id="adhCur">٠:٠٠</span><input type="range" id="adhSeek" min="0" max="1000" value="0" aria-label="موضع التشغيل"><span id="adhDur">٠:٠٠</span></div>
+  <div class="adhbtns"><button id="adhPrev" aria-label="الذكر السابق">⏭</button><button id="adhPP" class="pp" aria-label="تشغيل">▶</button><button id="adhNext" aria-label="الذكر التالي">⏮</button></div>
+  <div class="adhfoot"><button id="adhOff">⬇ حفظ للاستماع بدون إنترنت</button></div>
+</div>
+<audio id="adhA" preload="none"></audio>
 <nav class="bnav" id="bnav" aria-label="التنقّل">
   <button data-nv="home" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><circle cx="12" cy="20" r="2"/></svg><span>السبحة</span></button>
   <button data-nv="mushaf"><svg viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 1v14c-3-2.5-6-2.5-9-1zM21 5c-3-1.5-6-1.5-9 1v14c3-2.5 6-2.5 9-1z"/></svg><span>المصحف</span></button>
@@ -1912,7 +1939,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.46.0';
+var APP_VERSION='1.47.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3379,10 +3406,10 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide()};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-146','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-146')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-147','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-147')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-146','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-147','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
@@ -3784,6 +3811,56 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().
     B.innerHTML='<ol class="ipst"><li><i>١</i><span>اضغط قائمة المتصفح <b>⋮</b> في الأعلى</span></li><li><i>٢</i><span>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></span><svg viewBox="0 0 24 24" fill="none" stroke="#ffe7a8" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li><li><i>٣</i><span>اضغط <b>«تثبيت»</b>، وافتح التطبيق من أيقونته</span></li></ol>'};
   draw();addEventListener('bipready',()=>{if(P.classList.contains('on'))draw()});addEventListener('appinstalled',close);
   $('ipNo').onclick=close;setTimeout(()=>{if(!isStd())P.classList.add('on')},700)})();
+
+/* ===== الاستماع للأذكار بصوت الشيخ مشاري العفاسي (تسجيل كامل لكل ورد) ===== */
+(function(){const A=$('adhA'),P=$('adhP');if(!A||!P)return;
+  const B='https://archive.org/download/makkah-live.-net-athkar-01/MakkahLive.Net_athkar_';
+  const T={am:{u:B+'03.mp3',n:'أذكار الصباح',st:[[0,0],[81,1],[343,2],[396,3],[414,4],[480,5],[588,6],[640,7],[732,8],[827,9],[853,10],[893,11],[945,12],[995,13],[1014,14],[1042,15],[1070,17],[1106,18],[1130,16],[1162,19],[1190,20],[1229,21]]},
+    pm:{u:B+'04.mp3',n:'أذكار المساء',st:[[0,0],[88,1],[345,2],[402,3],[417,4],[482,5],[588,6],[619,7],[722,8],[827,9],[851,10],[889,11],[932,12],[974,13],[989,14],[1018,15],[1053,17],[1100,18],[1117,19],[1173,16],[1203,20]]},
+    sl:{u:B+'11.mp3',n:'أذكار النوم',st:[[0,2],[240,0],[303,1],[410,3],[428,4],[472,10],[478,5],[535,6],[581,11]]}};
+  let id=null,last=-1;const fm=x=>{x=Math.max(0,x|0);return arN(Math.floor(x/60))+':'+arN(String(x%60).padStart(2,'0'))};
+  const stAt=t=>{const L=T[id].st;let k=L[0][1];for(const [a,b] of L)if(t>=a-0.5)k=b;return k};
+  const startOf=k=>{const it=list().find(x=>x.id===id);let a=0;for(let i=0;i<k;i++)a+=it.seq[i][1];return a};
+  function showRow(){const r=$('adhRow');if(r)r.hidden=!T[S.cur]}
+  const _render=render;render=function(p){_render(p);try{showRow()}catch(e){}};
+  function follow(){if(!id||A.paused&&!A.currentTime)return;const k=stAt(A.currentTime);if(k===last)return;last=k;
+    const it=list().find(x=>x.id===id);if(!it)return;$('adhNow').textContent='الآن: الذكر '+arN(k+1)+' من '+arN(it.seq.length);
+    if(S.cur===id){S.counts[id]=startOf(k);S.skip&&(S.skip[id]=[]);S.mkc&&(S.mkc[id]=0);save();render(false)}
+    try{navigator.mediaSession.metadata=new MediaMetadata({title:T[id].n+' · الذكر '+arN(k+1),artist:'الشيخ مشاري العفاسي',album:'سبحة المسلم الجامعة'})}catch(e){}}
+  function ui(){$('adhPP').textContent=A.paused?'▶':'⏸';$('adhPP').setAttribute('aria-label',A.paused?'تشغيل':'إيقاف مؤقت');
+    const d=A.duration||0;$('adhDur').textContent=fm(d);$('adhCur').textContent=fm(A.currentTime);if(d&&!seeking)$('adhSeek').value=Math.round(A.currentTime/d*1000)}
+  let seeking=false;
+  async function offState(){const u=id&&T[id].u;let ok=false;try{ok=!!(await aGet('m',u))}catch(e){}$('adhOff').textContent=ok?'✓ محفوظة للاستماع بدون إنترنت':'⬇ حفظ للاستماع بدون إنترنت';$('adhOff').disabled=ok}
+  function open(k){if(!T[k])return;if(id!==k){id=k;last=-1;A.src=T[k].u;$('adhT').textContent=T[k].n;$('adhNow').textContent='جارٍ التحميل…'}
+    P.hidden=false;document.body.classList.add('adhon');offState();
+    try{if(!qa.paused){qpUserPause=true;qa.pause()}}catch(e){}
+    A.play().catch(()=>{$('adhNow').textContent='تعذّر التشغيل — تأكد من الاتصال بالإنترنت'});ui()}
+  $('adhGo').onclick=()=>open(S.cur);
+  $('adhPP').onclick=()=>{if(A.paused){try{if(!qa.paused){qpUserPause=true;qa.pause()}}catch(e){}A.play().catch(()=>{})}else A.pause()};
+  const jump=d=>{if(!id)return;const L=T[id].st,t=A.currentTime;let i=0;for(let j=0;j<L.length;j++)if(t>=L[j][0]-0.5)i=j;
+    if(d<0&&t-L[i][0]>4)A.currentTime=L[i][0];else{const n=Math.min(L.length-1,Math.max(0,i+d));A.currentTime=L[n][0]}if(A.paused)A.play().catch(()=>{})};
+  $('adhPrev').onclick=()=>jump(-1);$('adhNext').onclick=()=>jump(1);
+  $('adhX').onclick=()=>{A.pause();P.hidden=true;document.body.classList.remove('adhon')};
+  $('adhSeek').addEventListener('input',()=>{seeking=true;const d=A.duration||0;$('adhCur').textContent=fm($('adhSeek').value/1000*d)});
+  $('adhSeek').addEventListener('change',()=>{const d=A.duration||0;if(d)A.currentTime=$('adhSeek').value/1000*d;seeking=false});
+  ['play','pause','timeupdate','loadedmetadata','durationchange'].forEach(e=>A.addEventListener(e,ui));
+  A.addEventListener('timeupdate',follow);
+  A.addEventListener('playing',()=>{$('adhNow').textContent||follow();last=-1;follow()});
+  A.addEventListener('ended',()=>{const it=list().find(x=>x.id===id);if(!it)return;
+    if(id==='sl'){S.counts.sl=startOf(7);save();render(false);$('adhNow').textContent='بقي التسبيح: سبحان الله ٣٣ والحمد لله ٣٣ والله أكبر ٣٤';return}
+    const max=target(it);S.counts[id]=max;S.skip&&(S.skip[id]=[]);save();try{seqFinish(id,max)}catch(e){}render(false);$('adhNow').textContent='تمّت بحمد الله ✓'});
+  $('adhOff').onclick=async()=>{const u=T[id].u,b=$('adhOff');b.disabled=true;b.textContent='جارٍ الحفظ…';
+    try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}const r=await fetch(u);if(!r.ok)throw 0;const bl=await r.blob();if(bl.size<100000)throw 0;
+      await aPut('c',u+'#0',bl);await aPut('m',u,{size:bl.size,n:1,ch:bl.size,at:Date.now()});offState()}
+    catch(e){b.disabled=false;b.textContent='تعذّر الحفظ — حاول مرة أخرى وأنت متصل'}};
+  // أزرار السماعة وشاشة القفل: توجّه للمشغّل الذي يعمل الآن
+  const on=()=>!P.hidden&&(!A.paused||qa.paused);
+  try{const ms=navigator.mediaSession;
+    ms.setActionHandler('play',()=>{if(on())A.play().catch(()=>{});else{qpUserPause=false;qa.play().catch(()=>{})}});
+    ms.setActionHandler('pause',()=>{if(!A.paused)A.pause();else{qpUserPause=true;qa.pause()}});
+    ms.setActionHandler('nexttrack',()=>{if(on())jump(1);else $('qpNext').click()});
+    ms.setActionHandler('previoustrack',()=>{if(on())jump(-1)})}catch(e){}
+  showRow()})();
 
 window.audUI=audUI;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
