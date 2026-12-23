@@ -1,5 +1,5 @@
-const C='subha-1.48.0';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./bg/haram.jpg','./bg/nabawi.jpg','./bg/aqsa.jpg','./bg/nabawi2.jpg','./bg/aqsa2.jpg'];
+const C='subha-1.49.0';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./bg/haram.jpg','./bg/nabawi.jpg','./bg/aqsa.jpg','./bg/nabawi2.jpg','./bg/aqsa2.jpg','./asbab.js','./surnames.js'];
 const EXTRA=['https://cdn.jsdelivr.net/gh/rn0x/hisn_almuslim_json@main/hisn_almuslim.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/18.json','https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/67.json'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(CORE);
   for(const u of EXTRA){try{const old=await caches.match(u);if(old){await c.put(u,old);continue}const r=await fetch(u,{mode:'cors'});if(r.ok)await c.put(u,r)}catch(x){}}

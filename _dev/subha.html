@@ -1092,6 +1092,28 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 .adhfoot{text-align:center;margin-top:4px}
 #adhOff{background:none;border:0;color:#ffe7a8;font:700 13px "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
 body.adhon .scene~*{}
+
+.shead[data-sn]{cursor:pointer}
+.shead .snq{position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#1f7a4d;color:#fff;font:700 14px/22px "IBM Plex Sans Arabic",sans-serif;text-align:center;font-style:normal;z-index:1;box-shadow:0 1px 4px #0004}
+.asbbox{margin-top:12px;padding:10px 12px;border:1.5px solid #c99a4a;border-radius:14px;background:#fff6e2}
+.asbh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.asbh b{color:#7a4a10;font-size:16px}
+.asbtag{background:#1f7a4d;color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.asbref{font-size:12.5px;color:#8a7058;margin:4px 0}
+.asbt{margin:4px 0 8px;line-height:1.95;font-size:15px;color:#2b1d10}
+.asbt.sm{font-size:13px;color:#5a4630}
+.asbv{font-family:"KFGQPC Hafs","Amiri Quran",Amiri,serif;color:#1f5f3a;font-size:1.12em}
+.asbp{color:#7a3d0c;font-weight:600}
+.asbd summary{cursor:pointer;color:#1f6f50;font-weight:700;font-size:13px;margin:2px 0 4px}
+.asbhr{border:0;border-top:1px dashed #c9a24a;margin:10px 0}
+.asbsrc{font-size:11.5px;color:#8a7058;margin:6px 0 0;line-height:1.7}
+.snbox{border-color:#b48a3c}
+body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
+.snmk{font-size:13px;color:#8a7058;margin:0 0 8px;text-align:center}
+.snrow{border-bottom:1px dashed #d9c39a;padding:8px 0}.snrow:last-child{border-bottom:0}
+.snn{font:700 19px "Amiri",serif;color:#3a2410;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sntag{font:700 11.5px "IBM Plex Sans Arabic",sans-serif;border-radius:999px;padding:1px 9px}
+.sntag.t{background:#1f7a4d;color:#fff}.sntag.j{background:#e8d8b4;color:#5a4012}
+.snw{margin-top:4px;line-height:1.9;font-size:15px;color:#2b1d10}
 </style>
 </head>
 <body>
@@ -1285,7 +1307,7 @@ body.adhon .scene~*{}
   <div class="qp-side"><button id="qpNext" aria-label="السورة التالية">⏭</button><button id="qpX" aria-label="إغلاق المشغّل">✕</button></div>
   <audio id="qAud" preload="none"></audio>
 </div>
-<div class="mact" id="mAct"><button id="mQwSet" class="qwset" style="display:none"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#1f6fb2"/><path d="M6 4h12" stroke="#cfe6ff" stroke-width="2"/></svg><span id="mQwSetT">علامة الورد</span></button><button id="mRbSet" class="rbset"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</button><button id="mMutA" class="mutabtn" style="display:none">المتشابهات</button><button id="mTf" class="tfbtn">التفسير</button><button id="mPlayHere" class="phbtn">▶ استمع من هنا</button><button id="mBm">علامة</button><button id="mCopy">نسخ</button><button id="mActX">✕</button></div>
+<div class="mact" id="mAct"><button id="mQwSet" class="qwset" style="display:none"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#1f6fb2"/><path d="M6 4h12" stroke="#cfe6ff" stroke-width="2"/></svg><span id="mQwSetT">علامة الورد</span></button><button id="mRbSet" class="rbset"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</button><button id="mMutA" class="mutabtn" style="display:none">المتشابهات</button><button id="mTf" class="tfbtn">التفسير وسبب النزول</button><button id="mPlayHere" class="phbtn">▶ استمع من هنا</button><button id="mBm">علامة</button><button id="mCopy">نسخ</button><button id="mActX">✕</button></div>
 <div class="ipov" id="instPop" role="dialog" aria-modal="true" aria-labelledby="ipT"><div class="ipbox">
   <img class="ic" src="icon-192.png" alt=""><h3 id="ipT">ثبّت «سبحة المسلم الجامعة»</h3>
   <p class="sub">ليظهر على شاشة هاتفك كتطبيق، ويعمل بدون إنترنت</p>
@@ -1295,9 +1317,8 @@ body.adhon .scene~*{}
 <div class="npov" id="newPop" role="dialog" aria-modal="true" aria-labelledby="npT"><div class="npbox">
   <div class="nphd"><span class="nptag">جديد</span><b id="npT">الجديد في التطبيق</b><button id="npX" aria-label="إغلاق">✕</button></div>
   <ol class="npsteps">
-    <li><b>🎙️ قارئ جديد: الشيخ مشاري راشد العفاسي</b> — المصحف كاملاً مرتّلاً، حفص عن عاصم، مع تظليل الآية أثناء التلاوة.</li>
-    <li><b>🎧 بدون إنترنت:</b> من الإعدادات ← «الاستماع للقرآن بدون إنترنت» حمّل تلاوته مرة واحدة (حوالي ١٫٧ جيجا).</li>
-    <li><b>🎧 استمع للأذكار:</b> أذكار الصباح والمساء والنوم بصوته أيضاً.</li>
+    <li><b>📖 سبب النزول مع التفسير:</b> اضغط على أي آية في المصحف ← «التفسير وسبب النزول»؛ فيظهر التفسير الميسّر، وتحته سبب نزول الآية إن صحّ لها سبب.</li>
+    <li><b>❓ لماذا سُمّيت السورة؟</b> اضغط على اسم السورة في أعلاها لترى أسماءها ووجه تسمية كل اسم.</li>
   </ol>
   <div class="npbtns"><button id="npGo" hidden>حسناً</button><button id="npOk">حسناً</button></div>
 </div></div>
@@ -1309,9 +1330,14 @@ body.adhon .scene~*{}
 </div>
 <div class="tfbox" id="tfBox" role="dialog" aria-label="التفسير الميسّر">
   <div class="tfhead"><b id="tfTitle">التفسير</b><button id="tfX" aria-label="إغلاق">✕</button></div>
-  <div class="tfbody"><p class="tfay" id="tfAy"></p><p class="tftx" id="tfTx"></p></div>
+  <div class="tfbody"><p class="tfay" id="tfAy"></p><p class="tftx" id="tfTx"></p><div id="tfAsb"></div></div>
   <div class="tffoot"><button id="tfPrev">→ الآية السابقة</button><button id="tfNext">الآية التالية ←</button></div>
   <p class="tfsrc">المصدر: التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف</p>
+</div>
+<div class="tfbox snbox" id="snBox" role="dialog" aria-label="أسماء السورة ووجه تسميتها">
+  <div class="tfhead"><b id="snTitle">أسماء السورة</b><button id="snX" aria-label="إغلاق">✕</button></div>
+  <div class="tfbody" id="snBody"></div>
+  <p class="tfsrc"><b>توقيفية:</b> ثبتت بنص عن النبي ﷺ أو الصحابة. <b>اجتهادية:</b> سمّاها بها العلماء.<br>المصدر: «معالم السور» لفايز السريح، ومرجعه: «أسماء سور القرآن وفضائلها» للدكتورة منيرة الدوسري.</p>
 </div>
 <div class="qsheet" id="qdSheet" role="dialog" aria-label="أدعية من القرآن الكريم">
   <div class="mushaf"><div class="mframe">
@@ -1929,7 +1955,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.48.0';
+var APP_VERSION='1.49.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2483,7 +2509,7 @@ async function mShow(view,s,a){
   const cs=mS;let TJ=null,tjNote='';if(S.tj&&!S.mut){TJ=await getTajweed(cs);if(mS!==cs||mView!=='read')return;if(!TJ)tjNote='تعذّر تحميل ألوان التجويد لهذه السورة'+(tjErr==='net'?' (لم يردّ الخادم، قد يكون الاتصال ضعيفاً).':'.')+' <button class="tjretry" id="tjRetry">إعادة المحاولة</button> <small style="opacity:.6">'+(tjErr||'')+'</small>'}
   const bms=new Set(S.bm.filter(b=>b.s===mS).map(b=>b.a));
   const bas=(mS!==1&&mS!==9)?'<p class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>':'';
-  $('mBody').innerHTML=`<div class="shead"><svg viewBox="0 0 420 58" preserveAspectRatio="none" aria-hidden="true"><path d="M30 6H390Q406 6 412 29Q406 52 390 52H30Q14 52 8 29Q14 6 30 6Z" fill="#f3e3bd" stroke="#b48a3c" stroke-width="2"/><path d="M40 12H380Q394 12 399 29Q394 46 380 46H40Q26 46 21 29Q26 12 40 12Z" fill="none" stroke="#2f6b4f" stroke-width="1.2"/><g fill="#b48a3c"><circle cx="58" cy="29" r="5"/><circle cx="362" cy="29" r="5"/></g></svg><span>سورة ${SN[mS-1]}</span></div>
+  $('mBody').innerHTML=`<div class="shead" data-sn="${mS}" role="button" tabindex="0" aria-label="لماذا سُمّيت سورة ${SN[mS-1]}؟"><i class="snq" aria-hidden="true">؟</i><svg viewBox="0 0 420 58" preserveAspectRatio="none" aria-hidden="true"><path d="M30 6H390Q406 6 412 29Q406 52 390 52H30Q14 52 8 29Q14 6 30 6Z" fill="#f3e3bd" stroke="#b48a3c" stroke-width="2"/><path d="M40 12H380Q394 12 399 29Q394 46 380 46H40Q26 46 21 29Q26 12 40 12Z" fill="none" stroke="#2f6b4f" stroke-width="1.2"/><g fill="#b48a3c"><circle cx="58" cy="29" r="5"/><circle cx="362" cy="29" r="5"/></g></svg><span>سورة ${SN[mS-1]}</span></div>
     <p class="qsub" style="text-align:center;margin:-4px 0 8px;color:#8a7058;font-size:13px">${MADANI.has(mS)?'مدنية':'مكية'} · ${arN(VC[mS-1])} آية</p>${bas}
     ${S.rbm&&S.rbm.s!==mS?`<button class="rbjump" id="mRbJ"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg><span>اذهب إلى علامتك: سورة ${SN[S.rbm.s-1]} · الآية ${arN(S.rbm.a)}</span></button>`:''}
     <div class="recpick"><div class="lpill"><button id="mListen">▶ استمع للسورة</button><button class="recbtn" aria-expanded="false" aria-label="تغيير القارئ"><span id="mRecN">بصوت ${REC[recCur()].n}</span><span class="recar">▾</span></button></div>
@@ -2528,7 +2554,7 @@ async function showTf(s,a){tfS=s;tfA=a;$('tfTitle').textContent='التفسير 
   $('tfTx').textContent='جارٍ التحميل…';$('tfBox').classList.add('on');$('tfPrev').disabled=a<=1;$('tfNext').disabled=a>=VC[s-1];
   const t=await getTafsir(s);if(tfS!==s||tfA!==a)return;
   $('tfTx').textContent=t?t[a-1]:(navigator.onLine?'تعذّر تحميل التفسير، حاول مرة أخرى.':'تحميل التفسير أول مرة يحتاج اتصالاً بالإنترنت، وبعدها يعمل بدون إنترنت.');
-  $('tfBox').querySelector('.tfbody').scrollTop=0;
+  $('tfBox').querySelector('.tfbody').scrollTop=0;asbShow(s,a);
   document.querySelectorAll('#mText .ay.tfsel').forEach(x=>x.classList.remove('tfsel'));const el=document.querySelector('#mText .ay[data-a="'+a+'"]');if(el&&mS===s){el.classList.add('tfsel');el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 $('mPlayHere').onclick=()=>{if(!mSel)return;const a=+mSel.dataset.a;hideAct();qpPlay(mS,a)};
 $('mTf').onclick=()=>{if(!mSel)return;const a=+mSel.dataset.a;hideAct();showTf(mS,a)};
@@ -3396,10 +3422,10 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide()};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-148','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-148')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-149','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-149')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-148','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-149','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
@@ -3852,7 +3878,23 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().
     ms.setActionHandler('previoustrack',()=>{if(on())jump(-1)})}catch(e){}
   showRow()})();
 
-window.audUI=audUI;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
+/* ===== أسباب النزول (الصحيح المسند للوادعي) وأسماء السور (معالم السور) — من تطبيق الجامع لعلوم القرآن ===== */
+const ldJS=(src,g)=>window[g]?Promise.resolve(true):new Promise(ok=>{const e=document.createElement('script');e.src=src;e.onload=()=>ok(!!window[g]);e.onerror=()=>ok(false);document.head.appendChild(e)});
+let ASB_AT=null;
+async function asbLoad(){if(!await ldJS('asbab.js','ASBD'))return false;if(!ASB_AT){ASB_AT={};ASBD.forEach((e,k)=>{if(!e[1])return;for(let x=e[1];x<=e[2];x++)(ASB_AT[e[0]+':'+x]=ASB_AT[e[0]+':'+x]||[]).push(k)})}return true}
+const asbHi=t=>esc(t).replace(/&quot;([^&]{2,400}?)&quot;/g,'<span class="asbp">«$1»</span>').replace(/"([^"]{2,400})"/g,'<span class="asbp">«$1»</span>').replace(/\{([^}]+)\}/g,'<span class="asbv">﴿$1﴾</span>');
+const asbRef=e=>e[1]===e[2]?'الآية '+arN(e[1]):'الآيات '+arN(e[1])+'–'+arN(e[2]);
+async function asbShow(s,a){const box=$('tfAsb');box.innerHTML='';if(!await asbLoad()){return}if(tfS!==s||tfA!==a)return;const L=ASB_AT[s+':'+a];if(!L)return;
+  box.innerHTML='<div class="asbbox"><div class="asbh"><b>سبب النزول</b><span class="asbtag">صحيح</span></div>'+L.map(k=>{const e=ASBD[k];return '<div class="asbref">سورة '+SN[e[0]-1]+' — '+asbRef(e)+'</div>'+e[4].map(p=>'<p class="asbt">'+asbHi(p)+'</p>').join('')+(e[5]&&e[5].length?'<details class="asbd"><summary>تخريج الحديث والحكم عليه</summary>'+e[5].map(p=>'<p class="asbt sm">'+asbHi(p)+'</p>').join('')+'</details>':'')}).join('<hr class="asbhr">')+
+  '<p class="asbsrc">المصدر: «الصحيح المسند من أسباب النزول» للشيخ مقبل بن هادي الوادعي — ما صحّ سنده فقط. والعبرة بعموم اللفظ لا بخصوص السبب.</p></div>'}
+async function snShow(s){$('snTitle').textContent='لماذا سُمّيت سورة '+SN[s-1]+'؟';$('snBody').innerHTML='<p class="tftx">جارٍ التحميل…</p>';$('snBox').classList.add('on');
+  if(!await ldJS('surnames.js','SNMD')){$('snBody').innerHTML='<p class="tftx">تحميل أسماء السور أول مرة يحتاج اتصالاً بالإنترنت.</p>';return}
+  const d=SNMD[s-1];$('snBody').innerHTML='<div class="snmk">'+d[0]+' · '+arN(VC[s-1])+' آية · '+(d[1].length>1?arN(d[1].length)+' أسماء':'اسم واحد')+'</div>'+d[1].map(([n,t,w])=>'<div class="snrow"><div class="snn">'+n.map(x=>'سورة '+esc(x)).join('<br>')+'<span class="sntag '+(t?'t':'j')+'">'+(t?'توقيفية':'اجتهادية')+'</span></div><div class="snw"><b>وجه التسمية:</b> '+esc(w).replace(/﴿([^﴾]+)﴾/g,'<span class="asbv">﴿$1﴾</span>')+'</div></div>').join('');$('snBody').scrollTop=0}
+$('snX').onclick=()=>$('snBox').classList.remove('on');
+$('mBody').addEventListener('click',e=>{const h=e.target.closest('.shead[data-sn]');if(h){e.stopPropagation();snShow(+h.dataset.sn)}});
+$('mBody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const h=e.target.closest('.shead[data-sn]');if(h)snShow(+h.dataset.sn)});
+
+window.audUI=audUI;window.mShow=mShow;window.snShow=snShow;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
 }
 
@@ -3860,7 +3902,7 @@ window.audUI=audUI;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKey
 (function(){
   const $=i=>document.getElementById(i);
   const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv','asDet','zoomV'].forEach(i=>{const e=$(i);if(e)els.push(e)});
-  const X={sheet:'close',mAct:'mActX',tfBox:'tfX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX',zoomV:'zvX',instPop:'ipNo'};
+  const X={sheet:'close',mAct:'mActX',tfBox:'tfX',snBox:'snX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX',zoomV:'zvX',instPop:'ipNo'};
   let stack=[],depth=0,skip=0;
   const isOn=e=>e.classList.contains('on');
   function closeEl(e){const id=X[e.id]||e.id.replace(/Sheet$/,'Close');const b=$(id);if(b&&b!==e)b.click();if(isOn(e))e.classList.remove('on')}
