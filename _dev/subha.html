@@ -1295,8 +1295,9 @@ body.adhon .scene~*{}
 <div class="npov" id="newPop" role="dialog" aria-modal="true" aria-labelledby="npT"><div class="npbox">
   <div class="nphd"><span class="nptag">جديد</span><b id="npT">الجديد في التطبيق</b><button id="npX" aria-label="إغلاق">✕</button></div>
   <ol class="npsteps">
-    <li><b>🎧 استمع للأذكار:</b> أذكار الصباح والمساء والنوم بصوت الشيخ مشاري العفاسي، والشاشة تعرض الذكر الذي يُقال الآن. يعمل والشاشة مقفولة وعلى سماعة السيارة، ويمكن حفظه للاستماع بدون إنترنت.</li>
-    <li>مناسب للمريض وكبير السن ولمن يقود السيارة.</li>
+    <li><b>🎙️ قارئ جديد: الشيخ مشاري راشد العفاسي</b> — المصحف كاملاً مرتّلاً، حفص عن عاصم، مع تظليل الآية أثناء التلاوة.</li>
+    <li><b>🎧 بدون إنترنت:</b> من الإعدادات ← «الاستماع للقرآن بدون إنترنت» حمّل تلاوته مرة واحدة (حوالي ١٫٧ جيجا).</li>
+    <li><b>🎧 استمع للأذكار:</b> أذكار الصباح والمساء والنوم بصوته أيضاً.</li>
   </ol>
   <div class="npbtns"><button id="npGo" hidden>حسناً</button><button id="npOk">حسناً</button></div>
 </div></div>
@@ -1457,6 +1458,7 @@ body.adhon .scene~*{}
       <div class="aud" data-k="hudhaifi"><b>الشيخ علي بن عبد الرحمن الحذيفي</b><small>مرتّل · حفص عن عاصم · حوالي ٠٫٩ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
       <div class="aud" data-k="mismail"><b>الشيخ مصطفى إسماعيل</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
       <div class="aud" data-k="banna"><b>الشيخ محمود علي البنا</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٦ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
+      <div class="aud" data-k="afasy"><b>الشيخ مشاري راشد العفاسي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
       <p class="calnote" style="font-size:12px;opacity:.75;margin-top:6px">التلاوات من موقع mp3quran.net، وتلاوة الشيخ سلمان المطيري من archive.org</p>
     </div>
     <div class="setsec"><b class="sett">نسخة احتياطية لبياناتك</b>
@@ -1927,7 +1929,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.47.0';
+var APP_VERSION='1.48.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2550,8 +2552,8 @@ $('mMinus').onclick=()=>{qSize=Math.max(.8,qSize-.1);try{localStorage.setItem('s
 const QAUD='https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/';
 let qpS=0;const qa=$('qAud');
 const mmss=t=>{if(!isFinite(t))return'--:--';t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
-var REC={sufi:{n:'الشيخ عبد الرشيد صوفي',i:'الشيخ عبد الرشيد صوفي · حفص عن عاصم',a:'عبد الرشيد صوفي',u:QAUD,rd:258},husm:{n:'الشيخ الحصري · مرتّل',i:'الشيخ الحصري · مرتّل · حفص عن عاصم',a:'محمود خليل الحصري',u:'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/',rd:118},ayyub:{n:'الشيخ محمد أيوب',i:'الشيخ محمد أيوب · حفص عن عاصم',a:'محمد أيوب',u:'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/',rd:109},nufais:{n:'الشيخ أحمد النفيس',i:'الشيخ أحمد النفيس · حفص عن عاصم',a:'أحمد النفيس',u:'https://cdn.mp3quran.net/audio/ahmad-nufais/r1/',rd:259},tablawi:{n:'الشيخ محمد محمود الطبلاوي',i:'الشيخ محمد محمود الطبلاوي · حفص عن عاصم',a:'محمد محمود الطبلاوي',u:'https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/',rd:106},mutairi:{n:'الشيخ سلمان المطيري',i:'الشيخ سلمان عبيد المطيري · حفص عن عاصم',a:'سلمان المطيري',u:'https://archive.org/download/salman-obaid-al-mutairi/',rd:0},shirzad:{n:'الشيخ شيرزاد طاهر',i:'الشيخ شيرزاد عبد الرحمن طاهر · حفص عن عاصم',a:'شيرزاد طاهر',u:'https://cdn.mp3quran.net/audio/shirzad-taher/r1/',rd:38},hudhaifi:{n:'الشيخ علي الحذيفي',i:'الشيخ علي بن عبد الرحمن الحذيفي · حفص عن عاصم',a:'علي الحذيفي',u:'https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/',rd:74},mismail:{n:'الشيخ مصطفى إسماعيل',i:'الشيخ مصطفى إسماعيل · حفص عن عاصم',a:'مصطفى إسماعيل',u:'https://cdn.mp3quran.net/audio/mustafa-ismail/r1/',rd:125},banna:{n:'الشيخ محمود علي البنا',i:'الشيخ محمود علي البنا · حفص عن عاصم',a:'محمود علي البنا',u:'https://cdn.mp3quran.net/audio/mahmoud-banna/r1/',rd:121},husary:{n:'الشيخ الحصري · المصحف المعلّم',i:'الحصري · المصحف المعلّم (للتعلّم)',a:'محمود خليل الحصري'}};
-const RECL=[['sufi','الشيخ عبد الرشيد صوفي','مرتّل · حفص عن عاصم'],['husm','الشيخ محمود خليل الحصري','مرتّل · حفص عن عاصم'],['ayyub','الشيخ محمد أيوب','مرتّل · حفص عن عاصم'],['nufais','الشيخ أحمد النفيس','مرتّل · حفص عن عاصم'],['tablawi','الشيخ محمد محمود الطبلاوي','مرتّل · حفص عن عاصم'],['mutairi','الشيخ سلمان المطيري','مرتّل · حفص عن عاصم'],['shirzad','الشيخ شيرزاد عبد الرحمن طاهر','مرتّل · حفص عن عاصم'],['hudhaifi','الشيخ علي بن عبد الرحمن الحذيفي','مرتّل · حفص عن عاصم'],['mismail','الشيخ مصطفى إسماعيل','مرتّل · حفص عن عاصم'],['banna','الشيخ محمود علي البنا','مرتّل · حفص عن عاصم'],['husary','الشيخ محمود خليل الحصري','المصحف المعلّم · للحفظ والتعلّم']];
+var REC={sufi:{n:'الشيخ عبد الرشيد صوفي',i:'الشيخ عبد الرشيد صوفي · حفص عن عاصم',a:'عبد الرشيد صوفي',u:QAUD,rd:258},husm:{n:'الشيخ الحصري · مرتّل',i:'الشيخ الحصري · مرتّل · حفص عن عاصم',a:'محمود خليل الحصري',u:'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/',rd:118},ayyub:{n:'الشيخ محمد أيوب',i:'الشيخ محمد أيوب · حفص عن عاصم',a:'محمد أيوب',u:'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/',rd:109},nufais:{n:'الشيخ أحمد النفيس',i:'الشيخ أحمد النفيس · حفص عن عاصم',a:'أحمد النفيس',u:'https://cdn.mp3quran.net/audio/ahmad-nufais/r1/',rd:259},tablawi:{n:'الشيخ محمد محمود الطبلاوي',i:'الشيخ محمد محمود الطبلاوي · حفص عن عاصم',a:'محمد محمود الطبلاوي',u:'https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/',rd:106},mutairi:{n:'الشيخ سلمان المطيري',i:'الشيخ سلمان عبيد المطيري · حفص عن عاصم',a:'سلمان المطيري',u:'https://archive.org/download/salman-obaid-al-mutairi/',rd:0},shirzad:{n:'الشيخ شيرزاد طاهر',i:'الشيخ شيرزاد عبد الرحمن طاهر · حفص عن عاصم',a:'شيرزاد طاهر',u:'https://cdn.mp3quran.net/audio/shirzad-taher/r1/',rd:38},hudhaifi:{n:'الشيخ علي الحذيفي',i:'الشيخ علي بن عبد الرحمن الحذيفي · حفص عن عاصم',a:'علي الحذيفي',u:'https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/',rd:74},mismail:{n:'الشيخ مصطفى إسماعيل',i:'الشيخ مصطفى إسماعيل · حفص عن عاصم',a:'مصطفى إسماعيل',u:'https://cdn.mp3quran.net/audio/mustafa-ismail/r1/',rd:125},banna:{n:'الشيخ محمود علي البنا',i:'الشيخ محمود علي البنا · حفص عن عاصم',a:'محمود علي البنا',u:'https://cdn.mp3quran.net/audio/mahmoud-banna/r1/',rd:121},afasy:{n:'الشيخ مشاري العفاسي',i:'الشيخ مشاري راشد العفاسي · حفص عن عاصم',a:'مشاري العفاسي',u:'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/',rd:123},husary:{n:'الشيخ الحصري · المصحف المعلّم',i:'الحصري · المصحف المعلّم (للتعلّم)',a:'محمود خليل الحصري'}};
+const RECL=[['sufi','الشيخ عبد الرشيد صوفي','مرتّل · حفص عن عاصم'],['husm','الشيخ محمود خليل الحصري','مرتّل · حفص عن عاصم'],['ayyub','الشيخ محمد أيوب','مرتّل · حفص عن عاصم'],['nufais','الشيخ أحمد النفيس','مرتّل · حفص عن عاصم'],['tablawi','الشيخ محمد محمود الطبلاوي','مرتّل · حفص عن عاصم'],['mutairi','الشيخ سلمان المطيري','مرتّل · حفص عن عاصم'],['shirzad','الشيخ شيرزاد عبد الرحمن طاهر','مرتّل · حفص عن عاصم'],['hudhaifi','الشيخ علي بن عبد الرحمن الحذيفي','مرتّل · حفص عن عاصم'],['mismail','الشيخ مصطفى إسماعيل','مرتّل · حفص عن عاصم'],['banna','الشيخ محمود علي البنا','مرتّل · حفص عن عاصم'],['afasy','الشيخ مشاري راشد العفاسي','مرتّل · حفص عن عاصم'],['husary','الشيخ محمود خليل الحصري','المصحف المعلّم · للحفظ والتعلّم']];
 function recCur(){return REC[S.rec]?S.rec:'sufi'}
 function recWire(){document.querySelectorAll('.recbtn').forEach(t=>t.onclick=()=>{const l=t.closest('.recpick').querySelector('.recsel'),o=l.hidden;l.hidden=!o;t.setAttribute('aria-expanded',o);if(o)l.querySelectorAll('[data-off]').forEach(async x=>{try{x.hidden=!(REC[x.dataset.off].u&&await audCount(x.dataset.off)>=114)}catch(e){}})});
   document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{S.rec=b.dataset.rec;save();document.querySelectorAll('.recnm').forEach(x=>x.textContent=REC[recCur()].n);document.querySelectorAll('.recsel').forEach(x=>x.hidden=true);document.querySelectorAll('.recbtn').forEach(x=>x.setAttribute('aria-expanded',false));
@@ -3394,10 +3396,10 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide()};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-147','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-147')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-148','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-148')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-147','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-148','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
