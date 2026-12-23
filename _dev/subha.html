@@ -1955,7 +1955,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.49.0';
+var APP_VERSION='1.49.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3784,11 +3784,12 @@ function showWelcome(){const W=$('welc');if(!W)return;W.classList.add('on');
 /* ===== تمرير تلقائي للمصحف: الصفحة تتحرك بهدوء والمستخدم يتحكم في السرعة ===== */
 (function(){const M=$('mSheet'),B=$('asBar');let on=false,run=false,lv=3,raf=0,last=0,acc=0,hold=0,wl=null;
   try{lv=Math.min(10,Math.max(1,+localStorage.getItem('subha-asp')||3))}catch(e){}
+  const OV=['tfBox','snBox','mAct'],ovl=()=>OV.some(x=>{const e=$(x);return e&&e.classList.contains('on')});
   const pxs=()=>(3+lv*4)*(typeof qSize==='number'?qSize:1);
   const fab=()=>{$('asFab').hidden=on||!M.classList.contains('on')||mView!=='read'||M.scrollTop<250};
   M.addEventListener('scroll',fab,{passive:true});
   $('asFab').onclick=()=>play();
-  const ui=()=>{fab();$('asV').textContent=arN(lv);$('asPP').innerHTML=run?'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';$('asPP').setAttribute('aria-label',run?'إيقاف مؤقت':'متابعة');B.hidden=!on};
+  const ui=()=>{fab();$('asV').textContent=arN(lv);$('asPP').innerHTML=run?'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';$('asPP').setAttribute('aria-label',run?'إيقاف مؤقت':'متابعة');B.hidden=!on||ovl()};
   const wake=async()=>{try{if(run&&!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}};
   const unwake=()=>{try{wl&&wl.release()}catch(e){}wl=null};
   function step(t){raf=0;if(!on||!run)return;if(!M.classList.contains('on')||mView!=='read'){stop();return}
@@ -3810,6 +3811,8 @@ function showWelcome(){const W=$('welc');if(!W)return;W.classList.add('on');
   M.addEventListener('wheel',()=>{if(run)hold=Date.now()+1200},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)pause()});
   new MutationObserver(()=>{if(on&&!M.classList.contains('on'))stop();fab()}).observe(M,{attributes:true,attributeFilter:['class']});
+  // عند فتح التفسير/سبب النزول/أسماء السورة/قائمة الآية: يتوقف التمرير ويختفي شريطه، ويرجع الشريط عند الإغلاق
+  const ovMO=new MutationObserver(()=>{if(ovl()&&run)pause();ui()});OV.forEach(x=>{const e=$(x);if(e)ovMO.observe(e,{attributes:true,attributeFilter:['class']})});
   window.asStop=stop;ui()})();
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(x=>{if(!x)navigator.storage.persist()})}catch(e){}
