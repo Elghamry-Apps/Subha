@@ -1064,6 +1064,20 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 .audlog{margin-top:8px;font-size:12.5px;line-height:1.7}.audlog summary{cursor:pointer;color:#1f6f50;font-weight:700}.audlog div{max-height:220px;overflow:auto;background:#0000000a;border-radius:10px;padding:6px 8px;margin-top:6px}
 .skipb{display:inline-block;margin:6px 6px 0;padding:4px 12px;border-radius:999px;border:1.5px solid #c99a4a;background:#fff8ea;color:#6b4a12;font:700 13px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;vertical-align:middle}
 .mkt{color:#b5651d;font-weight:800}
+.qwl li{display:flex;align-items:center;gap:6px}
+.qwl li>button[data-qws]{flex:1;min-width:0}
+.mlist.qwl .qwck{flex:none;width:34px;min-width:34px;height:34px;min-height:34px;gap:0;justify-content:center;border-radius:50%;border:2px solid #c9ad7f;background:#fff;color:#fff;font:800 18px sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.mlist.qwl li.ok .qwck{background:#1f7a4d;border-color:#1f7a4d}
+.qwl li.ok .mname{color:#6b7d70}
+.qwok{color:#1f7a4d;font-weight:800}
+.qwtip{margin:-4px 2px 8px;font-size:12.5px;color:#7a6548;line-height:1.6}
+.qwend{text-align:center;margin:10px 0}
+.qwend .khend{margin:8px auto}
+.khend.qwdone{background:#fff;color:#1f7a4d;border:2px solid #1f7a4d;box-shadow:none}
+.khend.qwnx{background:#1f6fb2;box-shadow:0 3px 10px #1f6fb255}
+.qwall2{color:#1f7a4d;font-weight:800;margin:8px 0}
+.qwchip small.qwpc{background:#ffffffaa;border-radius:999px;padding:0 6px;color:#1f4f38}
+.qwchip small.qwpc.ok{background:#1f7a4d;color:#fff}
 </style>
 </head>
 <body>
@@ -1266,8 +1280,8 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 <div class="npov" id="newPop" role="dialog" aria-modal="true" aria-labelledby="npT"><div class="npbox">
   <div class="nphd"><span class="nptag">جديد</span><b id="npT">الجديد في التطبيق</b><button id="npX" aria-label="إغلاق">✕</button></div>
   <ol class="npsteps">
-    <li><b>⏭ تخطّي الذكر:</b> في أذكار الصباح والمساء، الذكر الطويل (مثل ١٠٠ مرة) تقدر تتخطاه بزر «تخطّي»، وتكمّل باقي الأذكار، ثم يرجع لك في الآخر لتكمله.</li>
-    <li><b>📥 تحميل التلاوات أقوى:</b> لو انقطع الإنترنت أثناء التحميل يكمّل وحده عند رجوعه، بدون ما تضغط شيئاً.</li>
+    <li><b>📖 تتبّع ورد القرآن:</b> في «ورد القرآن اليومي» اضغط الدائرة بجانب كل سورة تقرؤها، أو زر «أتممتُ السورة» في آخرها؛ فتعرف ما قرأته وما بقي حتى لو قرأت بغير ترتيب.</li>
+    <li><b>⏭ تخطّي الذكر:</b> الذكر الطويل في الأذكار تتخطاه ثم يرجع لك في الآخر لتكمله.</li>
   </ol>
   <div class="npbtns"><button id="npGo" hidden>حسناً</button><button id="npOk">حسناً</button></div>
 </div></div>
@@ -1895,7 +1909,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.44.0';
+var APP_VERSION='1.45.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2680,8 +2694,11 @@ qa.addEventListener('pause',()=>{if(!document.hidden&&qpUserPause)qpWasPlaying=f
 var RIBW='<svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#1f6fb2"/><path d="M6 4h12" stroke="#cfe6ff" stroke-width="2"/></svg>';
 let qwActive=null,qwPick=false;
 function qwList(){if(!Array.isArray(S.qw)){S.qw=[{id:'day',n:'ورد القرآن اليومي',s:[],bm:null,fixed:1},{id:'qiyam',n:'ورد قيام الليل',s:[],bm:null,fixed:1}];save()}return S.qw}
+const qwRd=w=>{const d=dayKey();if(!w.rd||w.rd.d!==d)w.rd={d,s:[]};return w.rd.s};
+function qwTog(w,s,on){const r=qwRd(w),i=r.indexOf(s);if(on===undefined)on=i<0;if(on&&i<0)r.push(s);if(!on&&i>=0)r.splice(i,1);save();
+  if(on&&w.s.length&&w.s.every(x=>r.includes(x)))celebrate('تقبّل الله منك','أتممتَ «'+w.n+'» اليوم','qw-'+w.id+'-'+w.rd.d);try{renderWird()}catch(e){}}
 const qwGet=id=>id==='kh'?(S.kh&&S.kh.days?Object.assign(S.kh,{id:'kh',n:'ختمة القرآن'}):null):qwList().find(w=>w.id===id);
-function qwChips(){return `<div class="qwrow"><b class="qwlbl">أوراد القرآن</b><div class="chipwrap qwwrap"><div class="qwchips" id="qwChips">${qwList().map(w=>`<button class="qwchip qw-${w.id}" data-qw="${w.id}">${w.id==='day'?'<span class="qwico">☀️</span>':w.id==='qiyam'?'<span class="qwico">🌙</span>':''}${RIBW}${esc(w.n)}${w.bm?`<small>${SN[w.bm.s-1]} ${arN(w.bm.a)}</small>`:''}</button>`).join('')}<button class="qwchip qwkh" data-kh="1">📖 ختمة القرآن${S.kh&&S.kh.days?`<small>${arN(S.kh.done.filter(Boolean).length)}/${arN(S.kh.days)}</small>`:''}</button><button class="qwchip qwadd" data-qwnew="1">＋ ورد جديد</button></div><button class="chev chev-l qwcl" id="qwChevL" aria-label="المزيد من الأوراد"><span>المزيد</span>‹</button><button class="chev chev-r qwcr" id="qwChevR" aria-label="رجوع">›</button></div></div>`}
+function qwChips(){return `<div class="qwrow"><b class="qwlbl">أوراد القرآن</b><div class="chipwrap qwwrap"><div class="qwchips" id="qwChips">${qwList().map(w=>`<button class="qwchip qw-${w.id}" data-qw="${w.id}">${w.id==='day'?'<span class="qwico">☀️</span>':w.id==='qiyam'?'<span class="qwico">🌙</span>':''}${RIBW}${esc(w.n)}${w.s.length?`<small class="qwpc${w.s.every(x=>qwRd(w).includes(x))?' ok':''}">${w.s.every(x=>qwRd(w).includes(x))?'✓ ':''}${arN(w.s.filter(x=>qwRd(w).includes(x)).length)}/${arN(w.s.length)}</small>`:''}${w.bm?`<small>${SN[w.bm.s-1]} ${arN(w.bm.a)}</small>`:''}</button>`).join('')}<button class="qwchip qwkh" data-kh="1">📖 ختمة القرآن${S.kh&&S.kh.days?`<small>${arN(S.kh.done.filter(Boolean).length)}/${arN(S.kh.days)}</small>`:''}</button><button class="qwchip qwadd" data-qwnew="1">＋ ورد جديد</button></div><button class="chev chev-l qwcl" id="qwChevL" aria-label="المزيد من الأوراد"><span>المزيد</span>‹</button><button class="chev chev-r qwcr" id="qwChevR" aria-label="رجوع">›</button></div></div>`}
 
 /* ===== Quran khatma: split the whole Mushaf into N daily parts (balanced by text length) ===== */
 const KHP=[3,7,10,15,20,30,40,60];
@@ -2726,7 +2743,9 @@ function qwRender(w){
     $('qwPickOk').onclick=()=>{w.s=[...$('qwBody').querySelectorAll('[data-qp]:checked')].map(x=>+x.dataset.qp);save();qwPick=false;qwRender(w);renderWird()};return}
   const bm=w.bm?`<button class="rbcard qwbmc" data-qwgo="1">${RIBW.replace('class="rib"','class="rib big"')}<span class="rbtx"><small>علامة «${esc(w.n)}» — أكمل من هنا</small><b>سورة ${SN[w.bm.s-1]}</b><b class="rba">الآية ${arN(w.bm.a)}</b></span><span class="rbgo">←</span></button>`
     :`<p class="rbhint">${RIBW}<span>افتح سورة من الورد، ثم اضغط على الآية التي وقفتَ عندها واختر <b>«علامة ${esc(w.n)}»</b></span></p>`;
-  const list=w.s.length?'<ul class="mlist">'+w.s.map(s=>`<li><button data-qws="${s}"><span class="mnum"><span>${arN(s)}</span></span><span class="mname">سورة ${SN[s-1]}${w.bm&&w.bm.s===s?' <span class="qwhere">'+RIBW+'</span>':''}</span><span class="mmeta">${arN(VC[s-1])} آية</span></button></li>`).join('')+'</ul>'
+  const rd=qwRd(w),nd=w.s.filter(x=>rd.includes(x)).length,pc=w.s.length?Math.round(nd/w.s.length*100):0;
+  const prog=w.s.length?`<div class="khprog qwprog"><b>${nd===w.s.length?'🌿 أتممتَ ورد اليوم':'قرأتَ اليوم '+arN(nd)+' من '+arN(w.s.length)}</b><span class="wall"><i style="width:${pc}%"></i></span><span class="wpc">${arN(pc)}٪</span></div><p class="qwtip">اضغط الدائرة بجانب السورة عند الانتهاء منها، أو زر «أتممتُ السورة» في آخرها. تبدأ العلامات من جديد كل يوم.</p>`:'';
+  const list=w.s.length?prog+'<ul class="mlist qwl">'+w.s.map(s=>`<li class="${rd.includes(s)?'ok':''}"><button class="qwck" data-qwck="${s}" aria-label="${rd.includes(s)?'قرأتُها':'لم أقرأها بعد'}" aria-pressed="${rd.includes(s)}">${rd.includes(s)?'✓':''}</button><button data-qws="${s}"><span class="mnum"><span>${arN(s)}</span></span><span class="mname">سورة ${SN[s-1]}${w.bm&&w.bm.s===s?' <span class="qwhere">'+RIBW+'</span>':''}</span><span class="mmeta">${rd.includes(s)?'<b class="qwok">قرأتُها ✓</b>':arN(VC[s-1])+' آية'}</span></button></li>`).join('')+'</ul>'
     :'<p class="qmsg">لا توجد سور في هذا الورد بعد. اضغط «إضافة / تعديل السور».</p>';
   $('qwBody').innerHTML=bm+list+`<div class="qwbar"><button class="iosbtn" id="qwEdit">＋ إضافة / تعديل السور</button><div class="qwbar2"><button id="qwRen">تغيير الاسم</button>${w.bm?'<button id="qwClr">حذف العلامة</button>':''}${w.fixed?'':'<button id="qwDel" class="qwdel">حذف الورد</button>'}</div></div>`;
   $('qwEdit').onclick=()=>{qwPick=true;qwRender(w);$('qwSheet').scrollTop=0};
@@ -2736,6 +2755,7 @@ function qwRender(w){
 }
 function qwRead(id,s,a){qwActive=id;$('qwSheet').classList.remove('on');$('mSheet').classList.add('on');mShow('read',s,a)}
 $('qwBody').addEventListener('click',e=>{const w=qwGet(qwOpenId());if(!w)return;
+  const ck=e.target.closest('[data-qwck]');if(ck){qwTog(w,+ck.dataset.qwck);qwRender(w);return}
   if(e.target.closest('[data-qwgo]')){qwRead(w.id,w.bm.s,w.bm.a);return}
   const b=e.target.closest('[data-qws]');if(b){const s=+b.dataset.qws;qwRead(w.id,s,w.bm&&w.bm.s===s?w.bm.a:1)}});
 let qwCur=null;const qwOpenId=()=>qwCur;
@@ -2748,6 +2768,11 @@ function qwDecorate(){const w=qwActive&&qwGet(qwActive);$('mQwSet').style.displa
   $('mQwSetT').textContent='علامة «'+w.n+'»';
   const bn=document.createElement('div');bn.className='qwbanner';bn.innerHTML=`${RIBW}<span>أنت تقرأ: <b>${esc(w.n)}</b></span><button id="qwBack">قائمة الورد</button>`;
   $('mBody').prepend(bn);$('qwBack').onclick=()=>{$('mSheet').classList.remove('on');hideAct();if(w.id==='kh')khOpen();else qwOpen(w.id)};
+  if(w.id!=='kh'&&w.s.includes(mS)){const el=document.querySelector('#mText .ay[data-a="'+VC[mS-1]+'"]');if(el){const box=document.createElement('div');box.className='qwend';
+      const draw=()=>{const rd=qwRd(w),done=rd.includes(mS),nx=w.s.find(x=>!rd.includes(x)&&x!==mS);
+        box.innerHTML=(done?'<button class="khend qwdone" data-e="u">✓ قرأتَ سورة '+SN[mS-1]+' اليوم</button>':'<button class="khend" data-e="d">أتممتُ سورة '+SN[mS-1]+' ✓</button>')+(done&&nx?'<button class="khend qwnx" data-e="n">التالية في الورد: سورة '+SN[nx-1]+' ←</button>':'')+(done&&!nx?'<p class="qwall2">🌿 أتممتَ «'+esc(w.n)+'» اليوم</p>':'');
+        box.onclick=ev=>{const b=ev.target.closest('[data-e]');if(!b)return;if(b.dataset.e==='d'){qwTog(w,mS,true);draw()}else if(b.dataset.e==='u'){qwTog(w,mS,false);draw()}else{hideAct();mShow('read',nx,w.bm&&w.bm.s===nx?w.bm.a:1)}}};
+      draw();el.after(box)}}
   if(w.id==='kh'){const i=khNext();if(i>=0){const p=w.parts[i];bn.querySelector('span').innerHTML='ختمة القرآن · اليوم '+arN(i+1)+': <b>'+khRange(p)+'</b>';
     if(p[2]===mS){const el=document.querySelector('#mText .ay[data-a="'+p[3]+'"]');if(el){const t=document.createElement('button');t.className='khend';t.textContent='نهاية ورد اليوم · أتممتُه ✓';t.onclick=()=>{khDone(i);hideAct();mShow('read',mS,p[3])};el.after(t)}}}}
   if(w.bm&&w.bm.s===mS){const el=document.querySelector('#mText .ay[data-a="'+w.bm.a+'"]');if(el){el.classList.add('qwmark');const t=document.createElement('span');t.className='qwtag';t.innerHTML=RIBW+'علامة الورد';el.before(t)}}}
@@ -3351,10 +3376,10 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide()};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-144','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-144')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-145','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-145')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-144','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-145','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
