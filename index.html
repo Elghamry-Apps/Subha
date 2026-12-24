@@ -1112,13 +1112,67 @@ body.adhon .scene~*{}
 .asbhr{border:0;border-top:1px dashed #c9a24a;margin:10px 0}
 .asbsrc{font-size:11.5px;color:#8a7058;margin:6px 0 0;line-height:1.7}
 .snbox{border-color:#b48a3c}
-body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
+body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab,body:has(#mAct.on) #asFab,body:has(#shPick.on) #asFab,body:has(#repPop.on) #asFab{display:none!important}
 .snmk{font-size:13px;color:#8a7058;margin:0 0 8px;text-align:center}
 .snrow{border-bottom:1px dashed #d9c39a;padding:8px 0}.snrow:last-child{border-bottom:0}
 .snn{font:700 19px "Amiri",serif;color:#3a2410;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sntag{font:700 11.5px "IBM Plex Sans Arabic",sans-serif;border-radius:999px;padding:1px 9px}
 .sntag.t{background:#1f7a4d;color:#fff}.sntag.j{background:#e8d8b4;color:#5a4012}
 .snw{margin-top:4px;line-height:1.9;font-size:15px;color:#2b1d10}
+
+.audpick{display:block;width:100%;margin-top:8px;background:none;border:1.5px dashed #c99a4a;border-radius:12px;color:#6b4a12;font:700 13.5px "IBM Plex Sans Arabic",sans-serif;padding:8px;cursor:pointer}
+.audpick[hidden]{display:none}.audpick:disabled{opacity:.5}
+.appre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.apchip{border:1.5px solid #c99a4a;background:#fff8ea;color:#5a4012;border-radius:999px;padding:6px 12px;font:700 13.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.apchip.on{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.apchip.done{opacity:.55}
+.apchip.done::after{content:" ✓"}
+.aplist{max-height:46vh;overflow:auto;border:1px solid #e3d3b0;border-radius:12px;background:#fff}
+.aprow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #f0e6cf;cursor:pointer;font-size:15px}
+.aprow input{width:20px;height:20px;accent-color:#1f7a4d;flex:none}
+.aprow .apn{flex:1;font-family:"Amiri",serif;font-size:17px}
+.aprow small{color:#8a7058;font-size:12px}.aprow.have small{color:#1f7a4d;font-weight:700}
+.apbox{max-width:520px;width:calc(100% - 24px);text-align:right;max-height:90vh;display:flex;flex-direction:column}
+.apbox .aplist{flex:1;min-height:120px;max-height:none}
+.aphead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.aphead b{flex:1;font-size:17px;color:#3a2410}
+#apX{background:#f1e4c8;border:0;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#3a2410}
+.aprow .apn{color:#2b1d10}
+.apfoot{display:flex;gap:8px;margin-top:10px}.apfoot .iosbtn{flex:1}
+
+.tftabs{display:flex;gap:6px;margin:0 0 8px}
+.tftabs button{flex:1;border:1.5px solid #1f7a4d;background:#fff;color:#1f7a4d;border-radius:999px;padding:6px 8px;font:700 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tftabs button.on{background:#1f7a4d;color:#fff}
+.tfrng{margin:0 0 6px;font-size:12.5px;color:#8a7058;text-align:center}.tfrng[hidden]{display:none}
+
+.sra .sraq{display:block;font:400 18px/1.9 "KFGQPC Hafs","Amiri Quran",Amiri,serif;color:#2b1d10;text-align:right}
+.srg small{font-weight:600;color:#8a7058;font-size:12px;margin-inline-start:6px}
+#mText .ay.srflash{background:#ffe58a!important;border-radius:6px;transition:background .6s}
+
+.repbtn{background:#5a3d8a!important;color:#fff!important}
+.qprep{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#ffe7a8;margin:2px 0}
+.qprep[hidden]{display:none}
+.qprep button{background:#ffffff22;border:0;color:#fff;border-radius:999px;padding:2px 10px;font:700 11.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.repsub{margin:0 0 10px;color:#6b5636;font-size:14px}
+.repl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;text-align:right}
+.repl b{font-size:14.5px;color:#3a2410}
+#repFrom{font:700 18px Amiri,serif;color:#1f7a4d;min-width:30px}
+#repTo{font:700 16px "IBM Plex Sans Arabic",sans-serif;padding:6px 10px;border-radius:10px;border:1.5px solid #c99a4a;background:#fff}
+.repn,.repm{display:flex;gap:6px;flex-wrap:wrap}
+.repn button,.repm button{border:1.5px solid #c99a4a;background:#fff8ea;color:#5a4012;border-radius:999px;padding:6px 12px;font:700 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-width:42px}
+.repn button.on,.repm button.on{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.repnote{font-size:13px;color:#7a5a2a;margin:6px 0;line-height:1.7;min-height:1.7em}
+
+.cont{display:flex;flex-direction:column;gap:6px;margin:8px auto 0;max-width:620px;width:100%;align-self:stretch}
+.cont[hidden]{display:none}
+.contb{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:linear-gradient(135deg,#fffaf0,#f3e3bd);border:1.5px solid #c99a4a;border-radius:16px;padding:9px 14px;cursor:pointer;box-shadow:0 3px 10px #0003;font-family:"IBM Plex Sans Arabic",sans-serif}
+.contb .cti{font-size:24px}.contb b{display:block;font-size:15.5px;color:#1f5f3a}.contb small{display:block;font-size:13px;color:#6b5636}
+.contb>span:nth-child(2){flex:1}.contb .ctg{font-size:24px;color:#b48a3c}
+.hmsec{margin-top:10px}.hmsec>b{font-size:15px}
+.hmrow{min-height:44px}
+body.eld .chips button{font-size:19px!important;min-height:58px}
+body.eld .zikr{font-size:1.15em}
+body.eld .bnav button{min-height:64px}
+body.eld .bnav button span{font-size:14px}
+body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 </style>
 </head>
 <body>
@@ -1176,7 +1230,8 @@ body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
     <h1 class="kufi">سبحة المسلم الجامعة</h1>
     <div class="hbtns"><button class="bgBtn" id="shareBtn" hidden><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button><button class="bgBtn" id="hOpenBtn"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>الأدعية والأذكار</button><button class="bgBtn" id="qdOpenBtn" hidden><svg viewBox="0 0 24 24"><path d="M7 21v-6c0-2 1-3 2-4l1-4c.3-1 1.7-1 2 0v6M17 21v-6c0-2-1-3-2-4l-1-4c-.3-1-1.7-1-2 0"/></svg>أدعية القرآن</button><button class="bgBtn" id="mOpenBtn"><svg viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 1v14c-3-2.5-6-2.5-9-1zM21 5c-3-1.5-6-1.5-9 1v14c3-2.5 6-2.5 9-1z"/></svg>المصحف</button><button class="bgBtn" id="qbOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 5 2.5 7L12 19l-2.5-7z" fill="currentColor"/></svg>القبلة</button><button class="bgBtn" id="asOpen"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z"/></svg>أسماء الله</button><button class="bgBtn" id="setOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
     <span id="today" hidden></span></div>
-    <button class="srbtn" id="srOpen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>ابحث في الأذكار والأدعية والسور</button>
+    <button class="srbtn" id="srOpen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>ابحث في القرآن والأذكار والأدعية</button>
+    <div class="cont" id="contCard" hidden></div>
   </header>
 
   <section class="clock" id="clock">
@@ -1307,12 +1362,12 @@ body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
 </div>
 <div class="qplay" id="qPlay" aria-label="مشغّل التلاوة">
   <button id="qpBtn" class="qp-main" aria-label="تشغيل / إيقاف">▶</button>
-  <div class="qp-mid"><b id="qpName">سورة</b><small id="qpInfo">الشيخ عبد الرشيد صوفي · حفص عن عاصم</small>
+  <div class="qp-mid"><b id="qpName">سورة</b><small id="qpInfo">الشيخ عبد الرشيد صوفي · حفص عن عاصم</small><span class="qprep" id="qpRep" hidden><span id="qpRepT"></span><button id="qpRepX" aria-label="إيقاف التكرار">إيقاف التكرار ✕</button></span>
     <input type="range" id="qpSeek" min="0" max="1000" value="0" aria-label="موضع التلاوة"><span class="qp-t"><span id="qpCur">0:00</span><span id="qpDur">--:--</span></span></div>
   <div class="qp-side"><button id="qpNext" aria-label="السورة التالية">⏭</button><button id="qpX" aria-label="إغلاق المشغّل">✕</button></div>
   <audio id="qAud" preload="none"></audio>
 </div>
-<div class="mact" id="mAct"><button id="mQwSet" class="qwset" style="display:none"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#1f6fb2"/><path d="M6 4h12" stroke="#cfe6ff" stroke-width="2"/></svg><span id="mQwSetT">علامة الورد</span></button><button id="mRbSet" class="rbset"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</button><button id="mMutA" class="mutabtn" style="display:none">المتشابهات</button><button id="mTf" class="tfbtn">التفسير وسبب النزول</button><button id="mPlayHere" class="phbtn">▶ استمع من هنا</button><button id="mBm">علامة</button><button id="mCopy">نسخ</button><button id="mActX">✕</button></div>
+<div class="mact" id="mAct"><button id="mQwSet" class="qwset" style="display:none"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#1f6fb2"/><path d="M6 4h12" stroke="#cfe6ff" stroke-width="2"/></svg><span id="mQwSetT">علامة الورد</span></button><button id="mRbSet" class="rbset"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</button><button id="mMutA" class="mutabtn" style="display:none">المتشابهات</button><button id="mTf" class="tfbtn">التفسير وسبب النزول</button><button id="mPlayHere" class="phbtn">▶ استمع من هنا</button><button id="mRep" class="repbtn">🔁 تكرار للحفظ</button><button id="mBm">علامة</button><button id="mShImg" class="shimg">🖼️ مشاركة كصورة</button><button id="mCopy">نسخ</button><button id="mActX">✕</button></div>
 <div class="ipov" id="instPop" role="dialog" aria-modal="true" aria-labelledby="ipT"><div class="ipbox">
   <img class="ic" src="icon-192.png" alt=""><h3 id="ipT">ثبّت «سبحة المسلم الجامعة»</h3>
   <p class="sub">ليظهر على شاشة هاتفك كتطبيق، ويعمل بدون إنترنت</p>
@@ -1322,8 +1377,12 @@ body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
 <div class="npov" id="newPop" role="dialog" aria-modal="true" aria-labelledby="npT"><div class="npbox">
   <div class="nphd"><span class="nptag">جديد</span><b id="npT">الجديد في التطبيق</b><button id="npX" aria-label="إغلاق">✕</button></div>
   <ol class="npsteps">
-    <li><b>📖 سبب النزول مع التفسير:</b> اضغط على أي آية في المصحف ← «التفسير وسبب النزول»؛ فيظهر التفسير الميسّر، وتحته سبب نزول الآية إن صحّ لها سبب.</li>
-    <li><b>❓ لماذا سُمّيت السورة؟</b> اضغط على اسم السورة في أعلاها لترى أسماءها ووجه تسمية كل اسم.</li>
+    <li><b>🔎 البحث في القرآن:</b> اكتب أي كلمة في البحث فتظهر كل الآيات التي فيها.</li>
+    <li><b>🔁 تكرار للحفظ:</b> اضغط على آية ← «تكرار للحفظ»، واختر عدد المرات.</li>
+    <li><b>🖼️ مشاركة الآية كصورة</b>، ومعها سبب النزول إن وُجد.</li>
+    <li><b>📖 تفسير السعدي</b> بجانب التفسير الميسّر.</li>
+    <li><b>📑 تحميل سور معيّنة</b> للاستماع بدون إنترنت (جزء عمّ، الكهف، يس…) بدل الشيخ كله.</li>
+    <li><b>📌 كمّل من حيث وقفت</b> في القراءة والاستماع، و<b>👓 وضع كبار السن</b> و<b>ترتيب الشاشة الرئيسية</b> من الإعدادات.</li>
   </ol>
   <div class="npbtns"><button id="npGo" hidden>حسناً</button><button id="npOk">حسناً</button></div>
 </div></div>
@@ -1335,10 +1394,29 @@ body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
 </div>
 <div class="tfbox" id="tfBox" role="dialog" aria-label="التفسير الميسّر">
   <div class="tfhead"><b id="tfTitle">التفسير</b><button id="tfX" aria-label="إغلاق">✕</button></div>
-  <div class="tfbody"><p class="tfay" id="tfAy"></p><p class="tftx" id="tfTx"></p><div id="tfAsb"></div></div>
+  <div class="tfbody"><p class="tfay" id="tfAy"></p><div class="tftabs" role="tablist" aria-label="اختر التفسير"><button data-tk="m" role="tab">التفسير الميسّر</button><button data-tk="s" role="tab">تفسير السعدي</button></div><p class="tfrng" id="tfRng" hidden></p><p class="tftx" id="tfTx"></p><div id="tfAsb"></div></div>
   <div class="tffoot"><button id="tfPrev">→ الآية السابقة</button><button id="tfNext">الآية التالية ←</button></div>
-  <p class="tfsrc">المصدر: التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف</p>
+  <p class="tfsrc" id="tfSrc">المصدر: التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف</p>
 </div>
+<div class="npov apsheet" id="apSheet" role="dialog" aria-label="اختيار السور للتحميل"><div class="npbox apbox">
+  <div class="aphead"><b id="apTitle">اختر السور</b><button id="apX" aria-label="إغلاق">✕</button></div>
+  <p class="calnote" style="margin:0 0 8px">اختر مجموعة جاهزة أو علّم السور التي تريدها، ثم اضغط «تحميل».</p>
+  <div class="appre" id="apPre"></div>
+  <div class="aplist" id="apList"></div>
+  <div class="apfoot"><button class="iosbtn" id="apGo" disabled>📥 تحميل</button><button class="iosbtn alt" id="apClr">إلغاء التحديد</button></div>
+</div></div>
+<div class="npov shpick" id="shPick" role="dialog" aria-label="مشاركة الآية كصورة"><div class="npbox">
+  <h3 style="margin:0 0 6px">مشاركة الآية كصورة</h3><p style="margin:0 0 12px;color:#6b5636;font-size:14.5px">لهذه الآية سبب نزول صحيح. ماذا تريد أن تشارك؟</p>
+  <button class="iosbtn" id="shOnly" style="width:100%;margin-bottom:8px">🖼️ الآية فقط</button>
+  <button class="iosbtn" id="shAsb" style="width:100%;margin-bottom:8px;background:#7a4a10;border-color:#7a4a10">📜 الآية مع سبب النزول</button>
+  <button class="iosbtn alt" id="shX" style="width:100%">إلغاء</button></div></div>
+<div class="npov reppop" id="repPop" role="dialog" aria-label="تكرار للحفظ"><div class="npbox">
+  <h3 style="margin:0 0 4px">🔁 تكرار للحفظ</h3><p class="repsub" id="repSub"></p>
+  <div class="repl"><b>من الآية</b><span id="repFrom"></span><b>إلى الآية</b><select id="repTo" aria-label="إلى الآية"></select></div>
+  <div class="repl"><b>عدد التكرار</b><div class="repn" id="repN"><button data-n="2">٢</button><button data-n="3">٣</button><button data-n="5">٥</button><button data-n="7">٧</button><button data-n="10">١٠</button><button data-n="20">٢٠</button></div></div>
+  <div class="repl"><b>طريقة التكرار</b><div class="repm" id="repM"><button data-m="a">كل آية على حدة</button><button data-m="r">المقطع كاملاً</button></div></div>
+  <p class="repnote" id="repNote"></p>
+  <button class="iosbtn" id="repGo" style="width:100%;margin:6px 0 8px">▶ ابدأ التكرار</button><button class="iosbtn alt" id="repX" style="width:100%">إلغاء</button></div></div>
 <div class="tfbox snbox" id="snBox" role="dialog" aria-label="أسماء السورة ووجه تسميتها">
   <div class="tfhead"><b id="snTitle">أسماء السورة</b><button id="snX" aria-label="إغلاق">✕</button></div>
   <div class="tfbody" id="snBody"></div>
@@ -1449,8 +1527,8 @@ body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
 <div class="sheet" id="srSheet">
   <div class="panel srpanel" role="dialog" aria-label="بحث">
     <h2>بحث</h2>
-    <input id="srQ" type="search" placeholder="اكتب كلمة: الكهف، الاستغفار، الكرب، السفر…" autocomplete="off">
-    <div id="srRes"><p class="qmsg">ابحث في الأذكار وأدعية حصن المسلم وأدعية القرآن وأسماء السور.</p></div>
+    <input id="srQ" type="search" placeholder="اكتب كلمة: الصابرين، الاستغفار، الكهف، السفر…" autocomplete="off">
+    <div id="srRes"><p class="qmsg">ابحث بكلمة في آيات القرآن الكريم، والأذكار، وأدعية حصن المسلم، وأسماء السور.</p></div>
     <button class="calclose" id="srClose">إغلاق</button>
   </div>
 </div>
@@ -1469,6 +1547,8 @@ body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
     <div class="setsec"><b class="sett">المظهر</b>
   <div class="fsz"><b>حجم الخط في التطبيق كله</b><div class="fszrow" role="group" aria-label="حجم الخط"><button data-fz="1"><span style="font-size:15px">أ</span>عادي</button><button data-fz="1.12"><span style="font-size:19px">أ</span>كبير</button><button data-fz="1.25"><span style="font-size:23px">أ</span>كبير جداً</button></div><p class="fszprev">سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ</p></div>
   <button class="wakebtn" id="bgOpen"><span class="wk-ic">🖼️</span><span class="wk-tx">تغيير الخلفية</span></button>
+  <button class="wakebtn" id="eldBtn" aria-pressed="false"><span class="wk-ic">👓</span><span class="wk-tx"><b>وضع كبار السن</b><small style="display:block;font-weight:500;font-size:12px;opacity:.8">خط كبير وأزرار أكبر، والشاشة الرئيسية أبسط</small></span><span class="wk-sw"><i></i></span></button>
+  <div class="hmsec"><b>ما يظهر في الشاشة الرئيسية</b><p class="calnote" style="margin:2px 0 6px">أوقف ما لا تحتاجه ليصبح التطبيق أبسط. يمكنك إرجاعه في أي وقت.</p><div id="hmList"></div></div>
     </div>
     <div class="setsec"><b class="sett">الشاشة والتنبيهات</b>
   <button class="wakebtn" id="instBtn" hidden><span class="wk-ic">📲</span><span class="wk-tx">تثبيت التطبيق على الشاشة الرئيسية</span></button>
@@ -1479,17 +1559,17 @@ body:has(#tfBox.on) #asFab,body:has(#snBox.on) #asFab{display:none!important}
     <div class="setsec" id="audSec"><b class="sett">🎧 الاستماع للقرآن بدون إنترنت</b>
       <p class="calnote">حمّل التلاوة مرة واحدة على هاتفك، وبعدها تسمعها من زر «استمع للسورة» في المصحف حتى بدون إنترنت. الحجم كبير، فالأفضل التحميل على الواي فاي، واترك التطبيق مفتوحاً حتى ينتهي، ويمكنك الإيقاف والإكمال لاحقاً.</p>
       <p class="audinfo" id="audInfo"></p>
-      <div class="aud" data-k="sufi"><b>الشيخ عبد الرشيد صوفي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="husm"><b>الشيخ محمود خليل الحصري</b><small>مرتّل · حفص عن عاصم · حوالي ٢٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="ayyub"><b>الشيخ محمد أيوب</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="nufais"><b>الشيخ أحمد النفيس</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٩ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="tablawi"><b>الشيخ محمد محمود الطبلاوي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="mutairi"><b>الشيخ سلمان المطيري</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٩ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="shirzad"><b>الشيخ شيرزاد عبد الرحمن طاهر</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="hudhaifi"><b>الشيخ علي بن عبد الرحمن الحذيفي</b><small>مرتّل · حفص عن عاصم · حوالي ٠٫٩ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="mismail"><b>الشيخ مصطفى إسماعيل</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="banna"><b>الشيخ محمود علي البنا</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٦ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
-      <div class="aud" data-k="afasy"><b>الشيخ مشاري راشد العفاسي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div></div>
+      <div class="aud" data-k="sufi"><b>الشيخ عبد الرشيد صوفي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="husm"><b>الشيخ محمود خليل الحصري</b><small>مرتّل · حفص عن عاصم · حوالي ٢٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="ayyub"><b>الشيخ محمد أيوب</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٣ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="nufais"><b>الشيخ أحمد النفيس</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٩ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="tablawi"><b>الشيخ محمد محمود الطبلاوي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="mutairi"><b>الشيخ سلمان المطيري</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٩ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="shirzad"><b>الشيخ شيرزاد عبد الرحمن طاهر</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="hudhaifi"><b>الشيخ علي بن عبد الرحمن الحذيفي</b><small>مرتّل · حفص عن عاصم · حوالي ٠٫٩ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="mismail"><b>الشيخ مصطفى إسماعيل</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="banna"><b>الشيخ محمود علي البنا</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٦ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
+      <div class="aud" data-k="afasy"><b>الشيخ مشاري راشد العفاسي</b><small>مرتّل · حفص عن عاصم · حوالي ١٫٧ جيجا</small><div class="audbar"><i></i></div><small class="audst"></small><div class="setrow"><button class="iosbtn audgo">📥 تحميل</button><button class="iosbtn alt auddel" hidden>حذف</button></div><button class="audpick">📑 أو اختر سوراً معيّنة للتحميل (جزء عمّ، الكهف، يس…)</button></div>
       <p class="calnote" style="font-size:12px;opacity:.75;margin-top:6px">التلاوات من موقع mp3quran.net، وتلاوة الشيخ سلمان المطيري من archive.org</p>
     </div>
     <div class="setsec"><b class="sett">نسخة احتياطية لبياناتك</b>
@@ -1967,7 +2047,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.49.1';
+var APP_VERSION='1.50.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2561,10 +2641,19 @@ async function getTafsir(s){const k='tf-'+s;let t=await idbGet(k);if(Array.isArr
     if(!d||!d.edition||d.edition.identifier!=='ar.muyassar'||!Array.isArray(d.ayahs)||d.ayahs.length!==VC[s-1])return null;
     t=d.ayahs.map(a=>String(a.text||'').trim());await idbSet(k,t);return t}catch(e){return null}}
 let tfS=0,tfA=0;
-async function showTf(s,a){tfS=s;tfA=a;$('tfTitle').textContent='التفسير الميسّر · '+SN[s-1]+' · الآية '+arN(a);
+let tfK='m';try{tfK=localStorage.getItem('subha-tfk')==='s'?'s':'m'}catch(e){}
+async function getSaadi(s){const k='tfs-'+s;let t=await idbGet(k);if(Array.isArray(t)&&t.length)return t;try{const r=await fetch('tf/saadi/'+s+'.json');t=await r.json();if(Array.isArray(t)&&t.length&&t[0][0]===1){await idbSet(k,t);return t}}catch(e){}return null}
+function tfTabs(){document.querySelectorAll('.tftabs [data-tk]').forEach(b=>{const on=b.dataset.tk===tfK;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('tfSrc').textContent=tfK==='s'?'المصدر: تيسير الكريم الرحمن في تفسير كلام المنان — للشيخ عبد الرحمن بن ناصر السعدي':'المصدر: التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف'}
+async function showTf(s,a){tfS=s;tfA=a;tfTabs();$('tfRng').hidden=true;$('tfTitle').textContent=(tfK==='s'?'تفسير السعدي':'التفسير الميسّر')+' · '+SN[s-1]+' · الآية '+arN(a);
   const Q=await getQuran();$('tfAy').textContent=Q?qfix(Q[s-1][a-1])+' ﴿'+arN(a)+'﴾':'';
   $('tfTx').textContent='جارٍ التحميل…';$('tfBox').classList.add('on');$('tfPrev').disabled=a<=1;$('tfNext').disabled=a>=VC[s-1];
-  const t=await getTafsir(s);if(tfS!==s||tfA!==a)return;
+  if(tfK==='s'){const t=await getSaadi(s);if(tfS!==s||tfA!==a||tfK!=='s')return;
+    if(t){let i=0;for(let j=0;j<t.length;j++)if(t[j][0]<=a)i=j;const a1=t[i][0],a2=(t[i+1]?t[i+1][0]:VC[s-1]+1)-1;if(a2>a1){$('tfRng').textContent='تفسير الآيات '+arN(a1)+'–'+arN(a2)+' معاً';$('tfRng').hidden=false}
+      $('tfTx').innerHTML=esc(t[i][1]).replace(/\{([^}]+)\}/g,'<span class="asbv">﴿$1﴾</span>').replace(/\n+/g,'<br>')}
+    else $('tfTx').textContent=navigator.onLine?'تعذّر تحميل التفسير، حاول مرة أخرى.':'تحميل التفسير أول مرة يحتاج اتصالاً بالإنترنت، وبعدها يعمل بدون إنترنت.';
+    $('tfBox').querySelector('.tfbody').scrollTop=0;asbShow(s,a);
+    document.querySelectorAll('#mText .ay.tfsel').forEach(x=>x.classList.remove('tfsel'));const el=document.querySelector('#mText .ay[data-a="'+a+'"]');if(el&&mS===s){el.classList.add('tfsel');el.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+  const t=await getTafsir(s);if(tfS!==s||tfA!==a||tfK!=='m')return;
   $('tfTx').textContent=t?t[a-1]:(navigator.onLine?'تعذّر تحميل التفسير، حاول مرة أخرى.':'تحميل التفسير أول مرة يحتاج اتصالاً بالإنترنت، وبعدها يعمل بدون إنترنت.');
   $('tfBox').querySelector('.tfbody').scrollTop=0;asbShow(s,a);
   document.querySelectorAll('#mText .ay.tfsel').forEach(x=>x.classList.remove('tfsel'));const el=document.querySelector('#mText .ay[data-a="'+a+'"]');if(el&&mS===s){el.classList.add('tfsel');el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
@@ -3434,10 +3523,10 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
 (function(){const $=id=>document.getElementById(id),hide=()=>$('newPop').classList.remove('on');
   $('npX').onclick=hide;$('npOk').onclick=hide;$('newPop').addEventListener('click',e=>{if(e.target.id==='newPop')hide()});
   $('npGo').onclick=()=>{hide()};
-  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-149','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
-  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-149')||!localStorage.getItem('subha-tour'))return;
+  try{if(!localStorage.getItem('subha-tour')&&!/^#import=/.test(location.hash))localStorage.setItem('subha-seen-150','1')}catch(e){} // المستخدم الجديد لا يرى إعلان التحديث
+  setTimeout(()=>{try{if(localStorage.getItem('subha-seen-150')||!localStorage.getItem('subha-tour'))return;
     if(document.querySelector('.sheet.on,.qsheet.on,#tour.on,#darkOv.on')){return}
-    localStorage.setItem('subha-seen-149','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
+    localStorage.setItem('subha-seen-150','1');localStorage.setItem('subha-new','dark1');$('newPop').classList.add('on')}catch(e){}},3800)})();
 setTimeout(()=>{try{if(localStorage.getItem('subha-new')==='dark1'||!localStorage.getItem('subha-tour'))return;localStorage.setItem('subha-new','dark1');
   ask('🆕 جديد: «الشاشة المعتمة» لتوفير البطارية أثناء التسبيح: الشاشة تصبح سوداء وتسبّح بالضغط في أي مكان عليها. تنبيه: الموبايل لا يكون مقفولاً، وأي لمسة تُحسب. تجد الزر في الإعدادات.',()=>darkOn(),'جرّبه الآن','لاحقاً')}catch(e){}},2500);
 
@@ -3685,8 +3774,8 @@ async function audUI(msg,mk){audInfo();for(const el of document.querySelectorAll
   el.querySelector('.audbar i').style.width=(n/114*100).toFixed(1)+'%';el.classList.toggle('full',n>=114);
   const st=el.querySelector('.audst'),go=el.querySelector('.audgo'),del=el.querySelector('.auddel');
   S.audN=S.audN||{};S.audLost=S.audLost||{};if(!run&&!audDel&&(S.audN[k]||0)>n){S.audLost[k]=S.audN[k];audLog('⚠️ '+k+': كان '+S.audN[k]+' وأصبح '+n)}if(S.audN[k]!==n){S.audN[k]=n;save()}const lost=!run&&S.audLost[k]&&n<114;
-  st.textContent=(mk===k&&msg)?msg:lost?'⚠️ كان محمّل '+arN(S.audLost[k])+' سورة ثم اختفت الملفات، والمتبقي '+arN(n)+'. اضغط «إكمال التحميل»':n>=114?'✓ محمّلة كاملة، جاهزة للاستماع بدون إنترنت':run?'جارٍ التحميل… '+arN(n)+' من ١١٤ سورة':n?'محمّل '+arN(n)+' من ١١٤ سورة':'غير محمّلة';
-  go.hidden=n>=114&&!run;go.textContent=run?'⏸ إيقاف':n?'📥 إكمال التحميل':'📥 تحميل';go.disabled=!!audRun&&!run;
+  st.textContent=(mk===k&&msg)?msg:lost?'⚠️ كان محمّل '+arN(S.audLost[k])+' سورة ثم اختفت الملفات، والمتبقي '+arN(n)+'. اضغط «إكمال التحميل»':n>=114?'✓ محمّلة كاملة، جاهزة للاستماع بدون إنترنت':run?(audRun.sel?'جارٍ تحميل السور المختارة… ':'جارٍ التحميل… ')+arN(n)+' من ١١٤ سورة':n?'محمّل '+arN(n)+' من ١١٤ سورة':'غير محمّلة';
+  go.hidden=n>=114&&!run;go.textContent=run?'⏸ إيقاف':n?'📥 إكمال التحميل':'📥 تحميل';go.disabled=!!audRun&&!run;const pk=el.querySelector('.audpick');if(pk){pk.hidden=n>=114||run;pk.disabled=!!audRun}
   del.hidden=!n||run}}
 /* تحميل الملف على أجزاء صغيرة (٢ ميجا) مع إعادة المحاولة: الملفات الكبيرة كانت تنقطع على الهاتف */
 async function audPart(u,a,b,me){for(let t=0;t<5;t++){if(me.stop)throw new Error('stop');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
@@ -3710,11 +3799,11 @@ let audDel=false;
 let audRetry=0;
 const audWaitNet=async me=>{for(let i=0;i<120&&!navigator.onLine&&!me.stop;i++)await new Promise(z=>setTimeout(z,1000))};
 async function audEst(){try{const e=await navigator.storage.estimate(),pe=await navigator.storage.persisted();return 'دائم='+(pe?'نعم':'لا')+' مستخدم='+(e.usage/1048576|0)+'م متاح='+((e.quota-e.usage)/1073741824).toFixed(1)+'ج'}catch(x){return ''}}
-async function audDl(k,auto){if(audRun)return;if(!navigator.onLine){audUI('لا يوجد اتصال بالإنترنت الآن',k);return}
-  if(!auto)audRetry=0;try{localStorage.setItem('subha-audpend',k)}catch(e){}
+async function audDl(k,auto,sel){if(audRun)return;if(!navigator.onLine){audUI('لا يوجد اتصال بالإنترنت الآن',k);return}
+  if(!auto)audRetry=0;sel=Array.isArray(sel)&&sel.length?sel:null;try{localStorage.setItem('subha-audpend',JSON.stringify({k,sel}))}catch(e){}
   S.audLost=S.audLost||{};delete S.audLost[k];audRun={k,stop:false,user:false};const me=audRun;let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}
   let fail=0,quota=false,lastErr='';const n0=await audCount(k);audLog((auto?'استئناف ':'بدء ')+k+' من '+n0+' · '+await audEst());
-  try{const done=await audDoneSet(k),todo=[];for(let s=1;s<=114;s++)if(!done.has(audU(k,s)))todo.push(s);
+  try{const done=await audDoneSet(k),todo=[];for(let s=1;s<=114;s++)if(!done.has(audU(k,s))&&(!sel||sel.includes(s)))todo.push(s);me.sel=sel;
     audUI();let t=0;
     const work=async()=>{while(todo.length&&!me.stop){const s=todo.shift();
       try{await audFile(k,s,me);try{await getTiming(s,k)}catch(e){}}
@@ -3725,14 +3814,16 @@ async function audDl(k,auto){if(audRun)return;if(!navigator.onLine){audUI('لا 
     await Promise.all([work(),work()])}catch(e){fail++;lastErr=String(e)}
   try{wl&&wl.release()}catch(e){}audRun=null;const n1=await audCount(k);
   audLog('انتهى '+k+': '+n0+' ← '+n1+(fail?' · أخطاء '+fail+' ('+lastErr.slice(0,60)+')':'')+(me.user?' · أوقفه المستخدم':''));
-  if(n1>=114||me.user){try{localStorage.removeItem('subha-audpend')}catch(e){}}
-  else if(!quota&&audRetry<30){audRetry++;audUI('توقف مؤقتاً، سيُستأنف التحميل تلقائياً…',k);setTimeout(()=>{if(!audRun&&navigator.onLine&&document.visibilityState==='visible')audDl(k,1)},6000);return}
-  audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.user?'تم الإيقاف، يمكنك الإكمال في أي وقت':n1<114?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
+  let selDone=false;if(sel){const d2=await audDoneSet(k);selDone=sel.every(x=>d2.has(audU(k,x)))}
+  if(n1>=114||selDone||me.user){try{localStorage.removeItem('subha-audpend')}catch(e){}}
+  else if(!quota&&audRetry<30){audRetry++;audUI('توقف مؤقتاً، سيُستأنف التحميل تلقائياً…',k);setTimeout(()=>{if(!audRun&&navigator.onLine&&document.visibilityState==='visible')audDl(k,1,sel)},6000);return}
+  audUI(quota?'المساحة على الهاتف لا تكفي، افرغ بعض المساحة ثم اضغط «إكمال التحميل»':me.user?'تم الإيقاف، يمكنك الإكمال في أي وقت':selDone?'✓ تم تحميل السور التي اخترتها ('+arN(sel.length)+') — محمّل '+arN(n1)+' من ١١٤':n1<114?'انقطع الاتصال، اضغط «إكمال التحميل» لتكمل من حيث توقفت':'',k)}
 /* استئناف التحميل تلقائياً عند رجوع الإنترنت أو الرجوع للتطبيق */
-(function(){const resume=()=>{let k=null;try{k=localStorage.getItem('subha-audpend')}catch(e){}if(k&&REC[k]&&!audRun&&navigator.onLine&&document.visibilityState==='visible')setTimeout(()=>{if(!audRun)audDl(k,1)},2500)};
+(function(){const resume=()=>{let k=null,sel=null;try{const v=localStorage.getItem('subha-audpend');if(v){if(v[0]==='{'){const o=JSON.parse(v);k=o.k;sel=o.sel}else k=v}}catch(e){}if(k&&REC[k]&&!audRun&&navigator.onLine&&document.visibilityState==='visible')setTimeout(()=>{if(!audRun)audDl(k,1,sel)},2500)};
   addEventListener('online',resume);document.addEventListener('visibilitychange',resume);setTimeout(resume,4000)})();
 document.querySelectorAll('.aud').forEach(el=>{const k=el.dataset.k;
   el.querySelector('.audgo').onclick=()=>{if(audRun&&audRun.k===k){audRun.stop=true;audRun.user=true;el.querySelector('.audgo').textContent='…';return}audDl(k)};
+  el.querySelector('.audpick').onclick=()=>apOpen(k);
   el.querySelector('.auddel').onclick=()=>ask('حذف تلاوة '+REC[k].n+' من الهاتف؟ ستحتاج الإنترنت للاستماع إليها بعد ذلك.',async()=>{audDel=true;try{S.audLost=S.audLost||{};delete S.audLost[k];S.audN=S.audN||{};S.audN[k]=0;save();if(await caches.has(AUDC)){const c=await caches.open(AUDC);for(const r of await c.keys())if(r.url.startsWith(REC[k].u))await c.delete(r)}for(const n of await caches.keys())if(n.startsWith('aud|'+REC[k].u))await caches.delete(n)}catch(e){}try{await aDelPre(REC[k].u)}catch(e){}await audUI();audDel=false},'حذف','إلغاء')});
 
 
@@ -3764,7 +3855,7 @@ try{fzSet(localStorage.getItem('subha-fz')||1)}catch(e){}
 })();
 
 /* بحث موحّد: الأذكار + حصن المسلم + أدعية القرآن + السور */
-(function(){const nz=t=>String(t||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+(function(){let QN=null;const nz=t=>String(t||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A0-9 ]/g,' ').replace(/\s+/g,' ').trim();
   $('srOpen').onclick=()=>{$('srSheet').classList.add('on');setTimeout(()=>$('srQ').focus(),80)};
   $('srClose').onclick=()=>$('srSheet').classList.remove('on');
   let T=0;$('srQ').oninput=()=>{clearTimeout(T);T=setTimeout(run,250)};
@@ -3773,6 +3864,11 @@ try{fzSet(localStorage.getItem('subha-fz')||1)}catch(e){}
     add('السور',SN.map((n,i)=>nz(n).includes(q)?`<button class="sri" data-sr="s" data-v="${i+1}">سورة ${esc(n)}<small>${arN(VC[i])} آية</small></button>`:'').filter(Boolean));
     add('الأذكار',list().filter(x=>nz(x.t).includes(q)).map(x=>`<button class="sri" data-sr="z" data-v="${x.id}">${esc(x.seq?x.t:x.t.slice(0,60))}</button>`));
     try{add('أدعية القرآن',QDUA.filter(d=>nz(SN[d[0]-1]+' '+d[3]+' '+(d[4]||'')).includes(q)).map(d=>`<button class="sri" data-sr="q" data-v="${d[0]}:${d[1]}">${esc(d[4]||('سورة '+SN[d[0]-1]))}<small>سورة ${esc(SN[d[0]-1])} · الآية ${arN(d[1])}</small></button>`))}catch(e){}
+    R.innerHTML=g.join('')+'<p class="qmsg">جارٍ البحث في القرآن الكريم…</p>';
+    try{const Q=await getQuran();if(nz($('srQ').value)!==q)return;if(Q){if(!QN)QN=Q.map(su=>su.map(t=>{const b=nz(t);const a=nz(String(t).replace(/(\S)\u0670/g,'$1ا'));return a===b?b:a+'|'+b}));
+      let hit=[],tot=0;QN.forEach((su,i)=>su.forEach((t,j)=>{if(t.includes(q)){tot++;if(hit.length<40)hit.push([i,j])}}));
+      if(!tot){const qa2=q.replace(/ا/g,'');if(qa2.length>=3)QN.forEach((su,i)=>su.forEach((t,j)=>{if(t.replace(/ا/g,'').includes(qa2)){tot++;if(hit.length<40)hit.push([i,j])}}))}
+      if(tot){g.push(`<p class="srg">آيات القرآن الكريم <small>${arN(tot)} ${tot<=10?'مواضع':'موضعاً'}${tot>40?' — يظهر أول ٤٠':''}</small></p>`+hit.map(([i,j])=>{const tx=qfix(Q[i][j]);return `<button class="sri sra" data-sr="a" data-v="${i+1}:${j+1}"><span class="sraq">${esc(tx.length>140?tx.slice(0,140)+'…':tx)}</span><small>سورة ${esc(SN[i])} · الآية ${arN(j+1)}</small></button>`}).join(''))}}}catch(e){}
     R.innerHTML=g.join('')+'<p class="qmsg">جارٍ البحث في حصن المسلم…</p>';
     let H=null;try{H=await getHisn()}catch(e){}if(nz($('srQ').value)!==q)return;
     if(H){const hs=[];H.forEach((c,k)=>{if(hs.length>=15)return;if(nz(c.t).includes(q)){hs.push(`<button class="sri" data-sr="h" data-v="${k}">${esc(c.t)}</button>`);return}
@@ -3780,6 +3876,7 @@ try{fzSet(localStorage.getItem('subha-fz')||1)}catch(e){}
     R.innerHTML=g.length?g.join(''):'<p class="qmsg">لا توجد نتائج. جرّب كلمة أخرى.</p>'}
   $('srRes').onclick=e=>{const b=e.target.closest('[data-sr]');if(!b)return;const k=b.dataset.sr,v=b.dataset.v;$('srSheet').classList.remove('on');
     setTimeout(()=>{if(k==='s')mOpen(+v);
+      else if(k==='a'){const[sx,ax]=v.split(':').map(Number);mOpen(sx,ax);let n=0;const f=()=>{const el=document.querySelector('#mText .ay[data-a="'+ax+'"]');if(el&&mS===sx){el.classList.add('srflash');el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('srflash'),4000)}else if(n++<20)setTimeout(f,200)};setTimeout(f,300)}
       else if(k==='z'){S.cur=v;S.picked=1;S.pickedDay=dayKey();save();kbText='';kbArm=true;render();setTimeout(()=>$('zikr').scrollIntoView({behavior:'smooth',block:'center'}),100)}
       else if(k==='h'){dTab('h');setTimeout(()=>hShow('ch',+v),60)}
       else if(k==='q'){dTab('q');const[sx,ax]=v.split(':');let n=0;const f=()=>{const el=document.querySelector(`.qdr[data-qs="${sx}"][data-qa="${ax}"]`);if(el){(el.closest('.qdu')||el).scrollIntoView({block:'start'})}else if(n++<20)setTimeout(f,250)};setTimeout(f,300)}},40)};
@@ -3796,7 +3893,7 @@ function showWelcome(){const W=$('welc');if(!W)return;W.classList.add('on');
 /* ===== تمرير تلقائي للمصحف: الصفحة تتحرك بهدوء والمستخدم يتحكم في السرعة ===== */
 (function(){const M=$('mSheet'),B=$('asBar');let on=false,run=false,lv=3,raf=0,last=0,acc=0,hold=0,wl=null;
   try{lv=Math.min(10,Math.max(1,+localStorage.getItem('subha-asp')||3))}catch(e){}
-  const OV=['tfBox','snBox','mAct'],ovl=()=>OV.some(x=>{const e=$(x);return e&&e.classList.contains('on')});
+  const OV=['tfBox','snBox','mAct','shPick','repPop'],ovl=()=>OV.some(x=>{const e=$(x);return e&&e.classList.contains('on')});
   const pxs=()=>(3+lv*4)*(typeof qSize==='number'?qSize:1);
   const fab=()=>{$('asFab').hidden=on||!M.classList.contains('on')||mView!=='read'||M.scrollTop<250};
   M.addEventListener('scroll',fab,{passive:true});
@@ -3909,7 +4006,123 @@ $('snX').onclick=()=>$('snBox').classList.remove('on');
 $('mBody').addEventListener('click',e=>{const h=e.target.closest('.shead[data-sn]');if(h){e.stopPropagation();snShow(+h.dataset.sn)}});
 $('mBody').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const h=e.target.closest('.shead[data-sn]');if(h)snShow(+h.dataset.sn)});
 
-window.audUI=audUI;window.mShow=mShow;window.snShow=snShow;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
+/* اختيار سور معيّنة للتحميل بدل الشيخ كله */
+const APRE=[['جزء عمّ',(()=>{const a=[];for(let i=78;i<=114;i++)a.push(i);return a})()],['جزء تبارك',[67,68,69,70,71,72,73,74,75,76,77]],['الكهف · يس · الملك · الواقعة · الرحمن · السجدة',[18,36,67,56,55,32]],['البقرة وآل عمران',[2,3]],['المفصّل (من ق إلى الناس)',(()=>{const a=[];for(let i=50;i<=114;i++)a.push(i);return a})()]];
+let apK=null,apSel=new Set(),apHave=new Set();
+async function apOpen(k){apK=k;apSel=new Set();$('apTitle').textContent='اختر السور · '+REC[k].n;const d=await audDoneSet(k);apHave=new Set();for(let s=1;s<=114;s++)if(d.has(audU(k,s)))apHave.add(s);
+  $('apPre').innerHTML=APRE.map((p,i)=>`<button class="apchip" data-ap="${i}">${p[0]}</button>`).join('');
+  $('apList').innerHTML=SN.map((n,i)=>`<label class="aprow${apHave.has(i+1)?' have':''}"><input type="checkbox" data-s="${i+1}" ${apHave.has(i+1)?'checked disabled':''}><span class="apn">${arN(i+1)}. ${esc(n)}</span><small>${apHave.has(i+1)?'✓ محمّلة':arN(VC[i])+' آية'}</small></label>`).join('');
+  apUpd();$('apSheet').classList.add('on')}
+function apUpd(){document.querySelectorAll('#apList input[data-s]').forEach(c=>{const s=+c.dataset.s;if(!apHave.has(s))c.checked=apSel.has(s)});
+  document.querySelectorAll('#apPre .apchip').forEach(b=>{const L=APRE[+b.dataset.ap][1].filter(x=>!apHave.has(x));b.classList.toggle('on',L.length>0&&L.every(x=>apSel.has(x)));b.classList.toggle('done',!L.length)});
+  const n=apSel.size;$('apGo').disabled=!n||!!audRun;$('apGo').textContent=n?'📥 تحميل '+arN(n)+(n===1?' سورة':n<=10?' سور':' سورة'):'📥 تحميل'}
+$('apPre').onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;const L=APRE[+b.dataset.ap][1].filter(x=>!apHave.has(x));const all=L.every(x=>apSel.has(x));L.forEach(x=>all?apSel.delete(x):apSel.add(x));apUpd()};
+$('apList').onchange=e=>{const c=e.target.closest('input[data-s]');if(!c)return;const s=+c.dataset.s;c.checked?apSel.add(s):apSel.delete(s);apUpd()};
+$('apClr').onclick=()=>{apSel.clear();apUpd()};
+$('apX').onclick=()=>$('apSheet').classList.remove('on');
+$('apGo').onclick=()=>{if(!apSel.size||audRun)return;const sel=[...apSel].sort((a,b)=>a-b),k=apK;$('apSheet').classList.remove('on');audDl(k,0,sel)};
+
+document.querySelector('.tftabs').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b||b.dataset.tk===tfK)return;tfK=b.dataset.tk;try{localStorage.setItem('subha-tfk',tfK)}catch(x){}if(tfS)showTf(tfS,tfA)});
+
+/* ===== مشاركة الآية كصورة (مع سبب النزول اختيارياً) ===== */
+async function ayahImage(s,a,asb){const Q=await getQuran();const ay=qfix(Q[s-1][a-1])+' ﴿'+arN(a)+'﴾';
+  try{await Promise.all([document.fonts.load('700 60px Amiri'),document.fonts.load('400 60px "KFGQPC Hafs"'),document.fonts.load('700 40px "Reem Kufi"'),document.fonts.load('600 30px "IBM Plex Sans Arabic"')])}catch(e){}
+  const W=1080,mc=document.createElement('canvas').getContext('2d');mc.direction='rtl';
+  const wrap=(t,font,maxW)=>{mc.font=font;const out=[];String(t).split(/\n+/).forEach(par=>{let line='';par.split(/\s+/).forEach(w=>{const tt=line?line+' '+w:w;if(mc.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt});if(line)out.push(line)});return out};
+  const maxW=W-260;let afs=asb?62:84,al;for(;afs>=40;afs-=2){al=wrap(ay,`400 ${afs}px "KFGQPC Hafs","Amiri Quran",serif`,maxW);if(al.length*afs*1.85<=(asb?560:900))break}
+  const ah=al.length*afs*1.85;let bl=[],bfs=33,bh=0,bref='';
+  if(asb)await asbLoad();if(asb&&!(ASB_AT&&ASB_AT[s+':'+a]))asb=0;
+  if(asb){const L=ASB_AT[s+':'+a]||[];const e=ASBD[L[0]];bref='سبب النزول · '+(e[1]===e[2]?'الآية '+arN(e[1]):'الآيات '+arN(e[1])+'–'+arN(e[2]));
+    const txt=e[4].join('\n').replace(/[{}]/g,m=>m==='{'?'﴿':'﴾').replace(/"/g,'');bl=wrap(txt,`400 ${bfs}px Amiri,serif`,maxW-20);const MX=16;if(bl.length>MX){bl=bl.slice(0,MX);bl[MX-1]=bl[MX-1]+' …'}bh=64+bl.length*bfs*1.75+56}
+  const cy0=150,ch=asb?Math.max(620,90+ah+30+bh+80):Math.max(930,120+ah+110),H=cy0+ch+290;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';x.textAlign='center';
+  let g=x.createRadialGradient(W/2,H*.42,80,W/2,H*.5,H*.85);g.addColorStop(0,'#7a3a1c');g.addColorStop(.55,'#4a200f');g.addColorStop(1,'#1f0d05');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalAlpha=.13;x.strokeStyle='#e9c46a';x.lineWidth=2.5;for(let yy=60;yy<H;yy+=120)for(let xx=60;xx<W;xx+=120){x.beginPath();for(let k=0;k<8;k++){const an=k*Math.PI/4,r=k%2?18:34;x.lineTo(xx+r*Math.cos(an),yy+r*Math.sin(an))}x.closePath();x.stroke()}x.globalAlpha=1;
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const cx0=70,cw=W-140;
+  x.save();x.shadowColor='#000c';x.shadowBlur=60;x.shadowOffsetY=34;rr(cx0,cy0+14,cw,ch,46);x.fillStyle='#5a3414';x.fill();x.restore();
+  for(let k=14;k>0;k-=2){rr(cx0,cy0+k,cw,ch,46);x.fillStyle=k>8?'#7a4c1f':'#a8742f';x.fill()}
+  let gg=x.createLinearGradient(cx0,cy0,cx0+cw,cy0+ch);gg.addColorStop(0,'#fbe6a2');gg.addColorStop(.35,'#d4a442');gg.addColorStop(.65,'#f6d77f');gg.addColorStop(1,'#a87422');rr(cx0,cy0,cw,ch,46);x.fillStyle=gg;x.fill();
+  let fg=x.createLinearGradient(0,cy0,0,cy0+ch);fg.addColorStop(0,'#fffdf5');fg.addColorStop(1,'#f1dfbb');rr(cx0+12,cy0+12,cw-24,ch-24,36);x.fillStyle=fg;x.fill();
+  x.lineWidth=3;x.strokeStyle='#b8862b';rr(cx0+30,cy0+30,cw-60,ch-60,26);x.stroke();x.lineWidth=1.5;x.strokeStyle='#14513d';rr(cx0+40,cy0+40,cw-80,ch-80,20);x.stroke();
+  [[cx0+40,cy0+40],[cx0+cw-40,cy0+40],[cx0+40,cy0+ch-40],[cx0+cw-40,cy0+ch-40]].forEach(([px,py])=>{x.save();x.translate(px,py);x.rotate(Math.PI/4);x.fillStyle='#14513d';x.fillRect(-11,-11,22,22);x.fillStyle='#e9c46a';x.fillRect(-6,-6,12,12);x.restore()});
+  x.save();x.shadowColor='#000';x.shadowBlur=10;x.shadowOffsetY=3;let hg=x.createLinearGradient(0,60,0,110);hg.addColorStop(0,'#fff1c1');hg.addColorStop(1,'#e2b24f');x.fillStyle=hg;x.font='700 56px "Reem Kufi","IBM Plex Sans Arabic",sans-serif';x.fillText('سورة '+SN[s-1]+' · الآية '+arN(a),W/2,104);x.restore();
+  let y=cy0+90;x.fillStyle='#3b2008';x.font=`400 ${afs}px "KFGQPC Hafs","Amiri Quran",serif`;const aTop=asb?y:cy0+(ch-ah)/2;al.forEach((l,i)=>x.fillText(l,W/2,aTop+afs*1.1+i*afs*1.85));y=aTop+ah+30;
+  if(asb){x.fillStyle='#fff3d6';rr(cx0+60,y,cw-120,bh,24);x.fill();x.lineWidth=2;x.strokeStyle='#c99a4a';rr(cx0+60,y,cw-120,bh,24);x.stroke();
+    x.font='700 30px "IBM Plex Sans Arabic",sans-serif';const bw=x.measureText(bref).width+60;x.fillStyle='#7a4a10';rr(W/2-bw/2,y-24,bw,50,25);x.fill();x.fillStyle='#fff';x.fillText(bref,W/2,y+10);
+    x.fillStyle='#2b1d10';x.font=`400 ${bfs}px Amiri,serif`;bl.forEach((l,i)=>x.fillText(l,W/2,y+80+i*bfs*1.75));
+    x.fillStyle='#7a5a2a';x.font='600 23px "IBM Plex Sans Arabic",sans-serif';x.fillText('المصدر: الصحيح المسند من أسباب النزول — للشيخ مقبل الوادعي',W/2,y+bh-22)}
+  try{const ic=new Image();ic.src='icon-192.png';await ic.decode();x.save();rr(W/2-60,cy0+ch+40,120,120,28);x.clip();x.drawImage(ic,W/2-60,cy0+ch+40,120,120);x.restore()}catch(e){}
+  x.fillStyle='#f6d77f';x.font='700 40px "Reem Kufi","IBM Plex Sans Arabic",sans-serif';x.fillText('سبحة المسلم الجامعة',W/2,cy0+ch+205);
+  x.direction='ltr';x.fillStyle='#e9d3a6';x.font='600 26px "IBM Plex Sans Arabic",sans-serif';x.fillText(SHARE_URL.replace('https://',''),W/2,cy0+ch+248);
+  return await new Promise(r=>c.toBlob(r,'image/png'))}
+let shSA=null;
+async function ayShare(s,a,asb){try{const blob=await memoImg('ay|'+s+'|'+a+'|'+(asb?1:0),()=>ayahImage(s,a,asb));await shareFile(blob,'آية-'+SN[s-1]+'-'+a+'.png','﴿'+SN[s-1]+' · '+arN(a)+'﴾\n📿 سبحة المسلم الجامعة\n'+SHARE_URL)}catch(e){}}
+$('mShImg').onclick=async()=>{if(!mSel)return;const s=mS,a=+mSel.dataset.a;hideAct();let has=false;try{if(await asbLoad())has=!!ASB_AT[s+':'+a]}catch(e){}
+  if(has){shSA=[s,a];$('shPick').classList.add('on');memoImg('ay|'+s+'|'+a+'|0',()=>ayahImage(s,a,0)).catch(()=>{});memoImg('ay|'+s+'|'+a+'|1',()=>ayahImage(s,a,1)).catch(()=>{})}else ayShare(s,a,0)};
+$('shOnly').onclick=()=>{$('shPick').classList.remove('on');if(shSA)ayShare(shSA[0],shSA[1],0)};
+$('shAsb').onclick=()=>{$('shPick').classList.remove('on');if(shSA)ayShare(shSA[0],shSA[1],1)};
+$('shX').onclick=()=>$('shPick').classList.remove('on');
+window.ayahImage=ayahImage;
+
+/* ===== تكرار الآية/المقطع للحفظ ===== */
+let qpRep=null,repSA=null,repN=3,repMode='a';try{const o=JSON.parse(localStorage.getItem('subha-rep')||'{}');if(o.n)repN=o.n;if(o.m)repMode=o.m}catch(e){}
+function repUI(){document.querySelectorAll('#repN [data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===repN));document.querySelectorAll('#repM [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===repMode));
+  const a1=repSA[1],a2=+$('repTo').value,one=a1===a2;$('repM').parentElement.style.display=one?'none':'';
+  $('repNote').textContent=one?'تُكرَّر الآية '+arN(repN)+' مرات ثم يتوقف.':repMode==='a'?'كل آية تُكرَّر '+arN(repN)+' مرات، ثم ينتقل للتي بعدها حتى الآية '+arN(a2)+'.':'تُقرأ الآيات من '+arN(a1)+' إلى '+arN(a2)+' كاملة، ويُعاد المقطع '+arN(repN)+' مرات.'}
+$('mRep').onclick=()=>{if(!mSel)return;const s=mS,a=+mSel.dataset.a;hideAct();repSA=[s,a];
+  $('repSub').textContent='سورة '+SN[s-1]+' · بصوت '+REC[recCur()].n;$('repFrom').textContent=arN(a);
+  let o='';for(let i=a;i<=Math.min(VC[s-1],a+30);i++)o+=`<option value="${i}">${arN(i)}</option>`;$('repTo').innerHTML=o;$('repTo').value=a;
+  const r=recCur(),ok=r!=='husary'&&!!REC[r].rd;$('repGo').disabled=!ok;if(!ok){$('repNote').textContent='';repUI();$('repNote').textContent='التكرار يعمل مع القرّاء الذين تظهر معهم الآية مظلّلة أثناء التلاوة. اختر قارئاً آخر من «بصوت الشيخ…» في أعلى السورة.'}else repUI();
+  $('repPop').classList.add('on')};
+$('repN').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;repN=+b.dataset.n;repUI()};
+$('repM').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;repMode=b.dataset.m;repUI()};
+$('repTo').onchange=repUI;$('repX').onclick=()=>$('repPop').classList.remove('on');
+function repLbl(){if(!qpRep){$('qpRep').hidden=true;return}const q=qpRep,k=q.n-q.left+1;$('qpRep').hidden=false;
+  $('qpRepT').textContent=(q.mode==='a'||q.a1===q.a2?'🔁 الآية '+arN(q.ca):'🔁 الآيات '+arN(q.a1)+'–'+arN(q.a2))+' · المرة '+arN(Math.min(k,q.n))+' من '+arN(q.n)}
+function repStop(msg){qpRep=null;clearInterval(repT);repT=0;repLbl();if(msg)try{$('qpInfo').textContent=msg}catch(e){}}
+let repT=0;
+function repTick(){const q=qpRep;if(!q)return;if(qpS!==q.s||qpMode!=='s'){repStop();return}if(!qpTm||qa.paused)return;
+  const T=a=>qpTm.find(y=>y.a===a);const unitEnd=T(q.mode==='a'?q.ca:q.a2),unitSt=T(q.mode==='a'?q.ca:q.a1);if(!unitEnd||!unitSt)return;
+  const t=qa.currentTime*1000;if(t<unitEnd.en-60)return;
+  if(q.left>1){q.left--;qa.currentTime=unitSt.st/1000;repLbl();return}
+  if(q.mode==='a'&&q.ca<q.a2){q.ca++;q.left=q.n;const nx=T(q.ca);if(nx&&Math.abs(qa.currentTime*1000-nx.st)>400)qa.currentTime=nx.st/1000;repLbl();return}
+  qpUserPause=true;qa.pause();repStop('✓ انتهى التكرار — بارك الله في حفظك')}
+$('repGo').onclick=()=>{const[s,a1]=repSA,a2=+$('repTo').value;$('repPop').classList.remove('on');try{localStorage.setItem('subha-rep',JSON.stringify({n:repN,m:repMode}))}catch(e){}
+  qpPlay(s,a1);qpRep={s,a1,a2,n:repN,mode:a1===a2?'a':repMode,ca:a1,left:repN};repLbl();clearInterval(repT);repT=setInterval(repTick,80)};
+$('qpRepX').onclick=()=>repStop();
+qa.addEventListener('emptied',()=>{if(qpRep&&!qa.getAttribute('src'))repStop()});
+
+/* ===== كمّل من حيث وقفت (القراءة والاستماع) ===== */
+(function(){let T=0;const M=$('mSheet');
+  M.addEventListener('scroll',()=>{if(T)return;T=setTimeout(()=>{T=0;if(!M.classList.contains('on')||mView!=='read'||!mS)return;let a=0;for(const el of document.querySelectorAll('#mText .ay')){const r=el.getBoundingClientRect();if(r.bottom>110){a=+el.dataset.a;break}}
+    if(a){S.mLast={s:mS,a,d:Date.now()};save()}},1500)},{passive:true});
+  function contRender(){const C=$('contCard');if(!C)return;let qp=null;try{qp=JSON.parse(localStorage.getItem('subha-qp')||'null')}catch(e){}
+    const rb=S.rbm,ml=S.mLast;let rd=null;if(rb&&ml)rd=(ml.d||0)>(rb.d||0)?ml:rb;else rd=rb||ml;
+    const playing=qa.getAttribute('src')&&!qa.paused;let h='';
+    if(rd&&rd.s)h+=`<button class="contb" data-ct="r"><span class="cti">📖</span><span><b>كمّل القراءة</b><small>سورة ${esc(SN[rd.s-1])} · الآية ${arN(rd.a||1)}</small></span><span class="ctg">‹</span></button>`;
+    if(qp&&qp.s&&!playing)h+=`<button class="contb" data-ct="l"><span class="cti">🎧</span><span><b>كمّل الاستماع</b><small>سورة ${esc(SN[qp.s-1])}${REC[qp.r]?' · '+esc(REC[qp.r].a):''}</small></span><span class="ctg">‹</span></button>`;
+    C.innerHTML=h;C.hidden=!h}
+  $('contCard').onclick=e=>{const b=e.target.closest('[data-ct]');if(!b)return;
+    if(b.dataset.ct==='r'){const rb=S.rbm,ml=S.mLast;const rd=rb&&ml?((ml.d||0)>(rb.d||0)?ml:rb):(rb||ml);if(rd){mOpen(rd.s,rd.a>1?rd.a:undefined);let n=0;const f=()=>{const el=document.querySelector('#mText .ay[data-a="'+rd.a+'"]');if(el&&mS===rd.s){el.scrollIntoView({block:'center'});el.classList.add('srflash');setTimeout(()=>el.classList.remove('srflash'),2500)}else if(n++<20)setTimeout(f,200)};setTimeout(f,300)}}
+    else{let qp=null;try{qp=JSON.parse(localStorage.getItem('subha-qp')||'null')}catch(x){}if(!qp)return;
+      if(qa.getAttribute('src')&&qpS===qp.s){qpUserPause=false;qa.play().catch(()=>{})}else{if(REC[qp.r])S.rec=qp.r;qpPlay(qp.s,undefined,{t:qp.mode==='s'?qp.t:0,ha:qp.mode==='h'?qp.ha:null})}setTimeout(contRender,800)}};
+  new MutationObserver(contRender).observe(M,{attributes:true,attributeFilter:['class']});
+  qa.addEventListener('play',contRender);qa.addEventListener('pause',()=>setTimeout(contRender,400));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)contRender()});
+  window.contRender=contRender;setTimeout(contRender,1500)})();
+/* ===== ترتيب الشاشة الرئيسية + وضع كبار السن ===== */
+(function(){const HM=[['contCard','كمّل من حيث وقفت'],['clock','مواقيت الصلاة'],['rems','ورد اليوم'],['dcCard','بطاقة اليوم'],['plans','خطط ورد القرآن والتسبيح'],['tsec','اختيار عدد التسبيح']];
+  const ELD_HIDE=['dcCard','plans','tsec'];let st=document.getElementById('hmStyle');if(!st){st=document.createElement('style');st.id='hmStyle';document.head.appendChild(st)}
+  function apply(){const H=S.hmHide||[];st.textContent=H.map(id=>'#'+id+'{display:none!important}').join('');document.body.classList.toggle('eld',!!S.eld);
+    $('eldBtn').setAttribute('aria-pressed',!!S.eld);
+    $('hmList').innerHTML=HM.map(([id,n])=>`<button class="wakebtn hmrow" data-hm="${id}" aria-pressed="${!H.includes(id)}"><span class="wk-tx">${n}</span><span class="wk-sw"><i></i></span></button>`).join('')}
+  $('hmList').onclick=e=>{const b=e.target.closest('[data-hm]');if(!b)return;const id=b.dataset.hm;S.hmHide=S.hmHide||[];const i=S.hmHide.indexOf(id);i>=0?S.hmHide.splice(i,1):S.hmHide.push(id);save();apply()};
+  $('eldBtn').onclick=()=>{S.eld=!S.eld;if(S.eld){S.eldPrev={fz:localStorage.getItem('subha-fz')||'1',hide:(S.hmHide||[]).slice()};S.hmHide=[...new Set([...(S.hmHide||[]),...ELD_HIDE])];fzSet(1.25)}
+    else{const p=S.eldPrev||{};S.hmHide=p.hide||[];fzSet(+p.fz||1);delete S.eldPrev}save();apply()};
+  apply()})();
+
+window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;window.snShow=snShow;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
 }
 
@@ -3917,7 +4130,7 @@ window.audUI=audUI;window.mShow=mShow;window.snShow=snShow;window.audDl=audDl;wi
 (function(){
   const $=i=>document.getElementById(i);
   const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv','asDet','zoomV'].forEach(i=>{const e=$(i);if(e)els.push(e)});
-  const X={sheet:'close',mAct:'mActX',tfBox:'tfX',snBox:'snX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX',zoomV:'zvX',instPop:'ipNo'};
+  const X={sheet:'close',mAct:'mActX',tfBox:'tfX',snBox:'snX',apSheet:'apX',shPick:'shX',repPop:'repX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX',zoomV:'zvX',instPop:'ipNo'};
   let stack=[],depth=0,skip=0;
   const isOn=e=>e.classList.contains('on');
   function closeEl(e){const id=X[e.id]||e.id.replace(/Sheet$/,'Close');const b=$(id);if(b&&b!==e)b.click();if(isOn(e))e.classList.remove('on')}
