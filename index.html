@@ -2053,7 +2053,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.50.2';
+var APP_VERSION='1.51.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3902,17 +3902,19 @@ function showWelcome(){const W=$('welc');if(!W)return;W.classList.add('on');
   $('wDone').onclick=()=>{W.classList.remove('on');try{localStorage.setItem('subha-tour','1')}catch(e){}}}
 
 /* ===== تمرير تلقائي للمصحف: الصفحة تتحرك بهدوء والمستخدم يتحكم في السرعة ===== */
-(function(){const M=$('mSheet'),B=$('asBar');let on=false,run=false,lv=3,raf=0,last=0,acc=0,hold=0,wl=null;
+(function(){const MS=$('mSheet'),B=$('asBar'),TG=[MS,$('qdSheet'),$('hSheet')].filter(Boolean);let M=MS,on=false,run=false,lv=3,raf=0,last=0,acc=0,hold=0,wl=null;
   try{lv=Math.min(10,Math.max(1,+localStorage.getItem('subha-asp')||3))}catch(e){}
   const OV=['tfBox','snBox','mAct','shPick','repPop'],ovl=()=>OV.some(x=>{const e=$(x);return e&&e.classList.contains('on')});
-  const pxs=()=>(3+lv*4)*(typeof qSize==='number'?qSize:1);
-  const fab=()=>{$('asFab').hidden=on||!M.classList.contains('on')||mView!=='read'||M.scrollTop<250};
-  M.addEventListener('scroll',fab,{passive:true});
-  $('asFab').onclick=()=>play();
+  const okT=t=>t&&t.classList.contains('on')&&(t!==MS||mView==='read');
+  const cur=()=>{if(okT(MS))return MS;for(const t of TG)if(t!==MS&&okT(t))return t;return null};
+  const pxs=()=>(3+lv*4)*(M===MS&&typeof qSize==='number'?qSize:1);
+  const fab=()=>{const t=cur();$('asFab').hidden=on||!t||t.scrollTop<250};
+  TG.forEach(t=>t.addEventListener('scroll',fab,{passive:true}));
+  $('asFab').onclick=()=>{const t=cur();if(t){M=t;play()}};
   const ui=()=>{fab();$('asV').textContent=arN(lv);$('asPP').innerHTML=run?'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';$('asPP').setAttribute('aria-label',run?'إيقاف مؤقت':'متابعة');B.hidden=!on||ovl()};
   const wake=async()=>{try{if(run&&!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}};
   const unwake=()=>{try{wl&&wl.release()}catch(e){}wl=null};
-  function step(t){raf=0;if(!on||!run)return;if(!M.classList.contains('on')||mView!=='read'){stop();return}
+  function step(t){raf=0;if(!on||!run)return;if(!okT(M)){stop();return}
     const dt=last?Math.min(100,t-last):16;last=t;
     if(Date.now()>hold){acc+=pxs()*dt/1000;const d=Math.floor(acc);if(d>=1){acc-=d;M.scrollTop+=d}
       if(M.scrollTop+M.clientHeight>=M.scrollHeight-2){run=false;ui();unwake();return}}
@@ -3920,17 +3922,17 @@ function showWelcome(){const W=$('welc');if(!W)return;W.classList.add('on');
   function play(){if(!on)on=true;run=true;last=0;acc=0;ui();wake();if(!raf)raf=requestAnimationFrame(step)}
   function pause(){run=false;ui();unwake()}
   function stop(){on=false;run=false;if(raf)cancelAnimationFrame(raf);raf=0;ui();unwake()}
-  $('asGo').onclick=()=>{$('mFontPop').hidden=true;$('mFontBtn').setAttribute('aria-expanded',false);play()};
+  $('asGo').onclick=()=>{M=MS;$('mFontPop').hidden=true;$('mFontBtn').setAttribute('aria-expanded',false);play()};
   $('asPP').onclick=()=>run?pause():play();
   $('asX').onclick=stop;
   const sp=d=>{lv=Math.min(10,Math.max(1,lv+d));try{localStorage.setItem('subha-asp',lv)}catch(e){}ui()};
   $('asM').onclick=()=>sp(-1);$('asP').onclick=()=>sp(1);
   // لمس الصفحة يوقف الحركة مؤقتاً ثم تكمل بعد رفع الإصبع
-  M.addEventListener('touchstart',()=>{if(run)hold=Date.now()+1e9},{passive:true});
-  M.addEventListener('touchend',()=>{if(run)hold=Date.now()+1200},{passive:true});
-  M.addEventListener('wheel',()=>{if(run)hold=Date.now()+1200},{passive:true});
+  TG.forEach(t=>{t.addEventListener('touchstart',()=>{if(run&&t===M)hold=Date.now()+1e9},{passive:true});
+  t.addEventListener('touchend',()=>{if(run&&t===M)hold=Date.now()+1200},{passive:true});
+  t.addEventListener('wheel',()=>{if(run&&t===M)hold=Date.now()+1200},{passive:true})});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)pause()});
-  new MutationObserver(()=>{if(on&&!M.classList.contains('on'))stop();fab()}).observe(M,{attributes:true,attributeFilter:['class']});
+  const tmo=new MutationObserver(()=>{if(on&&!M.classList.contains('on'))stop();fab()});TG.forEach(t=>tmo.observe(t,{attributes:true,attributeFilter:['class']}));
   // عند فتح التفسير/سبب النزول/أسماء السورة/قائمة الآية: يتوقف التمرير ويختفي شريطه، ويرجع الشريط عند الإغلاق
   const ovMO=new MutationObserver(()=>{if(ovl()&&run)pause();ui()});OV.forEach(x=>{const e=$(x);if(e)ovMO.observe(e,{attributes:true,attributeFilter:['class']})});
   window.asStop=stop;ui()})();
