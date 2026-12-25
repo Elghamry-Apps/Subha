@@ -1960,8 +1960,8 @@ function tap(){
   const it=item(),I0=info(),c=cnt();
   const max=target(it);
   if(it.seq&&max&&c>=max&&skL(S.cur).length){const id=S.cur,sk=S.skip[id];S.mkc=S.mkc||{};let m=(S.mkc[id]||0)+1,big=false;S.all++;S.today++;histAdd(1);
-    if(m>=sk[0][1]){sk.shift();m=0;big=true;if(!sk.length)seqFinish(id,max)}
-    S.mkc[id]=m;if(S.day!==dayKey()){S.day=dayKey();S.today=1}if(Date.now()-preBuzz>700)buzz(big?[80,60,140]:15);preBuzz=0;tick(big);save();render(true);return}
+    let lng=false;if(m>=sk[0][1]){lng=sk[0][1]>=10;sk.shift();m=0;big=true;if(!sk.length)seqFinish(id,max)}
+    S.mkc[id]=m;if(S.day!==dayKey()){S.day=dayKey();S.today=1}if(lng){buzz(LONGBZ);window.__lastLong=Date.now()}else if(Date.now()-preBuzz>700)buzz(big?[80,60,140]:15);preBuzz=0;tick(big);save();render(true);return}
   if(max&&c>=max&&it.seq){S.counts[S.cur]=0;save();render(false);buzz(20);return} // الأذكار المتتابعة: تبدأ من جديد
   // الذكر المفرد: بعد بلوغ العدد يستمر العدّ (١٠١، ١٠٢…) زيادةً على العدد المحدّد
   S.counts[S.cur]=c+1;S.all++;S.today++;histAdd(1);
@@ -1978,9 +1978,12 @@ function tap(){
   else if(it.seq&&I.stage!==I0.stage)big=true;
   else if(!it.seq&&!max&&nc%N===0)big=true;
   else if(!it.seq&&max>N&&nc%N===0)big=true;
-  if(Date.now()-preBuzz>700)buzz(big?[80,60,140]:15);preBuzz=0;tick(big);
+  // ذكر متتابع طويل (١٠ مرات فأكثر، مثل ١٠٠): عند اكتماله اهتزاز قوي طويل قبل الانتقال لما بعده
+  const lng=it.seq&&I0.stage>=0&&I0.n>=10&&I0.local+1>=I0.n;
+  if(lng){buzz(LONGBZ);window.__lastLong=Date.now()}else if(Date.now()-preBuzz>700)buzz(big?[80,60,140]:15);preBuzz=0;tick(big);
   save();render(true);
 }
+const LONGBZ=[500,150,500,150,500];
 
 function seqFinish(id,max,noTimer){S.rounds[id]=(S.rounds[id]||0)+1;if(id==='am'||id==='pm')adDone(id);if(id==='sl'){try{S.slDone=mulkCredit(new Date());mulkCheck()}catch(e){}}if(id==='pm'){S.pmDone=dayKey();setTimeout(()=>{try{clockTick()}catch(e){}},50)}
   if(!noTimer&&item().seq)setTimeout(()=>{try{if(S.cur===id&&cnt()>=max&&!skL(id).length){S.counts[id]=0;S.mkc&&(S.mkc[id]=0);save();render(false)}}catch(e){}},2500)}
@@ -2038,7 +2041,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.50.1';
+var APP_VERSION='1.50.2';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3506,6 +3509,8 @@ $('darkGo').onclick=darkOn;$('zDark').onclick=darkOn;
     const w=wirdItems().find(x=>x.id===id0),d1=(S.dayc||{})[id0]||0;if(w&&d0<w.t&&d1>=w.t){dkAsk(w);return}
     // اكتمال عدد الذكر في الشاشة المعتمة: اهتزاز قوي طويل + علامة واضحة، حتى لا ينتقل لذكر آخر وهو لا يدري
     try{const c1=S.counts[id0]||0;const hit=mx0&&(it0.seq?(c0<mx0&&c1>=mx0):(c1>c0&&c1%mx0===0));
+      const hitL=!hit&&it0.seq&&window.__lastLong&&Date.now()-window.__lastLong<300;
+      if(hitL){const D=$('dkDone');D.textContent='✓ اكتمل هذا الذكر';D.classList.remove('on');void D.offsetWidth;D.classList.add('on');clearTimeout(dkDoneT);dkDoneT=setTimeout(()=>D.classList.remove('on'),3500)}
       if(hit){vibAny([600,150,600,150,600]);const D=$('dkDone');D.textContent='✓ اكتمل العدد'+(it0.seq?'':' '+arN(c1));D.classList.remove('on');void D.offsetWidth;D.classList.add('on');clearTimeout(dkDoneT);dkDoneT=setTimeout(()=>D.classList.remove('on'),4500)}}catch(x){}});
   /* آيفون قد يلغي المؤشر أثناء الضغط المطوّل؛ نُبقي مؤقت الخروج حتى يرفع المستخدم إصبعه فعلاً */
   o.addEventListener('pointercancel',()=>{down=0});
