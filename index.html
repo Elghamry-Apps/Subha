@@ -2053,7 +2053,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.51.0';
+var APP_VERSION='1.51.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3146,16 +3146,16 @@ async function qdShow(){
       for(let i=0;i<W.length&&st<0;i++){let ok=true;for(let q=0;q<kw.length;q++){const ws=W[i+q]?sk(W[i+q].w):'';if(!(q===kw.length-1?ws.startsWith(kw[q]):ws===kw[q])){ok=false;break}}if(ok)st=i}
       if(st<0)return''; // only show a passage that really contains the dua
       let en=W.length-1;if(ke){const ek=ke.split(' ').map(sk);for(let i=st;i<W.length;i++){let ok=true;for(let q=0;q<ek.length;q++){const ws=W[i+q]?sk(W[i+q].w):'';if(!(q===ek.length-1?ws.startsWith(ek[q]):ws===ek[q])){ok=false;break}}if(ok){en=i+ek.length-1;break}}}
-      n++;let html='',cur=0;
-      W.forEach((x,i)=>{if(x.j!==cur){html+=' <span class="an">﴿'+arN(a+cur)+'﴾</span> ';cur=x.j}
-        html+=(i===st?'<span class="qdh">':'')+esc(x.w)+(i===en&&en<W.length-1?'</span>':'')+(i<W.length-1&&W[i+1].j===x.j?' ':'')});
-      html+=(en===W.length-1?'</span>':'')+' <span class="an">﴿'+arN(a+cur)+'﴾</span>';
-      const ref='سورة '+SN[s-1]+' · '+(a===b?'الآية '+arN(a):'الآيات '+arN(a)+'–'+arN(b));
+      n++;let html='',cur=W[st].j;
+      // نص الدعاء فقط (بدون بداية الآية ونهايتها)، مع رقم الآية عند تمامها
+      for(let i=st;i<=en;i++){const x=W[i];if(x.j!==cur){html+=' <span class="an">﴿'+arN(a+cur)+'﴾</span> ';cur=x.j}else if(i>st)html+=' ';html+=esc(x.w)}
+      if(en===W.length-1||W[en+1].j!==W[en].j)html+=' <span class="an">﴿'+arN(a+cur)+'﴾</span>';
+      const a1=a+W[st].j,a2=a+W[en].j,ref='سورة '+SN[s-1]+' · '+(a1===a2?'الآية '+arN(a1):'الآيات '+arN(a1)+'–'+arN(a2));
       let dw='',dj=W[st].j;for(let i=st;i<=en;i++){if(W[i].j!==dj){dw+=' ('+arN(a+dj)+')';dj=W[i].j}dw+=(dw?' ':'')+W[i].w}
       const ej=W[en].j,dref='سورة '+SN[s-1]+'، '+(W[st].j===ej?'الآية '+arN(a+ej):'الآيات '+arN(a+W[st].j)+'–'+arN(a+ej));
       qdTxt[n]='﴿'+dw+'﴾\n['+dref+']';qdImg[n]={head:'من أدعية القرآن',text:'﴿'+dw+'﴾',src:dref,quran:1};
-      return `<div class="qdu"><span class="qdn">${arN(n)}</span>${t?`<small class="qdt">${t}</small>`:''}<p class="qdx">${html}</p><button class="qdr" data-qs="${s}" data-qa="${a}">${ref} ←</button><div class="hact"><button data-qcopy="${n}">نسخ</button><button data-qsend="${n}" class="snd">إرسال</button></div></div>`}).join('');
-  $('qdBody').innerHTML='<p class="calnote">أدعية وردت في القرآن الكريم، منقولة من نص المصحف نفسه. اضغط على اسم السورة لفتح الآية في المصحف.</p>'+items;$('qdSheet').scrollTop=0}
+      return `<div class="qdu"><span class="qdn">${arN(n)}</span>${t?`<small class="qdt">${t}</small>`:''}<p class="qdx">${html}</p><button class="qdr" data-qs="${s}" data-qa="${a1}">${ref} ←</button><div class="hact"><button data-qcopy="${n}">نسخ</button><button data-qsend="${n}" class="snd">إرسال</button></div></div>`}).join('');
+  $('qdBody').innerHTML='<p class="calnote">أدعية وردت في القرآن الكريم بنص المصحف نفسه (موضع الدعاء من الآية). اضغط على اسم السورة لقراءة الآية كاملة في المصحف.</p>'+items;$('qdSheet').scrollTop=0}
 $('qdBody').addEventListener('click',async e=>{
   const sd=e.target.closest('[data-qsend]');if(sd){shareImage(qdImg[+sd.dataset.qsend],sd);return}
   const cp=e.target.closest('[data-qcopy]');if(cp){try{await navigator.clipboard.writeText(qdTxt[+cp.dataset.qcopy]);cp.textContent='تم النسخ ✓'}catch(x){cp.textContent='تعذّر النسخ'}setTimeout(()=>cp.textContent='نسخ',1200);return}
