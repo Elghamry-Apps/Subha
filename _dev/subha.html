@@ -559,7 +559,7 @@ body.th-pm .wrow.ok,body.th-dark .wrow.ok{background:#12301fcc;border-color:#2f9
 .iosway{border:1px solid #e2cda8;background:#fffaf1;border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .iosway>b{display:block;font-size:15px;margin-bottom:4px;color:#5a3410}.iosway p{margin:0 0 8px;font-size:14px;line-height:1.7}
 .iosbtn{width:100%;min-height:46px;border:0;border-radius:12px;background:#1f7a4d;color:#fff;font:700 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.iosbtn.alt{background:#9a6a2a}
+.iosbtn.alt{background:#9a6a2a}.iosbtn:disabled{opacity:.45;filter:grayscale(.6)}
 .nfbox{border:1px dashed #c99a4a;border-radius:14px;padding:10px 12px;margin:0 0 10px}.nfbox>b{display:block;font-size:15px;color:#5a3410}
 .mhint{margin:-4px 0 8px;font:500 12.5px "IBM Plex Sans Arabic",sans-serif;color:#86694c;text-align:center}
 .mquick{margin-bottom:10px}.mquick button{background:#fff4dc!important;border-color:#c99a4a!important}
@@ -2049,7 +2049,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.51.2';
+var APP_VERSION='1.51.3';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2708,7 +2708,7 @@ qa.addEventListener('pause',()=>{$('qpBtn').textContent='▶'});
 qa.addEventListener('waiting',()=>{$('qpBtn').textContent='…'});
 qa.addEventListener('loadedmetadata',()=>{$('qpDur').textContent=mmss(qa.duration)});
 qa.addEventListener('timeupdate',()=>{$('qpCur').textContent=mmss(qa.currentTime);if(qa.duration&&!qpSeeking)$('qpSeek').value=Math.round(qa.currentTime/qa.duration*1000)});
-qa.addEventListener('ended',()=>{if(qpMode==='h'&&qpHA<VC[qpS-1]){qpHA++;husLoad();return}if(qpS<114){qpPlay(qpS+1);if($('mSheet').classList.contains('on')&&mView==='read')mShow('read',qpS)}});
+qa.addEventListener('ended',()=>{if(qpMode==='h'&&qpRep&&qpRep.s===qpS){try{husRep()}catch(e){}return}if(qpMode==='h'&&qpHA<VC[qpS-1]){qpHA++;husLoad();return}if(qpS<114){qpPlay(qpS+1);if($('mSheet').classList.contains('on')&&mView==='read')mShow('read',qpS)}});
 qa.addEventListener('error',()=>{if(!qa.getAttribute('src'))return;$('qpBtn').textContent='▶';$('qpInfo').textContent=navigator.onLine?'تعذّر تحميل التلاوة، حاول مرة أخرى':'لا يوجد إنترنت: حمّل التلاوة من الإعدادات لتسمعها بدونه'});
 let qpSeeking=false;$('qpSeek').addEventListener('input',()=>{qpSeeking=true;if(qa.duration)$('qpCur').textContent=mmss($('qpSeek').value/1000*qa.duration)});
 $('qpSeek').addEventListener('change',()=>{if(qa.duration)qa.currentTime=$('qpSeek').value/1000*qa.duration;qpSeeking=false});
@@ -4082,7 +4082,7 @@ function repUI(){document.querySelectorAll('#repN [data-n]').forEach(b=>b.classL
 $('mRep').onclick=()=>{if(!mSel)return;const s=mS,a=+mSel.dataset.a;hideAct();repSA=[s,a];
   $('repSub').textContent='سورة '+SN[s-1]+' · بصوت '+REC[recCur()].n;$('repFrom').textContent=arN(a);
   let o='';for(let i=a;i<=Math.min(VC[s-1],a+30);i++)o+=`<option value="${i}">${arN(i)}</option>`;$('repTo').innerHTML=o;$('repTo').value=a;
-  const r=recCur(),ok=r!=='husary'&&!!REC[r].rd;$('repGo').disabled=!ok;if(!ok){$('repNote').textContent='';repUI();$('repNote').textContent='التكرار يعمل مع القرّاء الذين تظهر معهم الآية مظلّلة أثناء التلاوة. اختر قارئاً آخر من «بصوت الشيخ…» في أعلى السورة.'}else repUI();
+  const r=recCur(),ok=r==='husary'||!!REC[r].rd;$('repGo').disabled=!ok;if(!ok){$('repNote').textContent='';repUI();$('repNote').textContent='التكرار يعمل مع القرّاء الذين تظهر معهم الآية مظلّلة أثناء التلاوة. اختر قارئاً آخر من «بصوت الشيخ…» في أعلى السورة.'}else repUI();
   $('repPop').classList.add('on')};
 $('repN').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;repN=+b.dataset.n;repUI()};
 $('repM').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;repMode=b.dataset.m;repUI()};
@@ -4091,14 +4091,21 @@ function repLbl(){if(!qpRep){$('qpRep').hidden=true;return}const q=qpRep,k=q.n-q
   $('qpRepT').textContent=(q.mode==='a'||q.a1===q.a2?'🔁 الآية '+arN(q.ca):'🔁 الآيات '+arN(q.a1)+'–'+arN(q.a2))+' · المرة '+arN(Math.min(k,q.n))+' من '+arN(q.n)}
 function repStop(msg){qpRep=null;clearInterval(repT);repT=0;repLbl();if(msg)try{$('qpInfo').textContent=msg}catch(e){}}
 let repT=0;
-function repTick(){const q=qpRep;if(!q)return;if(qpS!==q.s||qpMode!=='s'){repStop();return}if(!qpTm||qa.paused)return;
+// التكرار مع المصحف المعلّم (ملف لكل آية): يُدار عند انتهاء كل آية
+function husRep(){const q=qpRep;
+  if(q.mode==='a'){if(q.left>1){q.left--;repLbl();qa.currentTime=0;qa.play().catch(()=>{});return}
+    if(q.ca<q.a2){q.ca++;q.left=q.n;qpHA=q.ca;repLbl();husLoad();return}}
+  else{if(qpHA<q.a2){qpHA++;q.ca=qpHA;husLoad();return}
+    if(q.left>1){q.left--;qpHA=q.a1;q.ca=q.a1;repLbl();husLoad();return}}
+  qpUserPause=true;try{$('qpBtn').textContent='▶'}catch(e){}repStop('✓ انتهى التكرار — بارك الله في حفظك')}
+function repTick(){const q=qpRep;if(!q)return;if(qpS!==q.s||(qpMode!=='s'&&qpMode!=='h')){repStop();return}if(qpMode==='h')return;if(!qpTm||qa.paused)return;
   const T=a=>qpTm.find(y=>y.a===a);const unitEnd=T(q.mode==='a'?q.ca:q.a2),unitSt=T(q.mode==='a'?q.ca:q.a1);if(!unitEnd||!unitSt)return;
   const t=qa.currentTime*1000;if(t<unitEnd.en-60)return;
   if(q.left>1){q.left--;qa.currentTime=unitSt.st/1000;repLbl();return}
   if(q.mode==='a'&&q.ca<q.a2){q.ca++;q.left=q.n;const nx=T(q.ca);if(nx&&Math.abs(qa.currentTime*1000-nx.st)>400)qa.currentTime=nx.st/1000;repLbl();return}
   qpUserPause=true;qa.pause();repStop('✓ انتهى التكرار — بارك الله في حفظك')}
 $('repGo').onclick=()=>{const[s,a1]=repSA,a2=+$('repTo').value;$('repPop').classList.remove('on');try{localStorage.setItem('subha-rep',JSON.stringify({n:repN,m:repMode}))}catch(e){}
-  qpPlay(s,a1);qpRep={s,a1,a2,n:repN,mode:a1===a2?'a':repMode,ca:a1,left:repN};repLbl();clearInterval(repT);repT=setInterval(repTick,80)};
+  qpPlay(s,a1,recCur()==='husary'?{ha:a1}:null);qpRep={s,a1,a2,n:repN,mode:a1===a2?'a':repMode,ca:a1,left:repN};repLbl();clearInterval(repT);repT=setInterval(repTick,80)};
 $('qpRepX').onclick=()=>repStop();
 qa.addEventListener('emptied',()=>{if(qpRep&&!qa.getAttribute('src'))repStop()});
 
