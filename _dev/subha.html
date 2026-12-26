@@ -1075,9 +1075,10 @@ html:has(#qPlay.on) .asfab{bottom:calc(98px + env(safe-area-inset-bottom))}
 .qwchip small.qwpc.ok{background:#1f7a4d;color:#fff}
 
 .adhrow{text-align:center;margin:8px 0 2px}
-.adhgo{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;border:2px solid #ffe7a8;background:linear-gradient(135deg,#1f7a4d,#145c39);color:#fff;border-radius:999px;padding:9px 22px;font:800 17px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 4px 14px #0007}
+.adhgo{display:inline-flex;align-items:center;gap:6px;justify-content:center;border:2px solid #ffe7a8;background:linear-gradient(135deg,#1f7a4d,#145c39);color:#fff;border-radius:999px;padding:0 16px;height:48px;font:800 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 3px 10px #0006;vertical-align:middle}
+.adhgo[hidden]{display:none}
 .adhgo svg{width:24px;height:24px;fill:none;stroke:#ffe7a8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.adhgo small{font-weight:600;font-size:12.5px;color:#ffe7a8;width:100%}
+
 .adhp{position:fixed;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:7;background:linear-gradient(160deg,#0f3b2e,#1d5a45);color:#fff;border:1.5px solid #ffe7a8;border-radius:20px;padding:10px 14px 8px;box-shadow:0 8px 30px #000a;max-width:520px;margin:0 auto;font-family:"IBM Plex Sans Arabic",sans-serif}
 .adhp[hidden]{display:none}
 .adhtop{display:flex;align-items:center;gap:8px}
@@ -1171,6 +1172,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 .dkdone{position:absolute;top:22%;left:16px;right:16px;text-align:center;font:800 40px/1.4 'IBM Plex Sans Arabic',sans-serif;color:#7fdc9a;opacity:0;pointer-events:none;transition:opacity .3s;text-shadow:0 0 24px #2e8b57}
 .dkdone.on{opacity:1;animation:dkpulse 1s ease-in-out 3}
 @keyframes dkpulse{50%{transform:scale(1.12)}}
+#zikr.zscr{overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:18px;scrollbar-width:thin}
 </style>
 </head>
 <body>
@@ -1261,8 +1263,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
   </div>
 
   <p class="zikr" id="zikr"></p>
-  <div class="strow"><div class="stage" id="stage"></div><div class="zacts"><button class="zshare" id="zShare" aria-label="مشاركة الذكر كصورة"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg><span>مشاركة كصورة</span></button><button class="zshare zdark" id="zDark" aria-label="الشاشة المعتمة"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>الشاشة المعتمة</span></button></div></div>
-  <div class="adhrow" id="adhRow" hidden><button class="adhgo" id="adhGo" aria-label="استمع للأذكار بصوت الشيخ مشاري العفاسي"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>استمع للأذكار</span><small>بصوت الشيخ مشاري العفاسي</small></button></div>
+  <div class="strow"><div class="stage" id="stage"></div><div class="zacts"><button class="zshare" id="zShare" aria-label="مشاركة الذكر كصورة"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg><span>مشاركة كصورة</span></button><button class="zshare zdark" id="zDark" aria-label="الشاشة المعتمة"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>الشاشة المعتمة</span></button><button class="adhgo" id="adhGo" hidden aria-label="استمع للأذكار بصوت الشيخ مشاري العفاسي"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>استمع</span></button></div></div>
 
 <div class="scene" id="scene">
   <svg class="win" viewBox="0 0 360 400" preserveAspectRatio="none" aria-hidden="true">
@@ -1895,27 +1896,34 @@ function info(){
 
 var kbText='',kbArm=false,preBuzz=0; // kbArm: only move the page after the user starts using the tasbih (never on app open)
 function zLong(){const a=$('app'),z=$('zikr');return a.classList.contains('mode-e')&&(a.classList.contains('seqmode')||z.classList.contains('xlong'))}
-function fitZikr(){const z=$('zikr');z.style.fontSize='';z.style.height='';
-  if(!zLong())return;
+// الأذكار الطويلة في أي وضع (المسبحة أو الإلكتروني): زر العد يجب أن يبقى ظاهراً
+function zFit(){const a=$('app'),z=$('zikr');return a.classList.contains('seqmode')||z.classList.contains('xlong')}
+function cBtn(){return $('app').classList.contains('mode-e')?$('devBtn'):$('ring')}
+// ارتفاع شريط التنقل السفلي (وما فوقه من مشغّلات) حتى لا يختفي زر العد تحته
+function botH(){let h=64;try{const n=$('bnav');if(n&&n.offsetParent!==null){const r=n.getBoundingClientRect();h=Math.max(h,innerHeight-r.top)}}catch(e){}return h}
+function fitZikr(){const z=$('zikr');z.style.fontSize='';z.style.height='';z.style.maxHeight='';z.classList.remove('zscr');z.scrollTop=0;
+  if(!zFit())return;const eM=zLong(),B=cBtn();
   // long passages: shrink the text just enough that the text + the counter button fit on one screen
   z.style.lineHeight='';
   // text + everything down to the bottom of the counter button must fit in one screen (button kept 60px above the bottom edge)
-  const avail=()=>innerHeight-64-6-($('devBtn').getBoundingClientRect().bottom-z.getBoundingClientRect().bottom);
+  const avail=()=>innerHeight-botH()-10-(B.getBoundingClientRect().bottom-z.getBoundingClientRect().bottom);
   let fs=parseFloat(getComputedStyle(z).fontSize),g=0;
   if(z.offsetHeight>avail())z.style.lineHeight='1.6';
-  while(z.offsetHeight>avail()&&fs>11&&g++<80){fs-=.5;z.style.fontSize=fs+'px'}}
+  const minF=eM?11:19;while(z.offsetHeight>avail()&&fs>minF&&g++<80){fs-=.5;z.style.fontSize=fs+'px'}
+  // وضع المسبحة: لو النص ما زال طويلاً، يصبح صندوقاً يُمرَّر بالإصبع بدل أن يدفع العدّاد للأسفل
+  if(!eM&&z.offsetHeight>avail()){z.style.maxHeight=Math.max(140,avail())+'px';z.classList.add('zscr')}}
 // keep the counter button (almost) where the finger is: the page moves, not the user
-function kbAfter(y0){if(!zLong()){kbText='';return}const t=$('zikr').textContent;if(t===kbText)return;kbText=t;if(!kbArm)return;requestAnimationFrame(()=>{try{keepBtn(y0)}catch(e){}})}
-function keepBtn(y0){if(!zLong())return false;
-  const sc=document.body,vh=innerHeight,b=$('devBtn').getBoundingClientRect(),zt=$('zikr').getBoundingClientRect().top;
+function kbAfter(y0){if(!zFit()){kbText='';return}const t=$('zikr').textContent;if(t===kbText)return;kbText=t;if(!kbArm)return;requestAnimationFrame(()=>{try{keepBtn(y0)}catch(e){}})}
+function keepBtn(y0){if(!zFit())return false;
+  const sc=document.body,vh=innerHeight,b=cBtn().getBoundingClientRect(),zt=$('zikr').getBoundingClientRect().top;
   let d=y0==null?0:b.top-y0;
   if(zt-d<4)d=zt-4;                       // don't hide the start of the text
-  if(b.bottom-d>vh-60)d=b.bottom-(vh-60); // the button must always be on screen
+  const lim=vh-botH()-8;if(b.bottom-d>lim)d=b.bottom-lim; // the button must always be on screen (above the bottom bar)
   if(Math.abs(d)>2)sc.scrollBy({top:d,behavior:y0==null?'smooth':'auto'});return true}
 window.addEventListener('resize',()=>{try{fitZikr()}catch(e){}});
 try{document.fonts&&document.fonts.ready.then(()=>{try{fitZikr();if(kbArm&&document.body.scrollTop>0)keepBtn()}catch(e){}})}catch(e){}
 let chipsAll=false;
-function render(pop){try{zWarm()}catch(e){}const kbR=$('devBtn').getBoundingClientRect(),kbY0=kbText&&kbR.height?kbR.top:null;
+function render(pop){try{zWarm()}catch(e){}const kbR=cBtn().getBoundingClientRect(),kbY0=kbText&&kbR.height?kbR.top:null;
   const it=item(),I=info(),c=cnt();
   {const zs=item().seq?(I.src||''):'';$('zikr').textContent=I.text;if(zs){const sm=document.createElement('small');sm.className='zsrc';sm.textContent=zs;$('zikr').appendChild(sm)}}
   $('stage').innerHTML=I.stage>=0?(I.mk?`<span class="mkt">⏮ تكملة ما تخطّيته${I.mk>1?' ('+f(I.mk)+')':''}</span> · الذكر ${f(I.stage+1)} · <b class="stgn">${I.n<=10?f(I.n)+' مرات':f(I.n)+' مرة'}</b>`:`الذكر ${f(I.stage+1)} من ${f(I.stages)} · <b class="stgn">${I.n===1?'يُقال مرة واحدة':I.n===2?'يُقال مرتين':I.n<=10?'يُكرَّر '+f(I.n)+' مرات':'يُكرَّر '+f(I.n)+' مرة'}</b>`)+((I.n>=3&&I.local<I.n&&!(I.mk&&I.mk<2&&I.local>0)&&!(I.mk===1))?`<button class="skipb" id="skipB">⏭ تخطّي</button>`:''):'';
@@ -2041,7 +2049,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.51.1';
+var APP_VERSION='1.51.2';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2252,7 +2260,7 @@ $('rems').addEventListener('click',e=>{
   const dis=e.target.closest('[data-addis]');
   if(dis){e.stopPropagation();adDone(dis.dataset.addis);clockTick();return}
   const ad=e.target.closest('[data-ad]');
-  if(ad){const k=ad.dataset.ad;S.cur=k;S.picked=1;S.pickedDay=dayKey();save();kbText='';kbArm=true;render();clockTick();try{if(!zLong())$('zikr').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}
+  if(ad){const k=ad.dataset.ad;S.cur=k;S.picked=1;S.pickedDay=dayKey();save();kbText='';kbArm=true;render();clockTick();try{if(!zFit())$('zikr').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}
   const d=e.target.closest('[data-done]');
   if(d){e.stopPropagation();if(d.dataset.done==='18')S.kahfDone=thursKey(new Date());else S.mulkDone=mulkCredit(new Date());save();clockTick();return}
   if(e.target.closest('[data-sleep]')){e.stopPropagation();openSleep();return}
@@ -3950,7 +3958,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().
   let id=null,last=-1;const fm=x=>{x=Math.max(0,x|0);return arN(Math.floor(x/60))+':'+arN(String(x%60).padStart(2,'0'))};
   const stAt=t=>{const L=T[id].st;let k=L[0][1];for(const [a,b] of L)if(t>=a-0.5)k=b;return k};
   const startOf=k=>{const it=list().find(x=>x.id===id);let a=0;for(let i=0;i<k;i++)a+=it.seq[i][1];return a};
-  function showRow(){const r=$('adhRow');if(r)r.hidden=!T[S.cur]}
+  function showRow(){const r=$('adhGo');if(r)r.hidden=!T[S.cur]}
   const _render=render;render=function(p){_render(p);try{showRow()}catch(e){}};
   function follow(){if(!id||A.paused&&!A.currentTime)return;const k=stAt(A.currentTime);if(k===last)return;last=k;
     const it=list().find(x=>x.id===id);if(!it)return;$('adhNow').textContent='الآن: الذكر '+arN(k+1)+' من '+arN(it.seq.length);
