@@ -2091,7 +2091,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.53.0';
+var APP_VERSION='1.53.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3200,6 +3200,7 @@ $('qdBody').addEventListener('click',async e=>{
   const r=e.target.closest('[data-qs]');if(!r)return;$('qdSheet').classList.remove('on');mOpen(+r.dataset.qs,+r.dataset.qa)});
 window.hBackIdx=()=>{try{if($('hSheet').classList.contains('on')&&hView!=='idx'){hShow('idx');return true}}catch(e){}return false};
 async function hShow(view,c,i){
+  try{if(view==='ch'&&hView!=='ch')window.__subhaStep&&window.__subhaStep('hch',()=>hShow('idx'));else if(view!=='ch'&&hView==='ch')window.__subhaDrop&&window.__subhaDrop('hch')}catch(e){}
   hView=view;if(c!=null)hC=c;hTabs();
   $('hBody').innerHTML='<p class="qmsg">جارٍ تحميل حصن المسلم…</p>';
   const H=await getHisn();if(!H){hFail();return}
@@ -4271,46 +4272,52 @@ window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;
 
 }
 
-/* زر الرجوع في الهاتف: يغلق النافذة المفتوحة بدل الخروج من التطبيق */
+/* زر الرجوع في الهاتف: كل ضغطة ترجع خطوة واحدة داخل التطبيق، وآخر خطوة هي الواجهة الرئيسية.
+   الخروج من التطبيق يكون فقط بالرجوع من الواجهة الرئيسية.
+   ملاحظة: كل خطوة تُسجَّل في سجل المتصفح لحظة لمس المستخدم (فتح نافذة/قسم)، ولا نضيف سجلاً بعد ضغطة الرجوع،
+   لأن كروم يتخطّى السجلات المضافة بدون لمس فيخرج من التطبيق. */
 (function(){
   const $=i=>document.getElementById(i);
-  const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv','asDet','zoomV'].forEach(i=>{const e=$(i);if(e)els.push(e)});
+  const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv','asDet','zoomV'].forEach(i=>{const e=$(i);if(e&&!els.includes(e))els.push(e)});
   const X={sheet:'close',mAct:'mActX',tfBox:'tfX',snBox:'snX',apSheet:'apX',shPick:'shX',repPop:'repX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX',zoomV:'zvX',instPop:'ipNo'};
-  let stack=[],depth=0,skip=0;
+  const MENU=['moreSheet','setSheet','prSheet'];
   const isOn=e=>e.classList.contains('on');
-  function closeEl(e){const id=X[e.id]||e.id.replace(/Sheet$/,'Close');const b=$(id);if(b&&b!==e)b.click();if(isOn(e))e.classList.remove('on')}
-  function sync(){
-    stack=stack.filter(isOn);els.forEach(e=>{if(isOn(e)&&!stack.includes(e))stack.push(e)});
-    const n=stack.length;
-    while(depth<n){try{history.pushState({subha:1},'')}catch(x){}depth++}
-    if(depth>n){const k=depth-n;depth=n;skip+=k;try{history.go(-k)}catch(x){skip-=k}}
+  let steps=[],skip=0,popping=false;const was=new Set();
+  function closeEl(e){if(!isOn(e))return;const id=X[e.id]||e.id.replace(/Sheet$/,'Close');const b=$(id);if(b&&b!==e)b.click();if(isOn(e))e.classList.remove('on')}
+  function openEl(e){if(isOn(e))return;if(e.id==='setSheet'&&$('setOpen'))$('setOpen').click();if(!isOn(e))e.classList.add('on')}
+  function push(st){steps.push(st);try{history.pushState({subha:steps.length},'')}catch(x){}}
+  // حذف خطوة أُغلقت بزر «إغلاق» أو بالضغط خارجها: نرجع سجلاً واحداً بهدوء
+  function drop(st){const i=steps.indexOf(st);if(i<0)return;const k=steps.length-i;steps.splice(i);skip++;try{history.go(-k)}catch(x){skip--}}
+  const ov=(e,parent)=>({el:e,parent,undo:()=>{closeEl(e);if(parent)openEl(parent)}});
+  window.__subhaStep=(kind,undo)=>{if(popping)return;push({kind,undo})};
+  window.__subhaDrop=kind=>{if(popping)return;for(let i=steps.length-1;i>=0;i--)if(steps[i].kind===kind){drop(steps[i]);return}};
+  function onMut(){
+    const opened=[],closed=[];
+    els.forEach(e=>{const on=isOn(e);if(on&&!was.has(e)){was.add(e);opened.push(e)}else if(!on&&was.has(e)){was.delete(e);closed.push(e)}});
+    closed.forEach(e=>{const st=[...steps].reverse().find(s=>s.el===e);if(!st||popping)return;st.pend=Date.now();
+      setTimeout(()=>{if(st.pend&&steps.includes(st)&&!isOn(st.el)){drop(st);if(st.parent&&!els.some(x=>isOn(x)&&x.matches('.sheet,.qsheet')))openEl(st.parent)}},350)});
+    opened.forEach(e=>{
+      if(steps.some(s=>s.el===e&&!s.pend))return;            // نافذة أُعيد فتحها أثناء الرجوع
+      const st0=[...steps].reverse().find(s=>s.el===e&&s.pend);if(st0){st0.pend=0;return}
+      if(popping)return;
+      const P=[...steps].reverse().find(s=>s.pend&&s.el&&Date.now()-s.pend<700);
+      if(P&&MENU.includes(P.el.id)){P.pend=0;push(ov(e,P.el));return}                // فُتحت من «المزيد»/«الإعدادات»/«الصلاة»: ترجع إليها
+      if(P&&Date.now()-P.pend<150){const i=steps.indexOf(P);steps[i]=ov(e,P.parent);return}   // تبديل (تبويب أو نتيجة بحث): نفس الخطوة
+      push(ov(e,null))});
   }
-  // الرجوع خطوة خطوة: نافذة فُتحت من «المزيد» أو «الإعدادات» ترجع إليها، لا إلى الرئيسية
-  const MENU=['moreSheet','setSheet','prSheet'],par={},was=new Set();let lastC=null,lastT=0,restoring=false;
-  function track(){els.forEach(e=>{const on=isOn(e),id=e.id;
-    if(on&&!was.has(id)){was.add(id);
-      if(!restoring&&(e.matches('.sheet,.qsheet'))){if(lastC&&MENU.includes(lastC)&&lastC!==id&&Date.now()-lastT<700)par[id]=lastC;else if(!MENU.includes(id)||!par[id]||Date.now()-lastT>=700)delete par[id]}}
-    else if(!on&&was.has(id)){was.delete(id);lastC=id;lastT=Date.now()}})}
-  function reopen(pid){restoring=true;try{const e=$(pid);if(pid==='setSheet'&&$('setOpen'))$('setOpen').click();if(e&&!isOn(e))e.classList.add('on')}catch(x){}setTimeout(()=>{restoring=false},50)}
-  // بعد إغلاق النافذة الفرعية بزر الرجوع أو «إغلاق» أو الضغط خارجها: افتح النافذة الأم
-  function back(e){const pid=par[e.id];if(!pid)return false;delete par[e.id];setTimeout(()=>{if(!stack.some(isOn)||!els.some(x=>isOn(x)&&x!==$(pid)&&x.matches('.sheet,.qsheet')))reopen(pid)},40);return true}
-  document.addEventListener('click',ev=>{const t=ev.target;const sh=t.closest&&t.closest('.sheet,.qsheet');if(!sh||!par[sh.id])return;
-    const isClose=t===sh||(t.closest('button')&&(t.closest('.calclose')||/Close$|X$/.test(t.closest('button').id||'')));
-    if(isClose){const id=sh.id;setTimeout(()=>{if(!isOn(sh))back(sh)},0)}},true);
-  const mo=new MutationObserver(()=>{track();sync()});
-  els.forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['class']}));
+  new MutationObserver(onMut).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  // أقسام الإعدادات: فتح قسم = خطوة، والرجوع يطويه
+  document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('#setSheet .setsec>.sett');if(!t)return;const sec=t.parentElement;
+    setTimeout(()=>{if(sec.classList.contains('open')){if(!steps.some(s=>s.sec===sec))push({kind:'sec',sec,undo:()=>sec.classList.remove('open')})}
+      else{const st=steps.find(s=>s.sec===sec);if(st)drop(st)}},0)},true);
   addEventListener('popstate',()=>{
     if(skip>0){skip--;return}
-    if(depth>0)depth--;
-    // حصن المسلم: الرجوع من داخل باب يعود إلى فهرس الأبواب، لا إلى الصفحة الرئيسية
-    const t0=stack[stack.length-1];
-    if(t0&&t0.id==='hSheet'&&window.hBackIdx&&window.hBackIdx()){try{history.pushState({subha:1},'')}catch(x){}depth++;return}
-    // الإعدادات: الرجوع يطوي القسم المفتوح أولاً
-    if(t0&&t0.id==='setSheet'){const op=[...t0.querySelectorAll('.setsec.open')].filter(x=>x!==t0.querySelector('.setsec'));if(op.length){op.forEach(x=>x.classList.remove('open'));try{history.pushState({subha:1},'')}catch(x){}depth++;return}}
-    const top=stack.pop();if(top){const pid=par[top.id];closeEl(top);if(pid)back(top)}
-    setTimeout(sync,0);
+    const st=steps.pop();if(!st)return;
+    popping=true;try{st.undo()}catch(x){}
+    // نُبقي العلامة حتى تنتهي ملاحظات تغيّر الصفحة الناتجة عن الرجوع
+    setTimeout(()=>{popping=false;onMut()},0);
   });
-  els.forEach(e=>{if(isOn(e))was.add(e.id)});sync();
+  els.forEach(e=>{if(isOn(e)){was.add(e);push(ov(e,null))}});
 })();
 </script>
 </body>
