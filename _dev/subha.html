@@ -1173,6 +1173,33 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 .dkdone.on{opacity:1;animation:dkpulse 1s ease-in-out 3}
 @keyframes dkpulse{50%{transform:scale(1.12)}}
 #zikr.zscr{overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:18px;scrollbar-width:thin}
+.dtabs:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.dtabs:has(>:nth-child(3)) button{font-size:14px;padding:0 4px}
+#rqSheet .rqnav{position:sticky;top:0;z-index:3;background:#fbf4e4;padding:4px 0}
+.rqsec{font:800 19px "IBM Plex Sans Arabic",sans-serif;color:#16794a;margin:18px 4px 12px;display:flex;align-items:center;gap:8px;scroll-margin-top:60px}
+.rqsec::after{content:"";flex:1;height:1px;background:#d9c29a}
+.rqintro{font:15px/1.9 "IBM Plex Sans Arabic",sans-serif;color:#4a3520;background:#fff8ea;border:1px solid #e2cda8;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.rqplay{background:linear-gradient(135deg,#1f6b48,#16794a);color:#fff;border-radius:16px;padding:12px;margin-bottom:14px;box-shadow:0 3px 10px #0002}
+.rqplay b{display:block;font:800 16px "IBM Plex Sans Arabic",sans-serif;margin-bottom:8px}
+.rqplay .rqbtns{display:grid;gap:8px}
+.rqplay button{border:0;border-radius:12px;min-height:46px;background:#fff;color:#16583a;font:800 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-align:start;padding:6px 12px;line-height:1.5}
+.rqplay button small{display:block;font:600 12px "IBM Plex Sans Arabic",sans-serif;color:#6b5236}
+.rqplay button.on{background:#ffe7a8}
+.rqplay .rqoff{background:none;color:#ffe7a8;min-height:34px;text-decoration:underline;font-size:13px;text-align:center}
+.rqnow{margin-top:8px;font:700 14px "IBM Plex Sans Arabic",sans-serif;display:flex;align-items:center;gap:8px}.rqnow[hidden]{display:none}
+.rqnow span{flex:1}.rqnow button{background:#fff;color:#16583a;border:0;border-radius:999px;min-height:36px;min-width:44px;font:800 15px sans-serif;cursor:pointer;text-align:center;padding:0 10px}
+.rqprog{height:4px;background:#ffffff40;border-radius:4px;margin-top:6px;overflow:hidden}.rqprog i{display:block;height:100%;width:0;background:#ffe7a8}
+.hdua.rqcard .rqt{font:800 15px "IBM Plex Sans Arabic",sans-serif;color:#2f6b4f;margin:0 0 6px}
+.hdua.rqcard .rqpre{font:14px/1.8 "IBM Plex Sans Arabic",sans-serif;color:#6b5236;margin:0 0 6px}
+.hdua.rqcard .rqtx{font:15.5px/1.95 "IBM Plex Sans Arabic",sans-serif;color:#2a1d10;white-space:pre-line}
+.hdua.rqcard .rqev{margin-top:8px;background:#f6efdf;border-radius:10px;padding:8px 10px;font:400 18px/1.9 Amiri,serif;color:#1b140d}
+.hdua.rqcard .rqcnt{display:inline-block;margin-top:6px;background:#e8f3ec;color:#16794a;border-radius:999px;padding:2px 10px;font:700 13px "IBM Plex Sans Arabic",sans-serif}
+.hdua.rqcard.playing{border-color:#16794a;box-shadow:0 0 0 2px #16794a55}
+.hdua.rqcard .an{font-size:.8em;color:#16794a}
+.rqhow{list-style:arabic-indic;margin:0;padding:0 26px 0 0;font:15.5px/2 "IBM Plex Sans Arabic",sans-serif;color:#2a1d10}
+.rqnote{font:13px/1.8 "IBM Plex Sans Arabic",sans-serif;color:#8a7058;text-align:center;margin:6px 0 18px}
+#prSheet .clock{margin:2px 0 12px}
+.prqb{display:flex;align-items:center;gap:12px;width:100%;border:1.5px solid #c99a4a;background:linear-gradient(180deg,#1f7a4d,#16583a);color:#fff;border-radius:16px;padding:12px 14px;font:inherit;text-align:start;cursor:pointer;box-shadow:0 3px 10px #0003;margin-bottom:10px}
+.prqb .prqi{font-size:30px;line-height:1}.prqb .prqt{flex:1;display:flex;flex-direction:column;gap:2px}.prqb b{font:800 17px "IBM Plex Sans Arabic",sans-serif}.prqb small{font:600 13px "IBM Plex Sans Arabic",sans-serif;color:#d8f0e0}.prqb .prqa{font:800 22px sans-serif;color:#ffe7a8}
 </style>
 </head>
 <body>
@@ -1423,17 +1450,25 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 </div>
 <div class="qsheet" id="qdSheet" role="dialog" aria-label="أدعية من القرآن الكريم">
   <div class="mushaf"><div class="mframe">
-    <div class="qtop"><button id="qdClose">إغلاق</button><span>الأدعية والأذكار</span><span></span></div><div class="dtabs" role="tablist"><button data-dt="h" role="tab">حصن المسلم</button><button data-dt="q" role="tab">أدعية القرآن</button></div>
+    <div class="qtop"><button id="qdClose">إغلاق</button><span>الأدعية والأذكار</span><span></span></div><div class="dtabs" role="tablist"><button data-dt="h" role="tab">حصن المسلم</button><button data-dt="q" role="tab">أدعية القرآن</button><button data-dt="r" role="tab">الرقية الشرعية</button></div>
     <div id="qdBody"></div>
   </div></div>
 </div>
 <div class="qsheet" id="hSheet" role="dialog" aria-label="حصن المسلم">
   <div class="mushaf"><div class="mframe">
-    <div class="qtop"><button id="hClose">إغلاق</button><span id="hTitle">حصن المسلم</span><div class="qsize"><button id="hMinus" aria-label="تصغير الخط">أ−</button><button id="hPlus" aria-label="تكبير الخط">أ+</button></div></div><div class="dtabs" role="tablist"><button data-dt="h" role="tab">حصن المسلم</button><button data-dt="q" role="tab">أدعية القرآن</button></div>
+    <div class="qtop"><button id="hClose">إغلاق</button><span id="hTitle">حصن المسلم</span><div class="qsize"><button id="hMinus" aria-label="تصغير الخط">أ−</button><button id="hPlus" aria-label="تكبير الخط">أ+</button></div></div><div class="dtabs" role="tablist"><button data-dt="h" role="tab">حصن المسلم</button><button data-dt="q" role="tab">أدعية القرآن</button><button data-dt="r" role="tab">الرقية الشرعية</button></div>
     <div class="mtabs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-hv="idx">الأبواب</button><button data-hv="bm">المفضلة</button><button data-hv="search">بحث</button></div>
     <div id="hBody"></div>
   </div></div>
 </div>
+<div class="qsheet" id="rqSheet" role="dialog" aria-label="الرقية الشرعية">
+  <div class="mushaf"><div class="mframe">
+    <div class="qtop"><button id="rqClose">إغلاق</button><span>الأدعية والأذكار</span><div class="qsize"><button id="rqMinus" aria-label="تصغير الخط">أ−</button><button id="rqPlus" aria-label="تكبير الخط">أ+</button></div></div><div class="dtabs" role="tablist"><button data-dt="h" role="tab">حصن المسلم</button><button data-dt="q" role="tab">أدعية القرآن</button><button data-dt="r" role="tab">الرقية الشرعية</button></div>
+    <div class="mtabs rqnav"><button data-rqj="rqHk">أحكامها</button><button data-rqj="rqQ">من القرآن</button><button data-rqj="rqS">من السنة</button><button data-rqj="rqHow">كيف أرقي</button></div>
+    <div id="rqBody"></div>
+  </div></div>
+</div>
+<audio id="rqA" preload="none"></audio>
 <div class="sheet" id="duaSheet">
   <div class="panel" role="dialog" aria-label="أدعية ساعة الجمعة">
     <h2>أدعية لساعة الإجابة</h2>
@@ -1515,7 +1550,6 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
     <div class="morel">
       <button data-mo="search"><b>🔍</b>بحث</button>
       <button data-mo="as"><b>⭐</b>أسماء الله الحسنى</button>
-      <button data-mo="qb"><b>🧭</b>اتجاه القبلة</button>
       <button data-mo="share"><b>📤</b>مشاركة التطبيق</button>
       <button data-mo="set"><b>⚙️</b>الإعدادات</button>
       <button data-mo="wa"><b>💬</b>قناة الواتساب</button>
@@ -1682,6 +1716,14 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
     <input type="file" id="bgFile" accept="image/*" hidden>
     <p class="msg" id="bgMsg"></p>
     <div class="row"><button class="chip" type="button" id="bgClose" aria-pressed="true">تم</button></div>
+  </div>
+</div>
+<div class="sheet" id="prSheet">
+  <div class="panel prpanel" role="dialog" aria-label="الصلاة">
+    <h2>الصلاة</h2>
+    <div id="prSlot"></div>
+    <button class="prqb" id="prQb"><span class="prqi">🧭</span><span class="prqt"><b>اتجاه القبلة</b><small>بوصلة تحدّد اتجاه الكعبة من مكانك</small></span><span class="prqa">‹</span></button>
+    <button class="calclose" id="prClose">إغلاق</button>
   </div>
 </div>
 <div class="sheet" id="qbSheet">
@@ -2049,7 +2091,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.51.3';
+var APP_VERSION='1.53.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2400,7 +2442,7 @@ function clockTick(){
   $('period').dataset.p=per||'';
 }
 $('periodDone').onclick=()=>{const p=$('period').dataset.p;if(p){adDone(p);clockTick()}};
-$('periodGo').onclick=()=>{const p=$('period').dataset.p;if(p){S.cur=p;save();render();clockTick()}};
+$('periodGo').onclick=()=>{const p=$('period').dataset.p;if(p){S.cur=p;save();render();clockTick();if($('prSheet').classList.contains('on')){$('prSheet').classList.remove('on');setTimeout(()=>{try{$('zikr').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}},120)}}};
 $('chips').addEventListener('click',e=>{if(e.target.closest('#chAll')){chipsAll=!chipsAll;render(false);return}if(e.target.closest('[data-id]')){S.picked=1;S.pickedDay=dayKey();save();if(chipsAll){chipsAll=false;setTimeout(()=>render(false),0)}}});
 function openLoc(){
   const groups=[...new Set(CITIES.map(c=>c[4]))];
@@ -3199,12 +3241,13 @@ $('hBody').addEventListener('click',async e=>{
 });
 document.querySelectorAll('[data-hv]').forEach(b=>b.onclick=()=>hShow(b.dataset.hv));
 function dTab(t){S.dtab=t;save();document.querySelectorAll('.dtabs [data-dt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.dt===t));
+  if(t==='r'){$('hSheet').classList.remove('on');$('qdSheet').classList.remove('on');$('rqSheet').classList.add('on');rqShow();return}$('rqSheet').classList.remove('on');
   if(t==='q'){$('hSheet').classList.remove('on');$('qdSheet').classList.add('on');qdShow()}else{$('qdSheet').classList.remove('on');$('hSheet').classList.add('on');hShow('idx')}}
 document.querySelectorAll('.dtabs [data-dt]').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-selected')!=='true')dTab(b.dataset.dt)});
-$('hOpenBtn').onclick=()=>dTab(S.dtab==='q'?'q':'h');
+$('hOpenBtn').onclick=()=>dTab(S.dtab==='q'||S.dtab==='r'?S.dtab:'h');
 $('hClose').onclick=()=>$('hSheet').classList.remove('on');
 $('qdOpenBtn').onclick=()=>{$('qdSheet').classList.add('on');qdShow()};$('qdClose').onclick=()=>$('qdSheet').classList.remove('on');
-const hResize=()=>{document.querySelectorAll('.hdua p').forEach(p=>p.style.fontSize=`calc(clamp(19px,5vw,23px)*${hSize})`);try{localStorage.setItem('subha-hsize',hSize)}catch(e){}};
+const hResize=()=>{document.querySelectorAll('.hdua p:not(.rqev)').forEach(p=>p.style.fontSize=`calc(clamp(19px,5vw,23px)*${hSize})`);try{localStorage.setItem('subha-hsize',hSize)}catch(e){}};
 $('hPlus').onclick=()=>{hSize=Math.min(1.7,hSize+.1);hResize()};
 $('hMinus').onclick=()=>{hSize=Math.max(.8,hSize-.1);hResize()};
 clockTick();setInterval(clockTick,15000);
@@ -3853,10 +3896,15 @@ try{fzSet(localStorage.getItem('subha-fz')||1)}catch(e){}
     if(k==='home'){closeAll();window.scrollTo({top:0,behavior:'smooth'})}
     else if(k==='mushaf'){closeAll();mOpen()}
     else if(k==='dua'){closeAll();$('hOpenBtn').click()}
-    else if(k==='pray'){closeAll();const c=$('clock');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
+    else if(k==='pray'){closeAll();try{clockTick()}catch(x){}$('prSheet').classList.add('on')}
     else if(k==='more'){$('moreSheet').classList.add('on')}
     cur(k==='more'?'home':k);setTimeout(()=>cur('home'),k==='home'?0:1500)};
   $('moreClose').onclick=()=>$('moreSheet').classList.remove('on');
+  // مواقيت الصلاة والقبلة: داخل زر «الصلاة» في الشريط السفلي
+  try{const ck=$('clock');if(ck)$('prSlot').appendChild(ck)}catch(x){}
+  $('prClose').onclick=()=>$('prSheet').classList.remove('on');
+  $('prSheet').addEventListener('click',e=>{if(e.target.id==='prSheet')$('prSheet').classList.remove('on')});
+  $('prQb').onclick=()=>{$('prSheet').classList.remove('on');setTimeout(()=>$('qbOpen').click(),30)};
   $('moreSheet').onclick=e=>{if(e.target===$('moreSheet')){$('moreSheet').classList.remove('on');return}const b=e.target.closest('[data-mo]');if(!b)return;const k=b.dataset.mo;$('moreSheet').classList.remove('on');
     setTimeout(()=>{if(k==='search')$('srOpen').click();else if(k==='as')$('asOpen').click();else if(k==='qb')$('qbOpen').click();else if(k==='share')$('shareBtn').click();else if(k==='set')$('setOpen').click();else if(k==='wa')$('waCh').click()},30)};
 })();
@@ -4128,15 +4176,96 @@ qa.addEventListener('emptied',()=>{if(qpRep&&!qa.getAttribute('src'))repStop()})
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)contRender()});
   window.contRender=contRender;setTimeout(contRender,1500)})();
 /* ===== ترتيب الشاشة الرئيسية + وضع كبار السن ===== */
-(function(){const HM=[['contCard','كمّل من حيث وقفت'],['clock','مواقيت الصلاة'],['rems','ورد اليوم'],['dcCard','بطاقة اليوم'],['plans','خطط ورد القرآن والتسبيح'],['tsec','اختيار عدد التسبيح']];
+(function(){const HM=[['contCard','كمّل من حيث وقفت'],['rems','ورد اليوم'],['dcCard','بطاقة اليوم'],['plans','خطط ورد القرآن والتسبيح'],['tsec','اختيار عدد التسبيح']];
   const ELD_HIDE=['dcCard','plans','tsec'];let st=document.getElementById('hmStyle');if(!st){st=document.createElement('style');st.id='hmStyle';document.head.appendChild(st)}
-  function apply(){const H=S.hmHide||[];st.textContent=H.map(id=>'#'+id+'{display:none!important}').join('');document.body.classList.toggle('eld',!!S.eld);
+  function apply(){const H=(S.hmHide||[]).filter(x=>x!=='clock');st.textContent=H.map(id=>'#'+id+'{display:none!important}').join('');document.body.classList.toggle('eld',!!S.eld);
     $('eldBtn').setAttribute('aria-pressed',!!S.eld);
     $('hmList').innerHTML=HM.map(([id,n])=>`<button class="wakebtn hmrow" data-hm="${id}" aria-pressed="${!H.includes(id)}"><span class="wk-tx">${n}</span><span class="wk-sw"><i></i></span></button>`).join('')}
   $('hmList').onclick=e=>{const b=e.target.closest('[data-hm]');if(!b)return;const id=b.dataset.hm;S.hmHide=S.hmHide||[];const i=S.hmHide.indexOf(id);i>=0?S.hmHide.splice(i,1):S.hmHide.push(id);save();apply()};
   $('eldBtn').onclick=()=>{S.eld=!S.eld;if(S.eld){S.eldPrev={fz:localStorage.getItem('subha-fz')||'1',hide:(S.hmHide||[]).slice()};S.hmHide=[...new Set([...(S.hmHide||[]),...ELD_HIDE])];fzSet(1.25)}
     else{const p=S.eldPrev||{};S.hmHide=p.hide||[];fzSet(+p.fz||1);delete S.eldPrev}save();apply()};
   apply()})();
+
+/* ===== الرقية الشرعية: أحكامها ونصوصها الثابتة (القرآن والصحيحين) — مقروءة ومسموعة ===== */
+const RQ_EA='https://everyayah.com/data/Alafasy_128kbps/',RQ_FULL='https://archive.org/download/e3fasi-Rokia/e3fasi-hasd.mp3';
+const RQ_HK=[
+ {t:'حكم الرقية',x:'الرقية بالقرآن الكريم وبالأدعية والأذكار الثابتة عن النبي ﷺ مشروعة؛ فقد رقى النبي ﷺ ورُقي، وأمر بها، وأقرّ أصحابه عليها ما لم يكن فيها شرك.',ev:'«اعْرِضُوا عَلَيَّ رُقَاكُمْ، لَا بَأْسَ بِالرُّقَى مَا لَمْ يَكُنْ فِيهِ شِرْكٌ»',r:'رواه مسلم (٢٢٠٠) عن عوف بن مالك الأشجعي رضي الله عنه'},
+ {t:'شروطها',x:'ذكر الحافظ ابن حجر في «فتح الباري» أن العلماء أجمعوا على جواز الرقى إذا اجتمعت ثلاثة شروط:\n١- أن تكون بكلام الله تعالى، أو بأسمائه وصفاته.\n٢- أن تكون باللسان العربي، أو بما يُعرف معناه.\n٣- أن يعتقد الراقي والمرقيّ أن الرقية لا تؤثر بذاتها، وإنما الشفاء بتقدير الله تعالى.'},
+ {t:'الأمر بالرقية من العين',x:'العين حق، وقد أمر النبي ﷺ بالاسترقاء منها.',ev:'عن عائشة رضي الله عنها قالت: «أَمَرَنِي رَسُولُ اللَّهِ ﷺ ـ أَوْ أَمَرَ ـ أَنْ يُسْتَرْقَى مِنَ الْعَيْنِ»',r:'رواه البخاري (٥٧٣٨)'},
+ {t:'العين حق',ev:'«الْعَيْنُ حَقٌّ، وَلَوْ كَانَ شَيْءٌ سَابَقَ الْقَدَرَ سَبَقَتْهُ الْعَيْنُ، وَإِذَا اسْتُغْسِلْتُمْ فَاغْسِلُوا»',x:'أي: إذا طُلب من العائن أن يغتسل ليُصبّ ماؤه على من أصابه فليفعل.',r:'رواه مسلم (٢١٨٨) عن ابن عباس رضي الله عنهما'},
+ {t:'مما رُخّص في الرقية منه',ev:'عن أنس رضي الله عنه قال: «رُخِّصَ فِي الْحُمَةِ وَالنَّمْلَةِ وَالْعَيْنِ»',x:'الحُمَة: سمّ ذوات السموم كالعقرب والحية، والنملة: قروح تخرج في الجنب.',r:'رواه مسلم (٢١٩٦)'},
+ {t:'نفع الآخرين بالرقية',x:'يجوز أن يرقي المسلم أهله وأولاده وغيرهم.',ev:'«مَنِ اسْتَطَاعَ مِنْكُمْ أَنْ يَنْفَعَ أَخَاهُ فَلْيَفْعَلْ»',r:'رواه مسلم (٢١٩٩) عن جابر رضي الله عنه، في الرقية من لدغة العقرب'},
+ {t:'الأكمل: أن ترقي نفسك',x:'في صفة السبعين ألفاً الذين يدخلون الجنة بغير حساب. ومعنى «لا يسترقون»: لا يطلبون الرقية من غيرهم؛ وطلبها جائز، وتركه توكلاً على الله أكمل. أما أن يرقي المسلم نفسه، أو يرقي غيره، فهو من السنة.',ev:'«هُمُ الَّذِينَ لَا يَسْتَرْقُونَ، وَلَا يَتَطَيَّرُونَ، وَعَلَى رَبِّهِمْ يَتَوَكَّلُونَ»',r:'رواه البخاري (٦٤٧٢) عن ابن عباس رضي الله عنهما'},
+ {t:'القراءة مع النفث والمسح',ev:'عن عائشة رضي الله عنها: «أَنَّ النَّبِيَّ ﷺ كَانَ إِذَا اشْتَكَى يَقْرَأُ عَلَى نَفْسِهِ بِالْمُعَوِّذَاتِ وَيَنْفُثُ، فَلَمَّا اشْتَدَّ وَجَعُهُ كُنْتُ أَقْرَأُ عَلَيْهِ وَأَمْسَحُ عَنْهُ بِيَدِهِ رَجَاءَ بَرَكَتِهَا»',x:'النفث: نفخ لطيف مع شيء يسير من الريق.',r:'متفق عليه (البخاري ٥٠١٦، ومسلم ٢١٩٢)'},
+ {t:'الفاتحة رقية',x:'رقى أحد الصحابة سيّد حيٍّ لُدغ بفاتحة الكتاب فبرأ، فلما أخبروا النبي ﷺ قال:',ev:'«وَمَا يُدْرِيكَ أَنَّهَا رُقْيَةٌ؟» ثُمَّ قَالَ: «قَدْ أَصَبْتُمْ»',r:'متفق عليه عن أبي سعيد الخدري رضي الله عنه — جزء من حديث'},
+ {t:'القرآن شفاء',ev:'﴿وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ﴾',r:'سورة الإسراء — من الآية ٨٢'},
+ {t:'ما يجب الحذر منه',x:'الرقى المجهولة والطلاسم والكلام غير المفهوم، وتعليق التمائم، والذهاب إلى السحرة والكهان والعرافين ومن يدّعي علم الغيب أو يطلب اسم الأم أو الذبح لغير الله؛ فكل ذلك من الشرك أو وسائله.',ev:'«مَنْ أَتَى عَرَّافًا فَسَأَلَهُ عَنْ شَيْءٍ، لَمْ تُقْبَلْ لَهُ صَلَاةٌ أَرْبَعِينَ لَيْلَةً»',r:'رواه مسلم (٢٢٣٠)'}];
+const RQ_Q=[
+ {n:'سورة الفاتحة',s:1,a:1,b:7,k:'تُقرأ، ويستحب تكرارها',w:'«وَمَا يُدْرِيكَ أَنَّهَا رُقْيَةٌ؟» — متفق عليه'},
+ {n:'آية الكرسي',s:2,a:255,b:255,w:'أخبر النبي ﷺ أن من قرأها إذا أوى إلى فراشه لم يزل عليه من الله حافظ، ولا يقربه شيطان حتى يصبح — رواه البخاري (٢٣١١)'},
+ {n:'خواتيم سورة البقرة',s:2,a:285,b:286,w:'«مَنْ قَرَأَ بِالْآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ» — متفق عليه'},
+ {n:'سورة الإخلاص',s:112,a:1,b:4,k:'ثلاث مرات'},
+ {n:'سورة الفلق',s:113,a:1,b:5,k:'ثلاث مرات'},
+ {n:'سورة الناس',s:114,a:1,b:6,k:'ثلاث مرات',w:'كان النبي ﷺ إذا أوى إلى فراشه جمع كفيه ثم نفث فيهما وقرأ الإخلاص والمعوذتين، ثم مسح بهما ما استطاع من جسده، يبدأ برأسه ووجهه وما أقبل من جسده، يفعل ذلك ثلاث مرات — رواه البخاري (٥٠١٧)'}];
+const RQ_S=[
+ {pre:'عن عائشة رضي الله عنها أن النبي ﷺ كان يعوّذ بعض أهله، يمسح بيده اليمنى ويقول:',x:'اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَاسَ، اشْفِهِ وَأَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا',r:'متفق عليه (البخاري ٥٧٤٣ واللفظ له، ومسلم ٢١٩١ بنحوه)'},
+ {pre:'وعنها رضي الله عنها أن رسول الله ﷺ كان يرقي يقول:',x:'امْسَحِ الْبَاسَ رَبَّ النَّاسِ، بِيَدِكَ الشِّفَاءُ، لَا كَاشِفَ لَهُ إِلَّا أَنْتَ',r:'رواه البخاري (٥٧٤٤)'},
+ {pre:'وعنها رضي الله عنها أن النبي ﷺ كان يقول للمريض:',x:'بِسْمِ اللَّهِ، تُرْبَةُ أَرْضِنَا، بِرِيقَةِ بَعْضِنَا، يُشْفَى سَقِيمُنَا، بِإِذْنِ رَبِّنَا',r:'متفق عليه (البخاري ٥٧٤٥، ومسلم ٢١٩٤)',k:'يبلّ إصبعه بشيء من ريقه، ويضعه على التراب، ثم يمسح به موضع الألم'},
+ {pre:'رقية جبريل عليه السلام للنبي ﷺ — عن أبي سعيد الخدري رضي الله عنه:',x:'بِاسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِاسْمِ اللَّهِ أَرْقِيكَ',r:'رواه مسلم (٢١٨٦)'},
+ {pre:'وعن عائشة رضي الله عنها قالت: كان إذا اشتكى رسول الله ﷺ رقاه جبريل قال:',x:'بِاسْمِ اللَّهِ يُبْرِيكَ، وَمِنْ كُلِّ دَاءٍ يَشْفِيكَ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ، وَشَرِّ كُلِّ ذِي عَيْنٍ',r:'رواه مسلم (٢١٨٥)'},
+ {pre:'شكا عثمان بن أبي العاص رضي الله عنه إلى رسول الله ﷺ وجعاً يجده في جسده، فقال له:',x:'ضَعْ يَدَكَ عَلَى الَّذِي تَأَلَّمَ مِنْ جَسَدِكَ، وَقُلْ: بِاسْمِ اللَّهِ ـ ثَلَاثًا ـ، وَقُلْ سَبْعَ مَرَّاتٍ: أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ',r:'رواه مسلم (٢٢٠٢)',k:'«بسم الله» ثلاثاً، والتعوّذ سبعاً'},
+ {pre:'تحصين الأولاد — عن ابن عباس رضي الله عنهما قال: كان النبي ﷺ يعوّذ الحسن والحسين ويقول:',x:'إِنَّ أَبَاكُمَا كَانَ يُعَوِّذُ بِهَا إِسْمَاعِيلَ وَإِسْحَاقَ: أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ',r:'رواه البخاري (٣٣٧١)',k:'تحصين الأولاد بما حصّن به إبراهيم عليه السلام ولديه'},
+ {pre:'عن خولة بنت حكيم رضي الله عنها قالت: سمعت رسول الله ﷺ يقول:',x:'مَنْ نَزَلَ مَنْزِلًا ثُمَّ قَالَ: أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ، لَمْ يَضُرَّهُ شَيْءٌ حَتَّى يَرْتَحِلَ مِنْ مَنْزِلِهِ ذَلِكَ',r:'رواه مسلم (٢٧٠٨)'}];
+const RQ_HOW=['أخلص النية، وأيقن أن الشفاء بيد الله وحده، والرقية سبب.','ضع يدك على موضع الألم، وقل: «بسم الله» ثلاثاً، ثم «أعوذ بالله وقدرته من شر ما أجد وأحاذر» سبعاً.','اقرأ الفاتحة، وآية الكرسي، وخواتيم البقرة، والإخلاص والمعوذتين، وكرّر ما شئت.','انفث في كفيك مع القراءة، وامسح بهما ما استطعت من جسدك، مبتدئاً بالرأس والوجه.','ادعُ بأدعية الرقية الثابتة عن النبي ﷺ المذكورة في «من السنة».','يجوز أن ترقي أهلك وأولادك وأن يرقيك غيرك بالرقية الشرعية، ولا تطلبها من ساحر أو مشعوذ.'];
+let rqList=[],rqI=-1,rqFull=false,rqBuilt=false;const rqA=$('rqA');
+function rqUrls(q){const u=[];if(q.s!==1&&q.s!==2)u.push(RQ_EA+'001001.mp3');for(let a=q.a;a<=q.b;a++)u.push(RQ_EA+String(q.s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3');return u}
+async function rqShow(){const B=$('rqBody');if(rqBuilt){rqUI();return}
+  B.innerHTML='<p class="qmsg">جارٍ التحميل…</p>';const Q=await getQuran();
+  let h='<div class="rqintro">الرقية الشرعية: قراءة القرآن والأدعية الثابتة عن النبي ﷺ على المريض أو على النفس، طلباً للشفاء من الله تعالى. جُمعت هنا أحكامها ونصوصها من القرآن الكريم ومن صحيحَي البخاري ومسلم.</div>';
+  h+='<div class="rqplay"><b>🎧 استمع للرقية</b><div class="rqbtns"><button id="rqAll">▶ آيات الرقية متتابعة<small>الفاتحة، آية الكرسي، خواتيم البقرة، الإخلاص والمعوذتان · بصوت الشيخ مشاري العفاسي</small></button><button id="rqFullB">▶ الرقية كاملة مع التكرار<small>آيات من القرآن مع تكرار المعوذات · العفاسي · نحو ٢٣ دقيقة</small></button></div>'+
+    '<div class="rqnow" id="rqNow" hidden><button id="rqPP">⏸</button><span id="rqNowT"></span><button id="rqStop" aria-label="إيقاف">■</button></div><div class="rqprog" id="rqProg" hidden><i></i></div><button class="rqoff" id="rqOff">⬇ حفظ صوت الرقية للاستماع بدون إنترنت</button></div>';
+  h+='<h3 class="rqsec" id="rqHk">أحكام الرقية</h3>'+RQ_HK.map(o=>`<div class="hdua rqcard"><div class="rqt">${o.t}</div>${o.x&&!o.ev?`<div class="rqtx">${o.x}</div>`:''}${o.ev?(o.x&&/:$/.test(o.x)?`<div class="rqtx">${o.x}</div>`:'')+`<p class="rqev">${o.ev}</p>${o.x&&!/:$/.test(o.x)?`<div class="rqtx" style="margin-top:6px">${o.x}</div>`:''}`:''}${o.r?`<div class="hf">${o.r}</div>`:''}</div>`).join('');
+  h+='<h3 class="rqsec" id="rqQ">الرقية من القرآن الكريم</h3>'+RQ_Q.map((q,i)=>{let tx='';if(Q){for(let a=q.a;a<=q.b;a++)tx+=esc(qfix(Q[q.s-1][a-1]).replace(/\u06DE\s*/g,''))+' <span class="an">﴿'+arN(a)+'﴾</span> '}else tx='<span class="qmsg">يحتاج تحميل نص المصحف إلى الإنترنت أول مرة.</span>';
+    return `<div class="hdua rqcard" data-rqq="${i}"><div class="rqt">${q.n}</div><p>${q.s!==1&&q.s!==2?'<span style="display:block;text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>':''}${tx}</p>${q.k?`<span class="rqcnt">${q.k}</span>`:''}${q.w?`<div class="hf">${q.w}</div>`:''}<div class="hact"><button data-rqp="${i}">▶ استمع</button></div></div>`}).join('');
+  h+='<h3 class="rqsec" id="rqS">الرقية من السنة الصحيحة</h3>'+RQ_S.map((o,i)=>`<div class="hdua rqcard"><span class="hn">${arN(i+1)}</span><div class="rqpre">${o.pre}</div><p>${o.x}</p>${o.k?`<span class="rqcnt">${o.k}</span>`:''}<div class="hf">${o.r}</div><div class="hact"><button data-rqc="${i}">نسخ</button></div></div>`).join('');
+  h+='<h3 class="rqsec" id="rqHow">كيف أرقي نفسي أو غيري؟</h3><div class="hdua rqcard"><ol class="rqhow">'+RQ_HOW.map(x=>`<li>${x}</li>`).join('')+'</ol></div><p class="rqnote">الآيات تُسمع بصوت الشيخ مشاري العفاسي. أما أدعية السنة فتُقرأ؛ لا يوجد تسجيل موثوق يطابق نصوصها حرفياً.</p>';
+  B.innerHTML=h;rqBuilt=true;try{hResize()}catch(e){}
+  $('rqAll').onclick=()=>{if(!rqFull&&rqList.length>1&&rqI>=0){rqToggle();return}let L=[];RQ_Q.forEach((q,i)=>rqUrls(q).forEach(u=>L.push([u,i])));rqPlay(L,false)};
+  $('rqFullB').onclick=()=>{if(rqFull&&rqI>=0){rqToggle();return}rqPlay([[RQ_FULL,-1]],true)};
+  $('rqPP').onclick=rqToggle;$('rqStop').onclick=rqStopP;
+  $('rqOff').onclick=rqSave;rqUI();rqOffState()}
+function rqPlay(L,full){try{qpUserPause=true;qa.pause()}catch(e){}try{$('adhA').pause()}catch(e){}
+  rqList=L;rqFull=full;rqI=0;rqLoad()}
+let rqObj=null;
+// لو كان الملف محفوظاً على الجهاز يُشغَّل منه مباشرة (بدون إنترنت)، وإلا من الإنترنت
+async function rqSrc(u){try{const m=await aGet('m',u);if(m){const b=await aGet('c',u+'#0');if(b instanceof Blob){if(rqObj)URL.revokeObjectURL(rqObj);rqObj=URL.createObjectURL(b);return rqObj}}}catch(e){}return u}
+function rqLoad(){const it=rqList[rqI];if(!it){rqStopP();return}const my=rqI;rqA.src=it[0];rqA.play().catch(()=>{});rqUI();
+  rqSrc(it[0]).then(s=>{if(s!==it[0]&&rqI===my&&rqList[rqI]===it){rqA.src=s;rqA.play().catch(()=>{})}});
+  try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'الرقية الشرعية',artist:'مشاري العفاسي',album:'سبحة المسلم الجامعة'})}catch(e){}
+  const nx=rqList[rqI+1];if(nx&&nx[0]!==it[0]){try{const p=new Audio();p.preload='auto';p.src=nx[0]}catch(e){}}}
+function rqToggle(){if(rqI<0)return;if(rqA.paused)rqA.play().catch(()=>{});else rqA.pause();rqUI()}
+function rqStopP(){rqA.pause();rqI=-1;rqList=[];rqUI()}
+function rqUI(){if(!rqBuilt)return;const on=rqI>=0,it=on?rqList[rqI]:null;$('rqNow').hidden=!on;$('rqProg').hidden=!(on&&rqFull);
+  $('rqAll').classList.toggle('on',on&&!rqFull);$('rqFullB').classList.toggle('on',on&&rqFull);
+  if(on){$('rqPP').textContent=rqA.paused?'▶':'⏸';$('rqNowT').textContent=rqFull?'الرقية كاملة — العفاسي':(it[1]>=0?'يُتلى الآن: '+RQ_Q[it[1]].n:'')}
+  document.querySelectorAll('#rqBody [data-rqq]').forEach(c=>c.classList.toggle('playing',!!(on&&!rqFull&&it&&+c.dataset.rqq===it[1])));
+  document.querySelectorAll('#rqBody [data-rqp]').forEach(b=>{const i=+b.dataset.rqp,me=on&&!rqFull&&it&&it[1]===i&&rqList.every(x=>x[1]===i);b.textContent=me&&!rqA.paused?'⏸ إيقاف مؤقت':'▶ استمع'})}
+rqA.addEventListener('ended',()=>{if(rqI<0)return;rqI++;if(rqI>=rqList.length){rqStopP();return}rqLoad()});
+['play','pause'].forEach(ev=>rqA.addEventListener(ev,rqUI));
+rqA.addEventListener('timeupdate',()=>{if(rqFull&&rqA.duration){const i=document.querySelector('#rqProg i');if(i)i.style.width=(rqA.currentTime/rqA.duration*100)+'%'}});
+$('rqBody').addEventListener('click',async e=>{const p=e.target.closest('[data-rqp]');
+  if(p){const i=+p.dataset.rqp;if(rqI>=0&&!rqFull&&rqList.every(x=>x[1]===i)){rqToggle();return}rqPlay(rqUrls(RQ_Q[i]).map(u=>[u,i]),false);return}
+  const c=e.target.closest('[data-rqc]');if(c){const o=RQ_S[+c.dataset.rqc];try{await navigator.clipboard.writeText(o.x+'\n— '+o.r);c.textContent='تم النسخ ✓'}catch(x){c.textContent='تعذّر النسخ'}setTimeout(()=>c.textContent='نسخ',1200)}});
+document.querySelectorAll('[data-rqj]').forEach(b=>b.onclick=()=>{const t=$(b.dataset.rqj);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+function rqAllUrls(){const s=new Set();RQ_Q.forEach(q=>rqUrls(q).forEach(u=>s.add(u)));return [...s]}
+async function rqOffState(){let n=0;const L=[...rqAllUrls(),RQ_FULL];for(const u of L){try{if(await aGet('m',u))n++}catch(e){}}const b=$('rqOff');if(!b)return;if(n===L.length){b.textContent='✓ صوت الرقية محفوظ للاستماع بدون إنترنت';b.disabled=true}}
+async function rqSave(){const b=$('rqOff'),L=[...rqAllUrls(),RQ_FULL];b.disabled=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  let k=0,bad=0;for(const u of L){k++;b.textContent='جارٍ الحفظ… '+arN(k)+' من '+arN(L.length);
+    try{if(await aGet('m',u))continue;const r=await fetch(u);if(!r.ok)throw 0;const bl=await r.blob();if(bl.size<4000)throw 0;await aPut('c',u+'#0',bl);await aPut('m',u,{size:bl.size,n:1,ch:bl.size,at:Date.now()})}catch(e){bad++}}
+  if(bad){b.disabled=false;b.textContent='تعذّر حفظ بعض الملفات — اضغط للمحاولة مرة أخرى وأنت متصل'}else rqOffState()}
+$('rqClose').onclick=()=>$('rqSheet').classList.remove('on');
+$('rqPlus').onclick=()=>$('hPlus').click();$('rqMinus').onclick=()=>$('hMinus').click();
+window.rqShow=rqShow;
 
 window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;window.snShow=snShow;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
@@ -4156,7 +4285,19 @@ window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;
     while(depth<n){try{history.pushState({subha:1},'')}catch(x){}depth++}
     if(depth>n){const k=depth-n;depth=n;skip+=k;try{history.go(-k)}catch(x){skip-=k}}
   }
-  const mo=new MutationObserver(()=>sync());
+  // الرجوع خطوة خطوة: نافذة فُتحت من «المزيد» أو «الإعدادات» ترجع إليها، لا إلى الرئيسية
+  const MENU=['moreSheet','setSheet','prSheet'],par={},was=new Set();let lastC=null,lastT=0,restoring=false;
+  function track(){els.forEach(e=>{const on=isOn(e),id=e.id;
+    if(on&&!was.has(id)){was.add(id);
+      if(!restoring&&(e.matches('.sheet,.qsheet'))){if(lastC&&MENU.includes(lastC)&&lastC!==id&&Date.now()-lastT<700)par[id]=lastC;else if(!MENU.includes(id)||!par[id]||Date.now()-lastT>=700)delete par[id]}}
+    else if(!on&&was.has(id)){was.delete(id);lastC=id;lastT=Date.now()}})}
+  function reopen(pid){restoring=true;try{const e=$(pid);if(pid==='setSheet'&&$('setOpen'))$('setOpen').click();if(e&&!isOn(e))e.classList.add('on')}catch(x){}setTimeout(()=>{restoring=false},50)}
+  // بعد إغلاق النافذة الفرعية بزر الرجوع أو «إغلاق» أو الضغط خارجها: افتح النافذة الأم
+  function back(e){const pid=par[e.id];if(!pid)return false;delete par[e.id];setTimeout(()=>{if(!stack.some(isOn)||!els.some(x=>isOn(x)&&x!==$(pid)&&x.matches('.sheet,.qsheet')))reopen(pid)},40);return true}
+  document.addEventListener('click',ev=>{const t=ev.target;const sh=t.closest&&t.closest('.sheet,.qsheet');if(!sh||!par[sh.id])return;
+    const isClose=t===sh||(t.closest('button')&&(t.closest('.calclose')||/Close$|X$/.test(t.closest('button').id||'')));
+    if(isClose){const id=sh.id;setTimeout(()=>{if(!isOn(sh))back(sh)},0)}},true);
+  const mo=new MutationObserver(()=>{track();sync()});
   els.forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['class']}));
   addEventListener('popstate',()=>{
     if(skip>0){skip--;return}
@@ -4164,10 +4305,12 @@ window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;
     // حصن المسلم: الرجوع من داخل باب يعود إلى فهرس الأبواب، لا إلى الصفحة الرئيسية
     const t0=stack[stack.length-1];
     if(t0&&t0.id==='hSheet'&&window.hBackIdx&&window.hBackIdx()){try{history.pushState({subha:1},'')}catch(x){}depth++;return}
-    const top=stack.pop();if(top)closeEl(top);
+    // الإعدادات: الرجوع يطوي القسم المفتوح أولاً
+    if(t0&&t0.id==='setSheet'){const op=[...t0.querySelectorAll('.setsec.open')].filter(x=>x!==t0.querySelector('.setsec'));if(op.length){op.forEach(x=>x.classList.remove('open'));try{history.pushState({subha:1},'')}catch(x){}depth++;return}}
+    const top=stack.pop();if(top){const pid=par[top.id];closeEl(top);if(pid)back(top)}
     setTimeout(sync,0);
   });
-  sync();
+  els.forEach(e=>{if(isOn(e))was.add(e.id)});sync();
 })();
 </script>
 </body>
