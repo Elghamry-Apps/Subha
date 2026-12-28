@@ -2110,7 +2110,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.54.2';
+var APP_VERSION='1.54.3';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -4388,7 +4388,7 @@ window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;
   function onMut(){
     const opened=[],closed=[];
     els.forEach(e=>{const on=isOn(e);if(on&&!was.has(e)){was.add(e);opened.push(e)}else if(!on&&was.has(e)){was.delete(e);closed.push(e)}});
-    closed.forEach(e=>{const st=[...steps].reverse().find(s=>s.el===e);if(!st||popping)return;st.pend=Date.now();
+    closed.forEach(e=>{const st=[...steps].reverse().find(s=>s.el===e&&s.kind!=='top');if(!st||popping)return;st.pend=Date.now();
       setTimeout(()=>{if(st.pend&&steps.includes(st)&&!isOn(st.el)){drop(st);if(st.parent&&!els.some(x=>isOn(x)&&x.matches('.sheet,.qsheet')))openEl(st.parent)}},350)});
     opened.forEach(e=>{
       if(steps.some(s=>s.el===e&&!s.pend))return;            // نافذة أُعيد فتحها أثناء الرجوع
@@ -4396,9 +4396,18 @@ window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;
       if(popping)return;
       const P=[...steps].reverse().find(s=>s.pend&&s.el&&Date.now()-s.pend<700);
       if(P&&MENU.includes(P.el.id)){P.pend=0;push(ov(e,P.el));return}                // فُتحت من «المزيد»/«الإعدادات»/«الصلاة»: ترجع إليها
-      if(P&&Date.now()-P.pend<150){const i=steps.indexOf(P);steps[i]=ov(e,P.parent);return}   // تبديل (تبويب أو نتيجة بحث): نفس الخطوة
-      push(ov(e,null))});
+      if(P&&Date.now()-P.pend<150){const i=steps.indexOf(P);steps[i]=ov(e,P.parent);topArm(e);return}   // تبديل (تبويب أو نتيجة بحث): نفس الخطوة
+      push(ov(e,null));topArm(e)});
   }
+  // نوافذ الأدعية الطويلة: أول رجوع يصعد لأعلى الصفحة (التبويبات)، والرجوع التالي يغلقها
+  const TOPS=['nbSheet','rqSheet','qdSheet'];
+  function topArm(e){if(!TOPS.includes(e.id))return;const L=steps[steps.length-1];if(L&&L.kind==='top')return;if(!L||L.el!==e)return;
+    push({kind:'top',el:e,undo:()=>{const cur=TOPS.map($).find(x=>x&&isOn(x))||e;
+      if(cur.scrollTop>120){try{cur.scrollTo({top:0,behavior:'smooth'})}catch(x){cur.scrollTop=0}return}
+      // في أعلى الصفحة أصلاً: الرجوع يغلق النافذة مباشرة
+      const o=steps[steps.length-1];if(o&&o.kind!=='top'&&o.kind!=='sec'&&o.kind!=='hch'){steps.pop();o.undo();skip++;try{history.back()}catch(x){skip--}}}})}
+  // بعد استهلاك خطوة «أعلى الصفحة» تُعاد عند أي لمسة داخل النافذة
+  document.addEventListener('click',ev=>{const sh=ev.target.closest&&ev.target.closest('#nbSheet,#rqSheet,#qdSheet');if(!sh)return;setTimeout(()=>{if(isOn(sh)&&!popping)topArm(sh)},0)});
   new MutationObserver(onMut).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   // أقسام الإعدادات: فتح قسم = خطوة، والرجوع يطويه
   document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('#setSheet .setsec>.sett');if(!t)return;const sec=t.parentElement;
