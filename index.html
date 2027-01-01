@@ -1239,6 +1239,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 .hdua.arday{border:2px solid #c99a4a;box-shadow:0 4px 14px #c99a4a33}
 #srQ{color:#2a1d10!important;-webkit-text-fill-color:#2a1d10}
 #srRes mark{background:#ffe08a;color:inherit;border-radius:4px;padding:0 2px;font-weight:800}
+#sbE .sbic{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;margin-inline-end:4px}
 </style>
 </head>
 <body>
@@ -1776,7 +1777,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
   <div class="panel" role="dialog" aria-label="شكل السبحة">
     <h2>شكل السبحة</h2>
     <div class="setsec"><b class="sett">نوع السبحة</b>
-    <div class="seg setseg" role="group" aria-label="نوع السبحة"><button id="sbB" aria-pressed="true">📿 سبحة يدوية</button><button id="sbE" aria-pressed="false">🔢 سبحة إلكترونية</button></div></div>
+    <div class="seg setseg" role="group" aria-label="نوع السبحة"><button id="sbB" aria-pressed="true">📿 سبحة يدوية</button><button id="sbE" aria-pressed="false"><svg class="sbic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><circle cx="12" cy="20" r="2"/></svg> سبحة إلكترونية</button></div></div>
     <div class="setsec"><b class="sett">الخلفية</b>
     <button class="wakebtn" id="sbBg"><span class="wk-ic">🖼️</span><span class="wk-tx">تغيير الخلفية</span></button></div>
     <button class="calclose" id="sbClose">إغلاق</button>
@@ -2177,7 +2178,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.58.0';
+var APP_VERSION='1.58.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3986,7 +3987,7 @@ try{fzSet(localStorage.getItem('subha-fz')||1)}catch(e){}
   const closeAll=()=>document.querySelectorAll('.sheet.on,.qsheet.on').forEach(e=>{const b=$(e.id.replace(/Sheet$/,'Close'));if(b)b.click();e.classList.remove('on')});
   const cur=k=>N.querySelectorAll('[data-nv]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.nv===k));
   N.onclick=e=>{const b=e.target.closest('[data-nv]');if(!b)return;const k=b.dataset.nv;
-    if(k==='home'){closeAll();const cw=$('chipWrap');const y=cw?Math.max(0,cw.getBoundingClientRect().top+window.scrollY-12):0;(document.scrollingElement||document.body).scrollTo({top:y,behavior:'smooth'});document.body.scrollTo({top:y,behavior:'smooth'});setTimeout(()=>{try{sbOpen()}catch(x){}},250)}
+    if(k==='home'){closeAll();try{sbOpen()}catch(x){}}
     else if(k==='mushaf'){closeAll();mOpen()}
     else if(k==='dua'){closeAll();$('hOpenBtn').click()}
     else if(k==='pray'){closeAll();try{clockTick()}catch(x){}$('prSheet').classList.add('on')}
