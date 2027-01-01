@@ -1172,7 +1172,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 .dkdone{position:absolute;top:22%;left:16px;right:16px;text-align:center;font:800 40px/1.4 'IBM Plex Sans Arabic',sans-serif;color:#7fdc9a;opacity:0;pointer-events:none;transition:opacity .3s;text-shadow:0 0 24px #2e8b57}
 .dkdone.on{opacity:1;animation:dkpulse 1s ease-in-out 3}
 @keyframes dkpulse{50%{transform:scale(1.12)}}
-#zikr.zscr{overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:18px;scrollbar-width:thin}
+#zikr.zscr{overflow-y:auto;overscroll-behavior:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:18px;scrollbar-width:thin}
 .dtabs:has(>:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}.dtabs:has(>:nth-child(3)) button{font-size:clamp(12.5px,3.6vw,15px);padding:5px 6px;white-space:normal;line-height:1.3;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
 #nbSheet .nbnav{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}#nbSheet .nbnav button{white-space:nowrap;width:100%;font-size:15px}
 .nbnav button.on{background:#16794a!important;color:#fff!important;border-color:#16794a!important}
@@ -1414,7 +1414,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
       <div class="mfrow"><span>📜 تمرير تلقائي</span><button class="asgo" id="asGo">▶ ابدأ</button></div>
       <div class="mfrow"><span>🌙 القراءة على شاشة سوداء</span><button class="mfsw" id="mNight" aria-label="القراءة على شاشة سوداء" aria-pressed="false"><i></i></button></div>
     </div>
-    <div class="mtabs"><button data-mv="idx">السور</button><button data-mv="juz">الأجزاء</button><button data-mv="bm">العلامات</button><button data-mv="search">بحث</button></div>
+    <div class="mtabs"><button data-mv="idx">السور</button><button data-mv="juz">الأجزاء</button><button data-mv="bm">المفضلة</button><button data-mv="search">بحث</button></div>
     <div id="mBody"></div>
   </div></div>
 </div>
@@ -1425,7 +1425,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
   <div class="qp-side"><button id="qpNext" aria-label="السورة التالية">⏭</button><button id="qpX" aria-label="إغلاق المشغّل">✕</button></div>
   <audio id="qAud" preload="none"></audio>
 </div>
-<div class="mact" id="mAct"><button id="mQwSet" class="qwset" style="display:none"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#1f6fb2"/><path d="M6 4h12" stroke="#cfe6ff" stroke-width="2"/></svg><span id="mQwSetT">علامة الورد</span></button><button id="mRbSet" class="rbset"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</button><button id="mMutA" class="mutabtn" style="display:none">المتشابهات</button><button id="mTf" class="tfbtn">التفسير وسبب النزول</button><button id="mPlayHere" class="phbtn">▶ استمع من هنا</button><button id="mRep" class="repbtn">🔁 تكرار للحفظ</button><button id="mBm">علامة</button><button id="mShImg" class="shimg">🖼️ مشاركة كصورة</button><button id="mCopy">نسخ</button><button id="mActX">✕</button></div>
+<div class="mact" id="mAct"><button id="mQwSet" class="qwset" style="display:none"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#1f6fb2"/><path d="M6 4h12" stroke="#cfe6ff" stroke-width="2"/></svg><span id="mQwSetT">علامة الورد</span></button><button id="mRbSet" class="rbset"><svg class="rib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 1h18v30l-9-7-9 7z" fill="#c0392b"/><path d="M6 4h12" stroke="#ffd98a" stroke-width="2"/></svg>وقفتُ هنا</button><button id="mMutA" class="mutabtn" style="display:none">المتشابهات</button><button id="mTf" class="tfbtn">التفسير وسبب النزول</button><button id="mPlayHere" class="phbtn">▶ استمع من هنا</button><button id="mRep" class="repbtn">🔁 تكرار للحفظ</button><button id="mBm">⭐ أضف للمفضلة</button><button id="mShImg" class="shimg">🖼️ مشاركة كصورة</button><button id="mCopy">نسخ</button><button id="mActX">✕</button></div>
 <div class="ipov" id="instPop" role="dialog" aria-modal="true" aria-labelledby="ipT"><div class="ipbox">
   <img class="ic" src="icon-192.png" alt=""><h3 id="ipT">ثبّت «سبحة المسلم الجامعة»</h3>
   <p class="sub">ليظهر على شاشة هاتفك كتطبيق، ويعمل بدون إنترنت</p>
@@ -2012,7 +2012,9 @@ function fitZikr(force){const z=$('zikr'),a=$('app');const key=z.textContent.len
   if(z.offsetHeight>avail())z.style.lineHeight='1.6';
   const minF=eM?11:19;if(z.offsetHeight>avail()){let lo=minF,hi=fs;z.style.fontSize=lo+'px';if(z.offsetHeight<=avail()){while(hi-lo>.5&&g++<12){const m=(lo+hi)/2;z.style.fontSize=m+'px';if(z.offsetHeight>avail())hi=m;else lo=m}z.style.fontSize=lo+'px'}}
   // وضع المسبحة: لو النص ما زال طويلاً، يصبح صندوقاً يُمرَّر بالإصبع بدل أن يدفع العدّاد للأسفل
-  if(!eM&&z.offsetHeight>avail()){z.style.maxHeight=Math.max(140,avail())+'px';z.classList.add('zscr')}}
+  if(!eM&&z.offsetHeight>avail()){z.style.maxHeight=Math.max(140,avail())+'px';z.classList.add('zscr');
+    // لو الزيادة بسيطة لا نجعله صندوق تمرير (كان يمنع سحب الصفحة لأعلى بالإصبع فوق النص)
+    if(z.scrollHeight-z.clientHeight<40){z.style.maxHeight='';z.classList.remove('zscr')}}}
 // keep the counter button (almost) where the finger is: the page moves, not the user
 function kbAfter(y0){if(!zFit()){kbText='';return}const t=$('zikr').textContent;if(t===kbText)return;kbText=t;if(!kbArm)return;requestAnimationFrame(()=>{try{keepBtn(y0)}catch(e){}})}
 function keepBtn(y0){if(!zFit())return false;
@@ -2150,7 +2152,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.57.1';
+var APP_VERSION='1.57.2';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -2665,7 +2667,7 @@ async function mShow(view,s,a){
     $('mBody').innerHTML='<ul class="mlist">'+JUZ.map(([js,ja],i)=>`<li><button data-s="${js}" data-a="${ja}"><span class="mnum"><span>${arN(i+1)}</span></span><span class="mname">الجزء ${ORD[i]}</span><span class="mmeta">${SN[js-1]} ${arN(ja)}</span></button></li>`).join('')+'</ul>';
     $('mSheet').scrollTop=0;return}
   if(view==='bm'){
-    $('mBody').innerHTML=S.bm.length?'<ul class="mlist">'+S.bm.map(b=>`<li><button data-s="${b.s}" data-a="${b.a}"><span class="mnum"><span>${arN(b.a)}</span></span><span class="mname">${SN[b.s-1]}</span><span class="mmeta">الآية ${arN(b.a)}</span></button></li>`).join('')+'</ul>':'<p class="qmsg">لا توجد علامات بعد.<br>اضغط على أي آية أثناء القراءة ثم «علامة».</p>';
+    $('mBody').innerHTML=S.bm.length?'<ul class="mlist">'+S.bm.map(b=>`<li><button data-s="${b.s}" data-a="${b.a}"><span class="mnum"><span>${arN(b.a)}</span></span><span class="mname">${SN[b.s-1]}</span><span class="mmeta">الآية ${arN(b.a)}</span></button></li>`).join('')+'</ul>':'<p class="qmsg">لا توجد آيات في المفضلة بعد.<br>اضغط على أي آية أثناء القراءة ثم «⭐ أضف للمفضلة».</p>';
     return}
   if(view==='search'){
     $('mBody').innerHTML='<form class="msearch" id="mSF"><input id="mQ" placeholder="اسم سورة، رقم سورة أو جزء، أو كلمة" autocomplete="off"><button class="chip" aria-pressed="true">بحث</button></form><p class="mhint">أمثلة: الكهف · ١٨ · جزء ٣٠ · ٢:٢٥٥ · الرحمن الرحيم</p><div id="mQuick"></div><div id="mRes"></div>';
@@ -2733,7 +2735,7 @@ function hideAct(){$('mAct').classList.remove('on');if(mSel){mSel.classList.remo
 $('mBody').addEventListener('click',e=>{
   const ay=e.target.closest('#mText .ay');
   if(ay){if(mSel)mSel.classList.remove('sel');mSel=ay;ay.classList.add('sel');const a=+ay.dataset.a;
-    $('mBm').textContent=S.bm.some(b=>b.s===mS&&b.a===a)?'إزالة العلامة':'علامة';{const mm=$('mMutA'),n=S.mut&&MUTA&&MUTA[mS+':'+a]?new Set(MUTA[mS+':'+a].map(r=>r.p)).size:0;mm.style.display=n?'':'none';mm.textContent='المتشابهات ('+arN(n)+')'}$('mAct').classList.add('on');mActLift();return}
+    $('mBm').textContent=S.bm.some(b=>b.s===mS&&b.a===a)?'⭐ إزالة من المفضلة':'⭐ أضف للمفضلة';{const mm=$('mMutA'),n=S.mut&&MUTA&&MUTA[mS+':'+a]?new Set(MUTA[mS+':'+a].map(r=>r.p)).size:0;mm.style.display=n?'':'none';mm.textContent='المتشابهات ('+arN(n)+')'}$('mAct').classList.add('on');mActLift();return}
   const b=e.target.closest('[data-s]');if(b){mShow('read',+b.dataset.s,+(b.dataset.a||1))}
 });
 $('mBm').onclick=()=>{if(!mSel)return;const a=+mSel.dataset.a,i=S.bm.findIndex(b=>b.s===mS&&b.a===a);
@@ -3651,7 +3653,7 @@ var MIGRATE_URL='';
 function mgExport(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^subha/.test(k)||k==='subha-bgimg'||k==='subha-new')continue;o[k]=localStorage.getItem(k)}
   return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,t:Date.now(),d:o}))))}
 (function(){if(!MIGRATE_URL||location.href.indexOf(MIGRATE_URL)===0)return;const c=$('mgCard');c.style.display='';
-  c.innerHTML=`<b>📢 انتقل التطبيق إلى رابط جديد ثابت</b><p>الرابط الحالي قد يتوقف قريباً. اضغط «انتقل الآن» وستنتقل معك كل بياناتك: العدّادات والأوراد والعلامات والإعدادات. بعدها ثبّت التطبيق من الرابط الجديد على الشاشة الرئيسية، واحذف الأيقونة القديمة.</p><button class="iosbtn" id="mgGo">انتقل الآن</button>`;
+  c.innerHTML=`<b>📢 انتقل التطبيق إلى رابط جديد ثابت</b><p>الرابط الحالي قد يتوقف قريباً. اضغط «انتقل الآن» وستنتقل معك كل بياناتك: العدّادات والأوراد والمفضلة والإعدادات. بعدها ثبّت التطبيق من الرابط الجديد على الشاشة الرئيسية، واحذف الأيقونة القديمة.</p><button class="iosbtn" id="mgGo">انتقل الآن</button>`;
   $('mgGo').onclick=()=>{location.href=MIGRATE_URL+'#import='+mgExport()}})();
 if(localStorage.getItem('subha-moved')==='1'){localStorage.removeItem('subha-moved');setTimeout(()=>{try{ask('✅ تم نقل بياناتك إلى الرابط الجديد. ثبّت التطبيق من هنا على الشاشة الرئيسية، واحذف الأيقونة القديمة.',()=>{},'تمام','إغلاق')}catch(e){}},1200)}
 
