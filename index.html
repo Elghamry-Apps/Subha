@@ -46,7 +46,7 @@
 --wood1:#b9824f;--wood2:#6b3f1f;--chip:#fffaf0b8}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#fff3dc 0%,#fbf3e4 32%,transparent 64%),linear-gradient(180deg,#f8f0e2 0%,#f1e5d0 55%,#e9dabf 100%) fixed;min-height:100vh;color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:560px;margin:0 auto;padding:14px 16px 32vh}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 18px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{font:700 30px/1.05 Amiri,serif;margin:0}
 .tot{font-size:13px;color:var(--soft);text-align:left}
@@ -1409,7 +1409,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 
 
 
-  <div class="stats">
+  <div class="stats" style="display:none">
     <span id="sRounds" hidden></span>
     <button class="stat statbtn" id="stOpen"><b id="sToday">٠</b><span>تسبيحات اليوم</span><small>📊 اضغط لعرض إحصائياتك</small></button>
     <span id="sAll" hidden></span>
@@ -1623,6 +1623,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
       <button data-mo="ib"><b>🕋</b>عباداتي<small style="font-weight:600;font-size:12px;color:#7a5f42">الختمة · الحفظ · السنن · الصيام · الزكاة</small></button>
       <button data-mo="gl"><b>📚</b>أدلة ومعارف<small style="font-weight:600;font-size:12px;color:#7a5f42">العمرة والحج · الوضوء والصلاة · الأربعون النووية</small></button>
       <button data-mo="fav"><b>⭐</b>الآيات المفضلة</button>
+      <button data-mo="stats"><b>📊</b>إحصائياتي</button>
       <button data-mo="search"><b>🔍</b>بحث</button>
       <button data-mo="as"><b>⭐</b>أسماء الله الحسنى</button>
       <button data-mo="share"><b>📤</b>مشاركة التطبيق</button>
@@ -1643,6 +1644,7 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 <div class="sheet" id="setSheet">
   <div class="panel" role="dialog" aria-label="الإعدادات">
     <h2>الإعدادات</h2>
+    <button class="wakebtn" id="stSet" style="margin-bottom:12px;background:#fffaf0;color:#3a2a18;border:1.5px solid #e2cb9a"><span class="wk-ic">📊</span><span class="wk-tx">إحصائياتي<small style="display:block;font-weight:600;font-size:12px;opacity:.75" id="stSetSub"></small></span></button>
     <div class="setsec"><b class="sett">العدّاد</b>
   <div class="seg setseg" role="group" aria-label="نوع السبحة">
     <button id="mB" aria-pressed="true">سبحة يدوية</button>
@@ -2192,7 +2194,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.58.4';
+var APP_VERSION='1.58.6';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -4014,7 +4016,8 @@ try{fzSet(localStorage.getItem('subha-fz')||1)}catch(e){}
   $('prSheet').addEventListener('click',e=>{if(e.target.id==='prSheet')$('prSheet').classList.remove('on')});
   $('prQb').onclick=()=>{$('prSheet').classList.remove('on');setTimeout(()=>$('qbOpen').click(),30)};
   $('moreSheet').onclick=e=>{if(e.target===$('moreSheet')){$('moreSheet').classList.remove('on');return}const b=e.target.closest('[data-mo]');if(!b)return;const k=b.dataset.mo;$('moreSheet').classList.remove('on');
-    setTimeout(()=>{if(k==='fav'){qwActive=null;$('mTitle').textContent='الآيات المفضلة';$('mSheet').classList.add('on');mShow('bm')}else if(k==='ib')ibOpen();else if(k==='gl')glOpen();else if(k==='search')$('srOpen').click();else if(k==='as')$('asOpen').click();else if(k==='qb')$('qbOpen').click();else if(k==='share')$('shareBtn').click();else if(k==='set')$('setOpen').click();else if(k==='wa')$('waCh').click()},30)};
+    setTimeout(()=>{if(k==='stats'){stRender();$('stSheet').classList.add('on');return}
+if(k==='fav'){qwActive=null;$('mTitle').textContent='الآيات المفضلة';$('mSheet').classList.add('on');mShow('bm')}else if(k==='ib')ibOpen();else if(k==='gl')glOpen();else if(k==='search')$('srOpen').click();else if(k==='as')$('asOpen').click();else if(k==='qb')$('qbOpen').click();else if(k==='share')$('shareBtn').click();else if(k==='set')$('setOpen').click();else if(k==='wa')$('waCh').click()},30)};
 })();
 
 /* بحث موحّد: الأذكار + حصن المسلم + أدعية القرآن + السور */
@@ -4747,6 +4750,12 @@ sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});})(
     try{const sk=skL(id);for(let i=sk.length-1;i>=0;i--)if(sk[i][0]>=st)sk.splice(i,1)}catch(x){}
     try{buzz(20)}catch(x){}save();render(false);dkShow()};
 })();
+
+/* إحصائياتي داخل الإعدادات والمزيد */
+(function(){const $=i=>document.getElementById(i);
+  $('stSet').onclick=()=>{stRender();$('stSheet').classList.add('on')};
+  const sub=()=>{try{$('stSetSub').textContent='تسبيحات اليوم: '+$('sToday').textContent}catch(e){}};
+  new MutationObserver(sub).observe($('setSheet'),{attributes:true,attributeFilter:['class']});sub();})();
 
 window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;window.snShow=snShow;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
