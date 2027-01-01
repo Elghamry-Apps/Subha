@@ -756,8 +756,8 @@ body.th-pm .qwrow .qwlbl,body.th-dark .qwrow .qwlbl{background:#d9b45a;color:#1f
 #darkOv.on{display:block}
 .dkinfo{position:absolute;inset-inline:0;top:calc(64px + env(safe-area-inset-top));bottom:90px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;text-align:center;color:#d9c29a;opacity:.34;transition:opacity 2.5s ease;font-family:"IBM Plex Sans Arabic",sans-serif;pointer-events:none}
 .dkinfo.show{opacity:.6;transition:opacity .1s}
-.dkinfo b.dkm{font-size:19px;line-height:1.75}.dkinfo b.dkl{font-size:17px;line-height:1.7}
-.dkinfo b{display:block;font:700 22px/1.7 Amiri,serif;margin:0 auto 8px;max-width:88%}.dkinfo b em{display:block;font:500 14px "IBM Plex Sans Arabic",sans-serif;font-style:normal;opacity:.8;margin-bottom:4px}.dkinfo span{display:block;font:700 44px "IBM Plex Sans Arabic",sans-serif;direction:ltr}.dkinfo small{display:block;font-size:13px;margin-top:4px}
+.dkinfo b.dkm{font-size:23px;line-height:1.75}.dkinfo b.dkl{font-size:20px;line-height:1.7}
+.dkinfo b{display:block;font:700 27px/1.7 Amiri,serif;margin:0 auto 8px;max-width:88%}.dkinfo b em{display:block;font:500 16px "IBM Plex Sans Arabic",sans-serif;font-style:normal;opacity:.8;margin-bottom:4px}.dkinfo span{display:block;font:700 56px "IBM Plex Sans Arabic",sans-serif;direction:ltr}.dkinfo small{display:block;font-size:16px;margin-top:4px}
 .dkhint{position:absolute;inset-inline:0;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;color:#8c7a5c;font:500 14px/1.8 "IBM Plex Sans Arabic",sans-serif;opacity:.55;transition:opacity 2s;pointer-events:none}
 .dkhint.off{opacity:.07}
 #darkX{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-start:12px;z-index:2;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid #3a3226;background:#0d0b08;color:#8c7a5c;font:600 14px "IBM Plex Sans Arabic",sans-serif;opacity:.6;touch-action:manipulation}
@@ -2192,7 +2192,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.58.3';
+var APP_VERSION='1.58.4';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -4733,7 +4733,8 @@ sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});})(
 /* الشاشة المعتمة: زرّا «السابق» و«تخطّي» في الأذكار الطويلة */
 (function(){const $=i=>document.getElementById(i);
   const upd=()=>{try{const it=item(),N=$('dkNav');$('darkOv').classList.toggle('hasnav',!!it.seq);if(!it.seq){N.hidden=true;return}N.hidden=false;const I=info();
-    $('dkPrev').disabled=!!I.mk||(I.stage<=0&&!I.local);$('dkNext').disabled=I.local>=I.n&&I.stage>=I.stages-1}catch(e){}};
+    $('dkPrev').disabled=!!I.mk||(I.stage<=0&&!I.local);$('dkNext').disabled=I.local>=I.n&&I.stage>=I.stages-1}catch(e){}fit()};
+  const fit=()=>{try{const d=$('dkInfo'),b=$('dkName');b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize),k=0;const ov=()=>{const r=d.getBoundingClientRect(),a=d.firstElementChild?0:0;let t=1e9,bt=-1e9;[...d.children].forEach(c=>{const q=c.getBoundingClientRect();if(q.height){t=Math.min(t,q.top);bt=Math.max(bt,q.bottom)}});return bt-t>r.height+2};while(ov()&&f>14&&k<30){f-=1;b.style.fontSize=f+'px';k++}}catch(e){}};
   const od=window.dkShow;if(typeof dkShow==='function'){const f0=dkShow;dkShow=function(){f0.apply(this,arguments);upd()}}
   const stop=e=>{e.stopPropagation()};['pointerdown','pointerup','click'].forEach(t=>$('dkNav').addEventListener(t,stop));
   $('dkNext').onclick=()=>{const it=item();if(!it.seq)return;const I=info(),id=S.cur,sk=skL(id);
