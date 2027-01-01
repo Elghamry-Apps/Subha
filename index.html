@@ -2164,7 +2164,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     try{await navigator.clipboard.writeText(url);ask('تم نسخ رابط التطبيق ✓ أرسله لمن تحب',()=>{})}catch(e){ask('رابط التطبيق: '+url,()=>{})}}}}
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.57.2';
+var APP_VERSION='1.57.3';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -4242,13 +4242,14 @@ qa.addEventListener('emptied',()=>{if(qpRep&&!qa.getAttribute('src'))repStop()})
   M.addEventListener('scroll',()=>{if(T)return;T=setTimeout(()=>{T=0;if(!M.classList.contains('on')||mView!=='read'||!mS)return;let a=0;for(const el of document.querySelectorAll('#mText .ay')){const r=el.getBoundingClientRect();if(r.bottom>110){a=+el.dataset.a;break}}
     if(a){S.mLast={s:mS,a,d:Date.now()};save()}},1500)},{passive:true});
   function contRender(){const C=$('contCard');if(!C)return;let qp=null;try{qp=JSON.parse(localStorage.getItem('subha-qp')||'null')}catch(e){}
-    const rb=S.rbm,ml=S.mLast;let rd=null;if(rb&&ml)rd=(ml.d||0)>(rb.d||0)?ml:rb;else rd=rb||ml;
+    // علامة «وقفتُ هنا» لها الأولوية دائماً؛ قراءة سورة منفصلة (مثل الكهف يوم الجمعة) لا تغيّر موضعك في المصحف
+    const rb=S.rbm,ml=S.mLast;let rd=rb||ml;
     const playing=qa.getAttribute('src')&&!qa.paused;let h='';
-    if(rd&&rd.s)h+=`<button class="contb" data-ct="r"><span class="cti">📖</span><span><b>كمّل القراءة</b><small>سورة ${esc(SN[rd.s-1])} · الآية ${arN(rd.a||1)}</small></span><span class="ctg">‹</span></button>`;
+    if(rd&&rd.s)h+=`<button class="contb" data-ct="r"><span class="cti">📖</span><span><b>كمّل القراءة</b><small>${rd===rb?'🔖 من علامتك: ':''}سورة ${esc(SN[rd.s-1])} · الآية ${arN(rd.a||1)}</small></span><span class="ctg">‹</span></button>`;
     if(qp&&qp.s&&!playing)h+=`<button class="contb" data-ct="l"><span class="cti">🎧</span><span><b>كمّل الاستماع</b><small>سورة ${esc(SN[qp.s-1])}${REC[qp.r]?' · '+esc(REC[qp.r].a):''}</small></span><span class="ctg">‹</span></button>`;
     C.innerHTML=h;C.hidden=!h}
   $('contCard').onclick=e=>{const b=e.target.closest('[data-ct]');if(!b)return;
-    if(b.dataset.ct==='r'){const rb=S.rbm,ml=S.mLast;const rd=rb&&ml?((ml.d||0)>(rb.d||0)?ml:rb):(rb||ml);if(rd){mOpen(rd.s,rd.a>1?rd.a:undefined);let n=0;const f=()=>{const el=document.querySelector('#mText .ay[data-a="'+rd.a+'"]');if(el&&mS===rd.s){el.scrollIntoView({block:'center'});el.classList.add('srflash');setTimeout(()=>el.classList.remove('srflash'),2500)}else if(n++<20)setTimeout(f,200)};setTimeout(f,300)}}
+    if(b.dataset.ct==='r'){const rb=S.rbm,ml=S.mLast;const rd=rb||ml;if(rd){mOpen(rd.s,rd.a>1?rd.a:undefined);let n=0;const f=()=>{const el=document.querySelector('#mText .ay[data-a="'+rd.a+'"]');if(el&&mS===rd.s){el.scrollIntoView({block:'center'});el.classList.add('srflash');setTimeout(()=>el.classList.remove('srflash'),2500)}else if(n++<20)setTimeout(f,200)};setTimeout(f,300)}}
     else{let qp=null;try{qp=JSON.parse(localStorage.getItem('subha-qp')||'null')}catch(x){}if(!qp)return;
       if(qa.getAttribute('src')&&qpS===qp.s){qpUserPause=false;qa.play().catch(()=>{})}else{if(REC[qp.r])S.rec=qp.r;qpPlay(qp.s,undefined,{t:qp.mode==='s'?qp.t:0,ha:qp.mode==='h'?qp.ha:null})}setTimeout(contRender,800)}};
   new MutationObserver(contRender).observe(M,{attributes:true,attributeFilter:['class']});
