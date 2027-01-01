@@ -1767,6 +1767,16 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
     <button class="calclose" id="calClose">إغلاق</button>
   </div>
 </div>
+<div class="sheet" id="sbSheet">
+  <div class="panel" role="dialog" aria-label="شكل السبحة">
+    <h2>شكل السبحة</h2>
+    <div class="setsec"><b class="sett">نوع السبحة</b>
+    <div class="seg setseg" role="group" aria-label="نوع السبحة"><button id="sbB" aria-pressed="true">📿 سبحة يدوية</button><button id="sbE" aria-pressed="false">🔢 سبحة إلكترونية</button></div></div>
+    <div class="setsec"><b class="sett">الخلفية</b>
+    <button class="wakebtn" id="sbBg"><span class="wk-ic">🖼️</span><span class="wk-tx">تغيير الخلفية</span></button></div>
+    <button class="calclose" id="sbClose">إغلاق</button>
+  </div>
+</div>
 <div class="sheet" id="bgSheet">
   <div class="panel" role="dialog" aria-label="اختيار الخلفية">
     <h2>اختر الخلفية</h2>
@@ -2155,7 +2165,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.57.5';
+var APP_VERSION='1.58.0';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
@@ -3964,7 +3974,7 @@ try{fzSet(localStorage.getItem('subha-fz')||1)}catch(e){}
   const closeAll=()=>document.querySelectorAll('.sheet.on,.qsheet.on').forEach(e=>{const b=$(e.id.replace(/Sheet$/,'Close'));if(b)b.click();e.classList.remove('on')});
   const cur=k=>N.querySelectorAll('[data-nv]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.nv===k));
   N.onclick=e=>{const b=e.target.closest('[data-nv]');if(!b)return;const k=b.dataset.nv;
-    if(k==='home'){closeAll();window.scrollTo({top:0,behavior:'smooth'})}
+    if(k==='home'){closeAll();const cw=$('chipWrap');const y=cw?Math.max(0,cw.getBoundingClientRect().top+window.scrollY-12):0;(document.scrollingElement||document.body).scrollTo({top:y,behavior:'smooth'});document.body.scrollTo({top:y,behavior:'smooth'});setTimeout(()=>{try{sbOpen()}catch(x){}},250)}
     else if(k==='mushaf'){closeAll();mOpen()}
     else if(k==='dua'){closeAll();$('hOpenBtn').click()}
     else if(k==='pray'){closeAll();try{clockTick()}catch(x){}$('prSheet').classList.add('on')}
@@ -4678,6 +4688,16 @@ $('glClose').onclick=()=>$('glSheet').classList.remove('on');
 function glOpen(k){$('glSheet').classList.add('on');glShow(k||glK)}
 window.glOpen=glOpen;
 
+/* زر «السبحة» في الشريط السفلي: شكل السبحة والخلفية */
+(function(){const $=i=>document.getElementById(i),sh=$('sbSheet');
+const sync=()=>{$('sbB').setAttribute('aria-pressed',S.mode!=='e');$('sbE').setAttribute('aria-pressed',S.mode==='e')};
+window.sbOpen=()=>{sync();sh.classList.add('on')};
+$('sbB').onclick=()=>{$('mB').click();sync()};
+$('sbE').onclick=()=>{$('mE').click();sync()};
+$('sbBg').onclick=()=>{$('bgMsg').textContent='';openBg()};
+$('sbClose').onclick=()=>sh.classList.remove('on');
+sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});})();
+
 window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;window.snShow=snShow;window.audDl=audDl;window.audCount=audCount;window.aKeys=aKeys;window.qpPlay=qpPlay;window.getQuran=getQuran;window.mulkCredit=mulkCredit;window.mulkCheck=mulkCheck;
 
 }
@@ -4690,7 +4710,7 @@ window.audUI=audUI;window.showTf=showTf;window.apOpen=apOpen;window.mShow=mShow;
   const $=i=>document.getElementById(i);
   const els=[...document.querySelectorAll('.sheet,.qsheet')];['tour','newPop','tfBox','mutBox','mAct','darkOv','asDet','zoomV'].forEach(i=>{const e=$(i);if(e&&!els.includes(e))els.push(e)});
   const X={sheet:'close',mAct:'mActX',tfBox:'tfX',snBox:'snX',apSheet:'apX',shPick:'shX',repPop:'repX',mutBox:'mutX',newPop:'npX',tour:'tSkip',darkOv:'darkX',asDet:'asdX',zoomV:'zvX',instPop:'ipNo'};
-  const MENU=['moreSheet','setSheet','prSheet','srSheet'];
+  const MENU=['moreSheet','setSheet','prSheet','srSheet','sbSheet'];
   const isOn=e=>e.classList.contains('on');
   let steps=[],skip=0,popping=false;const was=new Set();
   function closeEl(e){if(!isOn(e))return;const id=X[e.id]||e.id.replace(/Sheet$/,'Close');const b=$(id);if(b&&b!==e)b.click();if(isOn(e))e.classList.remove('on')}
