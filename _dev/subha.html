@@ -1249,6 +1249,13 @@ body.eld .contb{padding:14px 16px}body.eld .contb b{font-size:18px}
 .dknav button{min-width:120px;padding:12px 18px;border-radius:999px;border:1.5px solid #4a3c28;background:#120d07;color:#9a8767;font:700 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .dknav button:active{background:#2a1f12;color:#d9c49a}
 .dknav button:disabled{opacity:.35}
+
+/* أذكار الصباح والمساء وبعد الصلاة والنوم في سطر واحد */
+#chips{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+#chips .chip{grid-column:span 2}
+#chips .chip.mn{grid-column:span 1;min-height:40px;padding:4px 2px!important;font-size:14px!important;white-space:normal;line-height:1.25}
+#chips .chip.allb,#chips .chip.add{grid-column:1/-1}
+.appfoot{display:none!important}
 </style>
 </head>
 <body>
@@ -2072,7 +2079,7 @@ function render(pop){try{zWarm()}catch(e){}const kbR=cBtn().getBoundingClientRec
   else{k=I.local===0?0:((I.local-1)%N)+1;for(let i=0;i<N;i++){const b=$('b'+i);b.style.display='';setBead(b,i<k)}}
   if(pop&&k>0){const b=$('b'+(k-1));b.classList.remove('now');void b.getBBox();b.classList.add('now');
     const nm=$('num');nm.classList.add('pop');setTimeout(()=>nm.classList.remove('pop'),120)}
-  {const L=list(),MAIN=['am','pm','after','sl'],ch=x=>`<button class="chip" data-id="${x.id}" aria-pressed="${x.id===S.cur}">${esc(x.seq?x.t:x.t.replace(/[ً-ْٰ]/g,''))}</button>`;
+  {const L=list(),MAIN=['am','pm','after','sl'],MSH={am:'الصباح',pm:'المساء',after:'بعد الصلاة',sl:'النوم'},ch=x=>`<button class="chip${MSH[x.id]?' mn':''}" data-id="${x.id}" aria-pressed="${x.id===S.cur}"${MSH[x.id]?` aria-label="${esc(x.t)}"`:''}>${MSH[x.id]?MSH[x.id]:esc(x.seq?x.t:x.t.replace(/[ً-ْٰ]/g,''))}</button>`;
    const main=L.filter(x=>MAIN.includes(x.id)).sort((a,b)=>MAIN.indexOf(a.id)-MAIN.indexOf(b.id)),rest=L.filter(x=>!MAIN.includes(x.id)),curR=rest.find(x=>x.id===S.cur);
    $('chips').innerHTML=main.map(ch).join('')+(chipsAll?rest.map(ch).join('')+'<button class="chip add" id="addBtn" aria-label="إضافة ذكر">+ ذكر جديد</button>':(curR?ch(curR):''))
      +`<button class="chip allb" id="chAll" aria-expanded="${chipsAll}">${chipsAll?'إخفاء ▴':'كل الأذكار ▾'}</button>`}
@@ -2184,7 +2191,7 @@ $('addForm').addEventListener('submit',e=>{
 render();
 
 /* ===== app version — bump on every release: fixes 1.0.x · new features 1.x.0 · major redesign x.0.0 ===== */
-var APP_VERSION='1.59.0';
+var APP_VERSION='1.59.1';
 $('appVer').textContent='v'+APP_VERSION;$('splashVer').textContent='الإصدار v'+APP_VERSION;
 setTimeout(()=>{const s=$('splash');s.classList.add('off');setTimeout(()=>s.remove(),600)},3000);
 
